@@ -154,6 +154,14 @@ svg{display:block}
 .uhead{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--u);color:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 5px 0 var(--ud)}
 .uhead small{display:block;font-size:13px;font-weight:900;opacity:.9;letter-spacing:.04em;text-transform:uppercase}
 .uhead h2{font-size:21px;font-weight:900;line-height:1.15;margin-top:2px}
+.uhead{cursor:pointer;user-select:none}
+.uhead .chev{flex:none;width:36px;height:36px;border-radius:12px;background:#ffffff2e;display:grid;place-items:center;transition:transform .25s}
+.uhead .chev svg{width:22px;height:22px}
+.unit.open .uhead .chev{transform:rotate(180deg)}
+.path[hidden]{display:none}
+.urow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 4px 0}
+.urow .ok{color:var(--green-d);font-weight:900}
+.leave2{color:var(--muted);font-size:12px;font-weight:900;text-transform:uppercase;padding:8px 4px}
 .uhead .leave{flex:none;font-size:12px;font-weight:900;color:#fff;border:2px solid #ffffff80;border-radius:12px;padding:8px 10px;text-transform:uppercase}
 .pbar{height:16px;border-radius:10px;background:var(--line);margin:16px 4px 6px;overflow:hidden}
 .pbar i{display:block;height:100%;border-radius:10px;background:var(--u);box-shadow:inset 0 4px 0 #ffffff55}
@@ -389,6 +397,7 @@ const DEVIL_SVG = `<svg viewBox="0 0 170 160" aria-hidden="true"><ellipse cx="82
   <path d="M68 68l4 6 4-5 4 5 4-5 4 5 4-7" fill="#fff"/>
   <circle cx="56" cy="62" r="4" fill="#FF8C9A"/><circle cx="104" cy="62" r="4" fill="#FF8C9A"/></svg>`;
 const ICON = {
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
   brain:'<svg viewBox="0 0 24 24"><path d="M12 4v16M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h3M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-3"/></svg>',
   heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.4h2C13.8 6.1 15.2 5 17.2 5c3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>',
   book:'<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
@@ -854,13 +863,14 @@ function stats(id){
   return { def, len, dayNum, run, count:p.done.length };
 }
 const ZIG = [0, 48, 76, 48, 0, -48, -76, -48];
+let openPlans = new Set(store.get('selah.openPlans', []));   // which plan cards are expanded
 function renderPlans(){
   const active = Object.keys(plans);
   let msg = 'Pick a plan below and read one chapter a day. I\'ll keep you company!';
   const due = active.map(id => ({ id, s:stats(id) })).find(x => !isDone(x.id, x.s.dayNum) && x.s.count < x.s.len);
   if (due) msg = `Today's reading is ready: ${bookName(due.s.def.b)} ${due.s.def.from + due.s.dayNum - 1}. Let's go!`;
   else if (active.length) msg = 'You\'re all caught up today. See you tomorrow!';
-  const html = [`<div class="hero"><div class="dove">${DOVE}</div><div class="bubble">${esc(msg)}</div></div>`, reminderHTML()];
+  const html = [`<div class="hero"><div class="dove">${DOVE}</div><div class="bubble">${esc(msg)}</div></div>`];
   active.forEach((id, ui) => {
     const s = stats(id), [u, ud] = UNIT_COLS[ui % UNIT_COLS.length], all = s.count === s.len;
     const nodes = Array.from({ length:s.len }, (_, i) => {
@@ -870,12 +880,18 @@ function renderPlans(){
       return `<button class="node ${cls} ${last ? 'trophy' : ''}" style="left:${ZIG[i % 8]}px" data-plan="${esc(id)}" data-day="${d}" ${locked ? 'aria-disabled="true"' : ''} aria-label="Day ${d}: ${esc(bookName(s.def.b))} ${ch}">
         ${cur ? '<span class="start">START</span>' : ''}${icon}<span class="n">${esc(USFM[s.def.b] === 'PSA' ? 'Ps' : '')}${ch}</span></button>`;
     }).join('');
-    html.push(`<section class="unit" style="--u:${u};--ud:${ud}">
-      <div class="uhead"><div><small>Day ${s.dayNum} of ${s.len} · ${s.run}-day run</small><h2>${esc(s.def.title)}</h2></div><button class="leave" data-leave="${esc(id)}">Leave</button></div>
+    const open = openPlans.has(id), doneToday = isDone(id, s.dayNum);
+    html.push(`<section class="unit ${open ? 'open' : ''}" style="--u:${u};--ud:${ud}">
+      <div class="uhead" role="button" tabindex="0" aria-expanded="${open}" data-toggle="${esc(id)}">
+        <div><small>Day ${s.dayNum} of ${s.len} · ${s.run}-day run</small><h2>${esc(s.def.title)}</h2></div>
+        <span class="chev" aria-hidden="true">${ICON.chev}</span></div>
       <div class="pbar"><i style="width:${Math.max(4, s.count / s.len * 100).toFixed(1)}%"></i></div>
-      ${all ? '<p class="note" style="text-align:center">Plan complete! Every chapter read.</p>' : ''}
-      <div class="path">${nodes}</div></section>`);
+      <div class="urow">${all ? '<span class="ok">Plan complete! Every chapter read.</span>'
+        : `<button class="btn small ${doneToday ? 'white' : 'green'}" data-plan="${esc(id)}" data-day="${s.dayNum}" data-quick="1">${doneToday ? 'Read ✓ again' : 'Read today'}: ${esc(bookName(s.def.b))} ${s.def.from + s.dayNum - 1}</button>`}
+        <button class="leave2" data-leave="${esc(id)}">Leave</button></div>
+      <div class="path" ${open ? '' : 'hidden'}>${nodes}</div></section>`);
   });
+  html.push(reminderHTML());
   const avail = FEATURED.filter(f => !plans[f.id]);
   if (avail.length){
     html.push(`<h3 class="sec">${active.length ? 'Start another plan' : 'Choose your first plan'}</h3>`);
@@ -886,6 +902,12 @@ function renderPlans(){
     KJV.map(([n, chs], b) => `<option value="${USFM[b]}">${esc(n)} (${chs.length} days)</option>`).join('')}</select><button class="btn green" id="bookStart">Start</button></div>`);
   $('#plansBody').innerHTML = html.join('');
   const pb = $('#plansBody');
+  pb.querySelectorAll('[data-toggle]').forEach(h => {
+    const go = () => { const id = h.dataset.toggle; openPlans.has(id) ? openPlans.delete(id) : openPlans.add(id); store.set('selah.openPlans', [...openPlans]); renderPlans();
+      if (openPlans.has(id)){ const cur = $(`.unit [data-toggle="${CSS.escape(id)}"]`).closest('.unit').querySelector('.node.cur, .node.missed, .node.done:last-of-type'); if (cur) cur.scrollIntoView({ block:'center', behavior:'smooth' }) } };
+    h.onclick = go; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go() } };
+  });
+  pb.querySelectorAll('[data-quick]').forEach(btn => btn.onclick = () => { const def = planDef(btn.dataset.plan), day = +btn.dataset.day; openChapter(def.b, def.from + day - 2, { plan:btn.dataset.plan, day }) });
   pb.querySelectorAll('.node').forEach(btn => btn.onclick = () => {
     if (btn.classList.contains('locked')) return toast('This day unlocks later');
     const def = planDef(btn.dataset.plan), day = +btn.dataset.day;
