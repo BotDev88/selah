@@ -741,9 +741,8 @@ async function openVersions(){
     let list = [];
     try { list = await loadVersions() } catch { }
     list.sort((a, b) => (b.id === DEFAULT_ID) - (a.id === DEFAULT_ID) || a.abbr.localeCompare(b.abbr));
-    const noTS = list.length && !list.some(v => v.abbr.toUpperCase() === 'TS2009');
     $('#sheetBody').innerHTML = (list.length ? '' : '<div class="note">Could not load versions from YouVersion right now.</div>')
-      + (noTS ? '<div class="note">TS2009 is not available on this App Key yet. Selah uses the first available of: ' + esc(PREFER.join(', ')) + '. It switches to TS2009 automatically once it is licensed.</div>' : '')
+
       + list.map(v => row(v.id, v.abbr, v.title)).join('') + row('kjv', 'KJV', KJV_VER.title) + attr
       + '<button class="btn white small" id="diagBtn" style="width:100%;margin-top:14px">Test connection</button><div id="diagOut"></div>';
     $('#diagBtn').onclick = diagnose;
