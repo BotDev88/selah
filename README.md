@@ -107,3 +107,16 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - No mistakes: up a level, and the verse comes back after 1, 2, 4, 7, then 14 days. A few mistakes: same level, back tomorrow. Many mistakes: down a level.
 - +5 XP per verse practised, once per verse per day. It counts toward the daily goal.
 - A red number on the Learn tab shows how many verses are due today.
+
+## Pray tab
+- **The Lord's Prayer** comes straight from Scripture (Matthew 6:9–13), in the reader's chosen version.
+- **Written prayers:** salvation, loved ones to know Jesus, husband, wife, son, daughter, family, protection, morning, night, anxiety, healing, guidance, forgiveness, thanksgiving, and work and provision. The app labels them as written prayers, not Scripture. Each lists Bible verses, and the verse text comes from the Bible data.
+- All prayers live in **`prayers.js`**. You can edit, add or remove them there, keeping the same shape. A prayer needs: `id`, `cat` (one of `SELAH_PRAYER_CATS`), `title`, `text`, and `refs` (verse references like `PSA.91.1`).
+- **My prayer list:** readers add their own requests, mark them **Answered**, and see their answered prayers. Everything stays on their phone.
+- **Amen** records that the reader prayed today. It deliberately gives no XP.
+
+## Books of the Bible course (Learn tab → Courses)
+- 8 lessons: Law, History, Poetry & Wisdom, Major Prophets, Minor Prophets, Gospels & Acts, Paul's Letters, General Letters & Revelation. Each lesson unlocks when the one before it is finished.
+- Exercises: study the list, tap the books in order, what comes next or before, fill the gap, and which section a book is in.
+- **Final test:** 10 questions, one try each. 8 or more right earns the trophy.
+- XP: +5 per lesson and +15 for passing the test, each once a day.

@@ -5,8 +5,8 @@
 //   builds the Verse of the Day or the streak reminder on the phone.
 importScripts('config.js', 'votd.js');
 
-const CACHE = 'selah-v22';
-const FILES = ['./', 'index.html', 'install.html', 'config.js', 'votd.js', 'kjv.json', 'manifest.webmanifest',
+const CACHE = 'selah-v24';
+const FILES = ['./', 'index.html', 'install.html', 'config.js', 'votd.js', 'prayers.js', 'kjv.json', 'manifest.webmanifest',
   'qrcode.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 const API = ((self.SELAH_CONFIG || {}).apiBase || '').replace(/\/$/, '');
 
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;   // leave the Bible API alone
   // network first for the page and settings, so updates you upload reach phones; cache first for everything else
-  if (e.request.mode === 'navigate' || /\/(index\.html|config\.js|votd\.js|manifest\.webmanifest)?$/.test(url.pathname)) {
+  if (e.request.mode === 'navigate' || /\/(index\.html|config\.js|votd\.js|prayers\.js|manifest\.webmanifest)?$/.test(url.pathname)) {
     // always ask GitHub for the newest copy
     e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return res })
       .catch(() => caches.match(e.request, { ignoreSearch: true })));
