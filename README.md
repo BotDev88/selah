@@ -100,3 +100,10 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 
 ### Versions
 `preferredVersions` in `config.js` decides which version new readers get: the first one your App Key can use. It's TS2009, then WMB, for now. Once TS2009 is licensed, Selah switches to it on its own. A version a reader picks themselves always wins.
+
+## Learn (memorize verses)
+- Readers tap **Learn** on any verse card, or add a well-known verse or a saved verse from the **Learn** tab. Only the reference is stored. The text is loaded fresh from the Bible each time.
+- Each lesson has 1–3 short exercises that get harder with each level (0–5 stars): read and listen, fill in the blanks, put the pieces in order, first letters, then type it from memory.
+- No mistakes: up a level, and the verse comes back after 1, 2, 4, 7, then 14 days. A few mistakes: same level, back tomorrow. Many mistakes: down a level.
+- +5 XP per verse practised, once per verse per day. It counts toward the daily goal.
+- A red number on the Learn tab shows how many verses are due today.
