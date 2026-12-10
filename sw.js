@@ -1,7 +1,7 @@
 // Offline support for the app itself and the built-in KJV.
 // Only this site's own files are cached. Bible text from YouVersion is never stored here:
 // their rules allow re-use only within each response's Cache-Control window, which the browser handles.
-const CACHE = 'selah-v8';
+const CACHE = 'selah-v9';
 const FILES = ['./', 'index.html', 'install.html', 'config.js', 'kjv.json', 'manifest.webmanifest',
   'qrcode.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
