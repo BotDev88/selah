@@ -5,9 +5,9 @@
 //   builds the Verse of the Day or the streak reminder on the phone.
 importScripts('config.js', 'votd.js');
 
-const CACHE = 'selah-v30';
+const CACHE = 'selah-v31';
 const FILES = ['./', 'index.html', 'install.html', 'config.js', 'votd.js', 'prayers.js', 'kjv.json', 'manifest.webmanifest',
-  'qrcode.js', 'hls.light.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+  'qrcode.js', 'hls.light.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 const API = ((self.SELAH_CONFIG || {}).apiBase || '').replace(/\/$/, '');
 
 self.addEventListener('install', e => {

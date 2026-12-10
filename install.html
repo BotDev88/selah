@@ -13,9 +13,9 @@
 <meta property="og:title" content="Selah — Scroll the Word">
 <meta property="og:description" content="A free Bible app: one verse per swipe, daily reading plans and streaks. Install it in one tap.">
 <meta property="og:image" content="icons/icon-512.png">
-<link rel="manifest" href="manifest.webmanifest?v=3">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=3">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=3">
+<link rel="manifest" href="manifest.webmanifest?v=4">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#2E8BFF;--blue-d:#1B67C7;--gold:#FFB21A;--gold-d:#D98B00;--green:#5DBB2E;--green-d:#3F8F18;--ink:#2B3445;--muted:#8792A6;--line:#E4E9F1;
@@ -90,7 +90,7 @@ main{max-width:480px;margin:-44px auto 0;padding:0 18px calc(env(safe-area-inset
       <li><span>Tap <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg></span> <b>Share</b> at the bottom of Safari</span></li>
       <li><span>Scroll down and tap <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span> <b>Add to Home Screen</b>, then <b>Add</b></span></li>
     </ol>
-    <div class="note-warn" id="iosOther" hidden><b>Please use Safari.</b> Other browsers on iPhone often install Selah without its icon. Copy this link and paste it into Safari:<button class="btn white small" id="copyLink" style="margin-top:10px;width:100%">Copy link</button></div>
+    <div class="note-warn" id="iosOther" hidden><b>Please use Safari.</b> Brave, Chrome and other browsers on iPhone only add a bookmark with a letter icon, not the real app. Copy this link and paste it into Safari:<button class="btn white small" id="copyLink" style="margin-top:10px;width:100%">Copy link</button></div>
   </section>
 
   <!-- Android, but the browser has not offered one-tap yet -->
@@ -139,6 +139,7 @@ const ua = navigator.userAgent;
 const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const isAndroid = /android/i.test(ua);
 const isSafari = isIOS && /safari/i.test(ua) && !/crios|fxios|edgios|opios|gsa\//i.test(ua);
+const isBrave = !!(navigator.brave && navigator.brave.isBrave);   // Brave on iPhone looks exactly like Safari otherwise
 const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 const appUrl = new URL('./', location.href).href;
 const apk = (window.SELAH_CONFIG || {}).apkUrl;
@@ -155,7 +156,7 @@ if (apk){ ['#apkBtn', '#apkBtn2'].forEach(s => { $(s).href = apk; $(s).hidden = 
 if (standalone) location.replace('./');
 else if (isIOS){
   show('pIOS');
-  if (isSafari) $('#arrow').classList.add('show'); else $('#iosOther').hidden = false;
+  if (isSafari && !isBrave) $('#arrow').classList.add('show'); else $('#iosOther').hidden = false;
 } else {
   // Chrome, Edge, Samsung Internet and others fire this when one-tap install is possible
   show(isAndroid ? 'pAndroidManual' : 'pDesktop');
