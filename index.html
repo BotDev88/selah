@@ -899,7 +899,14 @@ async function openChapter(b, c, o = {}){
       body.querySelector('.attr').textContent = vmeta.copyright || '';
       if (o.v != null) body.querySelectorAll(`[v="${o.v + 1}"]`).forEach(n => n.classList.add('hl'));
     } catch (e){
-      body.innerHTML = `<div class="empty">${e.status === 404 ? 'This chapter is not in this version.' : 'Could not load this chapter. Check your connection.'}</div>`;
+      if (e.status === 404) body.innerHTML = '<div class="empty">This chapter is not in this version.</div>';
+      else {   // offline or the service is down: fall back to the built-in KJV so reading (and plans) still work
+        $('#sheetTitle').textContent = `${bookName(b)} ${c+1}`;
+        body.innerHTML = '<p class="note" style="font-family:var(--font);font-size:14px">You\'re offline, so this chapter is shown in the built-in KJV.</p>'
+          + KJV[b][1][c].map((t, i) => `<p class="${i === o.v ? 'hl' : ''}"><sup>${i+1}</sup>${esc(t)}</p>`).join('')
+          + `<p class="attr">${esc(KJV_VER.title)}. ${esc(KJV_VER.copyright)}</p>`;
+        const ab = $('#sheetFoot span'); if (ab) ab.textContent = 'KJV';
+      }
     }
   }
   const h = body.querySelector('.hl'); body.scrollTop = h ? h.offsetTop - 90 : 0;
@@ -1614,7 +1621,25 @@ if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone && !dismissed){
 $('#installGo').onclick = async () => { if (!deferred) return void (location.href = 'install.html'); deferred.prompt(); await deferred.userChoice; deferred = null; $('#install').classList.remove('show') };
 $('#installNo').onclick = () => { $('#install').classList.remove('show'); store.set('selah.installNo', true) };
 
-if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.BIBLE_DATA) navigator.serviceWorker.register('sw.js').catch(() => {});
+/* ---------- self-updating: check for a new version whenever Selah is opened, then reload into it ---------- */
+if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.BIBLE_DATA){
+  const hadController = !!navigator.serviceWorker.controller;   // false on the very first visit: no reload needed then
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    const check = () => reg.update().catch(() => {});
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check() });
+    addEventListener('focus', check);
+    setInterval(check, 30 * 60 * 1000);                          // and every 30 minutes while open
+  }).catch(() => {});
+  let pendingReload = false;
+  const busy = () => $('#lesson').classList.contains('show') || wrap.classList.contains('open') || $('#celebrate').classList.contains('show') || $('#devil').classList.contains('show');
+  const reloadNow = () => { toast('Selah updated'); setTimeout(() => location.reload(), 600) };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController || pendingReload) return;
+    pendingReload = true;
+    if (!busy()) return reloadNow();
+    const wait = setInterval(() => { if (!busy()){ clearInterval(wait); reloadNow() } }, 2000);   // finish the lesson / chapter first
+  });
+}
 if (API){ const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://cdn.youversion.com/platform/1/bible.css'; document.head.append(l) }
 paintStats();
 // ask the phone to keep Selah's data (streak, plans, saved verses) instead of clearing it when space runs low
