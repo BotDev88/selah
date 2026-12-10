@@ -122,6 +122,24 @@ svg{display:block}
 .hint{position:relative;z-index:1;margin-top:18px;color:#fff;font-size:14px;font-weight:900;animation:bob 1.6s ease-in-out infinite;text-shadow:0 1px 2px #0003}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .loading{height:100%;display:grid;place-items:center;color:var(--muted);font-size:18px}
+.card.vcardv{justify-content:center;gap:14px}
+.vwrap{position:relative;z-index:1;width:100%;max-width:560px;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 8px 0 #000a}
+.card.portrait .vwrap{aspect-ratio:9/16;max-height:58vh;width:auto}
+.vwrap video{width:100%;height:100%;object-fit:cover;display:block;background:#000}
+.vplay{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:#fffffff0;color:var(--ink);display:grid;place-items:center;box-shadow:0 6px 0 #0006;transition:opacity .2s}
+.vplay svg{width:34px;height:34px;margin-left:4px}
+.playing .vplay{opacity:0;pointer-events:none}
+.noplay .vplay{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:auto;padding:12px 18px;border-radius:16px;gap:8px;display:flex;align-items:center;font-weight:900;font-size:15px;white-space:nowrap}
+.noplay .vsound{display:none}
+.noplay .vplay svg{width:22px;height:22px;margin:0}
+.vsound{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center}
+.vsound svg{width:22px;height:22px}
+.vtag2{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;background:#000a;color:#fff;font-size:12px;font-weight:900;padding:5px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:.05em}
+.vtag2 svg{width:12px;height:12px}
+.vinfo{position:relative;z-index:1;width:100%;max-width:560px;color:#fff}
+.vinfo h3{font-size:20px;font-weight:900;line-height:1.2}
+.vinfo p{color:#C9D2E0;font-size:14px;font-weight:700;margin:6px 0 12px;line-height:1.45}
+.vbtns{display:flex;gap:10px;flex-wrap:wrap}
 .card.votd .vcard{border:3px solid var(--gold);box-shadow:0 8px 0 var(--gold-d)}
 .card.votd .vtag{color:var(--gold-d)}
 .remind{border:2px solid var(--line);border-radius:20px;padding:6px 16px 16px;margin:6px 0 22px;box-shadow:0 4px 0 var(--line)}
@@ -421,6 +439,9 @@ const DEVIL_SVG = `<svg viewBox="0 0 170 160" aria-hidden="true"><ellipse cx="82
   <path d="M68 68l4 6 4-5 4 5 4-5 4 5 4-7" fill="#fff"/>
   <circle cx="56" cy="62" r="4" fill="#FF8C9A"/><circle cx="104" cy="62" r="4" fill="#FF8C9A"/></svg>`;
 const ICON = {
+  play:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>',
+  mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>',
+  sound:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
   hands:'<svg viewBox="0 0 24 24" style="width:28px;height:28px"><path fill="#fff" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-8l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path fill="#FF5B6E" d="M12 15s-4-2.4-4-5a2.1 2.1 0 0 1 4-1 2.1 2.1 0 0 1 4 1c0 2.6-4 5-4 5z"/></svg>',
   chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
   brain:'<svg viewBox="0 0 24 24"><path d="M12 4v16M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h3M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-3"/></svg>',
@@ -592,7 +613,7 @@ async function load(){
       if (!ok) await useVersion(DEFAULT_ID, true, false);
     }
   }
-  resetFeed(); writeState(); syncReminders();
+  loadVideos(); resetFeed(); writeState(); syncReminders();
 }
 
 /* ---------- feed ---------- */
@@ -700,13 +721,94 @@ function goalNudge(after){
   el.querySelector('[data-n=learn]').addEventListener('click', () => tab('learn'));
   after.after(el);
 }
-function more(n = 3){ for (let i = 0; i < n; i++) feed.appendChild(card()) }
+/* ---------- Video cards (YouVersion Platform videos, only when licensed) ---------- */
+const VIDEO_EVERY = 6;                 // about one video per 6 cards, on the "All" feed
+let vids = { queue:[], token:null, done:false, loading:null, off:!API };
+async function loadVideos(){
+  if (vids.off || vids.done) return;
+  if (vids.loading) return vids.loading;
+  vids.loading = (async () => {
+    try {
+      const q = `/v1/videos?page_size=40&language_ranges[]=en&runtime_ranges[]=0-600${vids.token ? '&page_token=' + encodeURIComponent(vids.token) : ''}`;
+      const r = await fetch(API + q, { headers:{ Accept:'application/json' } });
+      if (r.status === 204 || r.status === 403 || r.status === 404){ vids.off = true; return }   // not licensed (yet)
+      if (!r.ok) return;
+      const d = await r.json();
+      const list = (d.data || []).filter(v => (v.playback_sources || []).length || (v.playback_preview_sources || []).length);
+      vids.queue.push(...shuffle(list));
+      vids.token = d.next_page_token || null; if (!vids.token) vids.done = true;
+    } catch { } finally { vids.loading = null }
+  })();
+  return vids.loading;
+}
+function nextVideo(){ if (vids.queue.length < 3) loadVideos(); return vids.queue.shift() }
+
+// choose something this phone can play: mp4/webm first, then HLS (native on iPhone, hls.js elsewhere)
+function pickSource(v){
+  const test = document.createElement('video');
+  const all = [...(v.playback_sources || []), ...(v.playback_preview_sources || [])];
+  for (const f of ['mp4', 'webm']){ const s = all.find(x => (x.format || '').toLowerCase() === f && test.canPlayType('video/' + f)); if (s) return { url:s.url, hls:false } }
+  const h = all.find(x => /hls|m3u8/i.test(x.format || '') || /\.m3u8/i.test(x.url || ''));
+  if (h) return { url:h.url, hls:true, native:!!test.canPlayType('application/vnd.apple.mpegurl') };
+  return null;
+}
+let hlsLib = null;
+const loadHls = () => hlsLib || (hlsLib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'hls.light.min.js'; s.onload = () => ok(window.Hls); s.onerror = no; document.head.appendChild(s) }));
+
+function videoCard(v){
+  const el = document.createElement('section');
+  el.className = 'card vcardv'; el.style.setProperty('--c1', '#1E2533'); el.style.setProperty('--c2', '#0B0F16');
+  const refs = (v.passage_ids || []).filter(Boolean);
+  el.innerHTML = `<div class="vwrap"><video playsinline muted preload="none" aria-label=""></video>
+      <button class="vplay" aria-label="Play">${ICON.play}</button><button class="vsound" aria-label="Turn sound on">${ICON.mute}</button>
+      <div class="vtag2">${ICON.play}<span>Video</span><span class="rt2"></span></div></div>
+    <div class="vinfo"><h3></h3><p></p>
+      <div class="vbtns">${refs.length ? '<button class="btn small white" data-v="read">Read the passage</button>' : ''}${v.share_url ? '<a class="btn small white" data-v="yv" target="_blank" rel="noopener">YouVersion ↗</a>' : ''}</div></div>`;
+  const video = el.querySelector('video');
+  el.querySelector('h3').textContent = v.title || 'Video';
+  el.querySelector('.vinfo p').textContent = (v.description || '').slice(0, 160) + ((v.description || '').length > 160 ? '…' : '');
+  video.setAttribute('aria-label', v.title || 'Bible video');
+  if (v.thumbnail && v.thumbnail.url) video.poster = v.thumbnail.url + (v.thumbnail.url.includes('?') ? '&' : '?') + 'size=card';
+  if (v.runtime) el.querySelector('.rt2').textContent = `· ${Math.floor(v.runtime / 60)}:${String(Math.round(v.runtime % 60)).padStart(2, '0')}`;
+  if (v.orientation === 'portrait') el.classList.add('portrait');
+  const yv = el.querySelector('[data-v=yv]'); if (yv) yv.href = v.share_url;
+  const rd = el.querySelector('[data-v=read]');
+  if (rd) rd.onclick = () => { const [b, c, vv] = refs[0].split('.'); const bi = USFM.indexOf(b); if (bi >= 0) openChapter(bi, (+c || 1) - 1, { v:vv ? +vv - 1 : undefined, verId:ver.id }) };
+  let ready = false;
+  const prepare = async () => {
+    if (ready) return true; ready = true;
+    const src = pickSource(v); if (!src) return fail();
+    if (!src.hls || src.native){ video.src = src.url; return true }
+    try { const Hls = await loadHls(); if (!Hls || !Hls.isSupported()) return fail(); const h = new Hls({ capLevelToPlayerSize:true }); h.loadSource(src.url); h.attachMedia(video); el._hls = h; h.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) fail() }); return true }
+    catch { return fail() }
+  };
+  function fail(){ el.classList.add('noplay'); el.querySelector('.vplay').innerHTML = ICON.play + '<span>Watch on YouVersion</span>'; el.querySelector('.vplay').onclick = () => v.share_url && window.open(v.share_url, '_blank'); return false }
+  el._play = async () => { if (el.classList.contains('noplay')) return; if (await prepare()) video.play().then(() => el.classList.add('playing')).catch(() => el.classList.remove('playing')) };
+  el._pause = () => { video.pause(); el.classList.remove('playing') };
+  el.querySelector('.vplay').onclick = () => { video.paused ? el._play() : el._pause() };
+  video.onclick = () => { video.paused ? el._play() : el._pause() };
+  el.querySelector('.vsound').onclick = () => { video.muted = !video.muted; el.querySelector('.vsound').innerHTML = video.muted ? ICON.mute : ICON.sound; if (video.paused) el._play() };
+  // XP: counts like one verse once watched for 20 seconds (or most of a short video)
+  video.ontimeupdate = () => { if (!el._counted && video.currentTime >= Math.min(20, (v.runtime || 40) * .6)) verseXP(el) };
+  video.onerror = () => { if (!el.classList.contains('noplay')) fail() };
+  vidSeen.observe(el);
+  return el;
+}
+// play when mostly on screen, pause when scrolled away
+const vidSeen = new IntersectionObserver(es => es.forEach(e => { const el = e.target; if (e.isIntersecting) el._play && el._play(); else el._pause && el._pause() }), { threshold:.7 });
+
+function more(n = 3){
+  for (let i = 0; i < n; i++){
+    if (mode === 'all' && !vids.off && shown > 2 && shown % VIDEO_EVERY === 0){ const v = nextVideo(); if (v){ feed.appendChild(videoCard(v)); shown++; continue } }
+    feed.appendChild(card());
+  }
+}
 function votdIdx(){ const [b, c, v] = votdRef().split('.'); return [USFM.indexOf(b), c - 1, v - 1] }
 function resetFeed(){ shown = 0; feed.innerHTML = ''; feed.scrollTop = 0; if (mode === 'all') feed.appendChild(card(votdIdx())); more(mode === 'all' ? 3 : 4) }
 feed.addEventListener('scroll', () => {
   if (feed.scrollTop + feed.clientHeight * 3 > feed.scrollHeight) more(3);
   const cards = feed.children;
-  if (cards.length > 40){ const h = cards[0].offsetHeight; for (let i = 0; i < 10; i++){ seen.unobserve(cards[0]); cards[0].remove() } feed.scrollTop -= h * 10 }
+  if (cards.length > 40){ const h = cards[0].offsetHeight; for (let i = 0; i < 10; i++){ seen.unobserve(cards[0]); vidSeen.unobserve(cards[0]); if (cards[0]._hls) cards[0]._hls.destroy(); cards[0].remove() } feed.scrollTop -= h * 10 }
 }, { passive:true });
 
 function toggleSave(st, btn){

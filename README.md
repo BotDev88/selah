@@ -120,3 +120,11 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - Exercises: study the list, tap the books in order, what comes next or before, fill the gap, and which section a book is in.
 - **Final test:** 10 questions, one try each. 8 or more right earns the trophy.
 - XP: +5 per lesson and +15 for passing the test, each once a day.
+
+## Video cards
+- On the **All** feed, roughly every 6th card is a short Bible video from the YouVersion Platform (the "Extra-Biblical content" licence). If the licence isn't active, the API sends back no videos and the feed simply shows verses.
+- A video plays silently when it's mostly on screen and pauses when you scroll away. Tap the speaker for sound.
+- **Read the passage** opens the linked chapter, and **YouVersion ↗** opens the video on bible.com.
+- Watching for 20 seconds (or most of a short video) counts like reading one verse, using the same sliding scale.
+- iPhones play the streams natively. Other phones use `hls.light.min.js` (hls.js, Apache-2.0 licence), which only loads when needed. If a video can't play, the card shows a "Watch on YouVersion" button.
+- The Worker must allow video requests: use the latest `worker.js` (it allows `/v1/videos`).
