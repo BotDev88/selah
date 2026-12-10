@@ -7,6 +7,18 @@ self.SELAH_PRAYERS = [
   { id:'lords', cat:'Jesus taught us', title:"The Lord's Prayer", scripture:'MAT.6.9-13',
     intro:"These are Jesus' own words, when He taught His disciples how to pray. Shown straight from the Bible." },
 
+  { id:'communion', cat:'Jesus taught us', title:'Holy Communion',
+    intro:'Pray this as you come to the Lord\'s Table. The verses below show what Jesus did on the night He was betrayed.',
+    text:`Lord Jesus, as I come to Your table, I remember You.
+Thank You for Your body, given for me, and for Your blood, poured out for the forgiveness of my sins.
+Search my heart, Lord. Show me anything I need to confess, and I lay it down before You now.
+I receive Your forgiveness and Your grace. Help me to forgive others as You have forgiven me.
+As I eat this bread and drink this cup, I remember Your death and look forward to the day You come again.
+Thank You for the new covenant in Your blood, and for making me one with You and with Your people.
+Fill me with Your life and strength, so that I may live for You.
+In Your name I pray, Amen.`,
+    refs:['1CO.11.23', '1CO.11.24', '1CO.11.25', '1CO.11.26', '1CO.11.28', 'JHN.6.35'] },
+
   { id:'salvation', cat:'Salvation', title:'Prayer of salvation',
     intro:'If you want to give your life to Jesus, you can pray this from your heart. The words matter less than the faith behind them.',
     text:`Heavenly Father,
