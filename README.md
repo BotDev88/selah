@@ -56,9 +56,9 @@ apiBase: "https://selah-bible.yourname.workers.dev",
 
 ## XP, daily goal and streaks
 - **Daily goal: 20 XP.** Your streak only grows on days you reach it.
-- **Verses:** +1 XP, but only if the verse stays on screen long enough to read (3 to 8 seconds, depending on length). Fast swiping earns nothing. At most 10 XP a day comes from verses.
+- **Verses:** the card must stay on screen long enough to read: 3 to 8 seconds, depending on length. Fast swiping earns nothing. The first 10 verses a day give 1 XP each, the next 20 give ½, the next 40 give ¼, and so on. Scrolling never stops paying, but each stretch takes twice as long. 30 verses reach the daily goal on their own.
 - **Chapters:** +10 XP. The button unlocks only after you scroll to the end and spend a fair reading time (20 to 90 seconds, depending on length). Each chapter pays once a day. Your plan chapter always counts, plus up to 3 other chapters a day. Undo and re-marking never pays twice.
-- In practice: about 10 verses plus your plan chapter, or two chapters, reaches the goal.
+- In practice: 10 verses plus one chapter, or two chapters, or about 30 verses reaches the goal.
 - Tap the green ring at the top to see today's progress and the rules.
 
 ### The devil

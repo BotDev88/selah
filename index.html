@@ -375,7 +375,8 @@ const API = (CFG.apiBase || '').replace(/\/$/, '');
 const DEFAULT_ID = CFG.defaultBibleId || 316;          // 316 = TS2009 on YouVersion
 const PREFER = (CFG.preferredVersions || ['TS2009', 'WMB']).map(a => String(a).toUpperCase());   // first one your App Key has wins
 const DAILY_GOAL = 20, XP_VERSE = 1, XP_CHAPTER = 10;
-const VERSE_CAP = 10;        // max XP from scrolling verses per day
+const VERSE_CAP = 10;        // cards per day at full XP; after that each stretch is twice as long and pays half (10 @1, 20 @0.5, 40 @0.25 …)
+const MIN_VERSE_XP = 1 / 64; // never smaller than this
 const FREE_CHAPTER_CAP = 3;  // max chapters outside plans that earn XP per day
 const USFM = 'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
 const CARD_COLS = [['#4AA8FF','#1F78D6'],['#FFC23D','#D99400'],['#8E7CFF','#6450DB'],['#3CCB9A','#1E9C72'],['#FF8A7A','#DB5E4D'],['#4CC3DC','#2391AA'],['#9BD04F','#6FA22A'],['#FFA24D','#D9771F']];
@@ -455,6 +456,9 @@ let prog = store.get('selah.xp', { total:0, days:{} });
 const memo = new Map();   // in-session only; Bible text is never stored permanently
 
 /* ---------- XP, streak, daily goal ---------- */
+const FRAC = { 2:'½', 4:'¼', 8:'⅛' };
+const cardXP = x => x >= 1 ? fmtXP(x) : (FRAC[Math.round(1 / x)] || '1/' + Math.round(1 / x));   // one card's XP, shown as a fraction
+const fmtXP = n => { const r = Math.round(n * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1) };
 const goalMet = d => (prog.days[d] || 0) >= DAILY_GOAL;   // a streak day = daily goal reached
 function streak(){
   let d = today(), n = 0;
@@ -465,7 +469,7 @@ function streak(){
 function paintStats(){
   const s = streak(), t = prog.days[today()] || 0, pct = Math.min(1, t / DAILY_GOAL);
   $('#streakN').textContent = s; $('#statFire').classList.toggle('cold', !goalMet(today()));
-  $('#xpN').textContent = prog.total;
+  $('#xpN').textContent = fmtXP(prog.total);
   $('#goalArc').style.strokeDashoffset = (94.25 * (1 - pct)).toFixed(2);
   $('#goalPct').textContent = pct >= 1 ? '✓' : Math.round(pct * 100) + '%';
   $('#goalPct').style.fontSize = pct >= 1 ? '16px' : '';
@@ -599,14 +603,17 @@ function pick(){
 }
 const savedKey = (r, id) => r.join('.') + '@' + id;
 const isSaved = (r, id) => saved.some(s => savedKey(s.r, s.ver) === savedKey(r, id));
-// Verse XP only counts if the verse stays on screen long enough to read it, and only up to VERSE_CAP a day
+// Verse XP only counts if the verse stays on screen long enough to read it, and gets smaller the more you scroll in a day
 const dwell = t => Math.min(8, Math.max(3, t.length / 20)) * 1000;
+// XP for the next card, given how many cards already counted today: 10 cards at 1, next 20 at 0.5, next 40 at 0.25 …
+function verseValue(n){ const tier = Math.floor(Math.log2(n / VERSE_CAP + 1)); return Math.max(MIN_VERSE_XP, XP_VERSE / 2 ** tier) }
 function verseXP(el){
   if (el._counted) return; el._counted = true;
   const d = today(); prog.vx = prog.vx && prog.vx.day === d ? prog.vx : { day:d, n:0 };
-  if (prog.vx.n >= VERSE_CAP){ if (!prog.vx.told){ prog.vx.told = 1; goalNudge(el) } return }
-  prog.vx.n += XP_VERSE; addXP(XP_VERSE);
-  const f = document.createElement('div'); f.className = 'xpfly'; f.textContent = `+${XP_VERSE} XP`; el.appendChild(f); setTimeout(() => f.remove(), 1000);
+  const xp = verseValue(prog.vx.n);
+  prog.vx.n += 1; addXP(xp);
+  const f = document.createElement('div'); f.className = 'xpfly'; f.textContent = `+${cardXP(xp)} XP`; el.appendChild(f); setTimeout(() => f.remove(), 1000);
+  if (prog.vx.n === VERSE_CAP && !prog.vx.told){ prog.vx.told = 1; goalNudge(el) }   // first slowdown: show the quicker ways
 }
 const seen = new IntersectionObserver(es => es.forEach(e => {
   const el = e.target;
@@ -675,19 +682,19 @@ async function fill(el, st, like, tries = 0){
 function goalNudge(after){
   const left = DAILY_GOAL - (prog.days[today()] || 0);
   if (left <= 0) return toast('Scrolling XP done for today. Your goal is already reached!');
-  toast(`Scrolling gave its 10 XP for today. ${left} XP to go!`);
+  toast(`Verses now give ½ XP each. ${fmtXP(left)} XP to go!`);
   const plan = Object.keys(plans).map(id => ({ id, s:stats(id) })).find(x => !isDone(x.id, x.s.dayNum) && x.s.count < x.s.len);
   const st = after._st || {};
   const el = document.createElement('section');
   el.className = 'card nudge'; el.style.setProperty('--c1', '#5DBB2E'); el.style.setProperty('--c2', '#3F8F18');
   el.innerHTML = `<div class="vcard" style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 6px">${DOVE}</div>
-    <h2 style="font-size:24px;font-weight:900;line-height:1.2">${left} XP to keep your streak!</h2>
-    <p style="color:var(--muted);margin:8px 0 18px;font-size:16px">You've earned all 10 XP from scrolling today. Finish your goal by reading or learning:</p>
+    <h2 style="font-size:24px;font-weight:900;line-height:1.2">${fmtXP(left)} XP to keep your streak!</h2>
+    <p style="color:var(--muted);margin:8px 0 18px;font-size:16px">From now on each verse gives ½ XP (then ¼, and so on). The quickest way to finish your goal:</p>
     <div style="display:grid;gap:12px">
       ${plan ? `<button class="btn green wide" data-n="plan">Read today: ${esc(bookName(plan.s.def.b))} ${plan.s.def.from + plan.s.dayNum - 1} · +10</button>` : ''}
       ${st.r ? `<button class="btn ${plan ? 'white' : 'green'} wide" data-n="chap">Read ${esc(bookName(st.r[0]))} ${st.r[1] + 1} · +10</button>` : ''}
       <button class="btn white wide" data-n="learn">Practise a verse · +5</button>
-    </div><p style="color:var(--muted);margin-top:14px;font-size:13px">You can keep scrolling too. It just won't add more XP today.</p></div>`;
+    </div><p style="color:var(--muted);margin-top:14px;font-size:13px">Or keep scrolling: about 20 more verses also reaches the goal.</p></div>`;
   el.querySelector('[data-n=plan]')?.addEventListener('click', () => openChapter(plan.s.def.b, plan.s.def.from + plan.s.dayNum - 2, { plan:plan.id, day:plan.s.dayNum }));
   el.querySelector('[data-n=chap]')?.addEventListener('click', () => openChapter(st.r[0], st.r[1], { v:st.r[2], verId:st.ver.id }));
   el.querySelector('[data-n=learn]').addEventListener('click', () => tab('learn'));
@@ -749,9 +756,9 @@ function creditChapter(b, c, isPlan){
   addXP(XP_CHAPTER); return XP_CHAPTER;
 }
 function showGoal(){
-  const t = prog.days[today()] || 0, vx = prog.vx && prog.vx.day === today() ? prog.vx.n : 0;
-  openSheet('Daily goal', `<div class="note" style="font-size:16px;color:var(--ink)"><b>${t} of ${DAILY_GOAL} XP today.</b> Reach ${DAILY_GOAL} XP to keep your streak, or the devil comes for it.</div>
-    <p>+${XP_VERSE} XP for each verse you actually read (up to ${VERSE_CAP} a day). You've earned ${vx}.</p>
+  const t = prog.days[today()] || 0, vx = prog.vx && prog.vx.day === today() ? prog.vx.n : 0, nextXp = verseValue(vx);
+  openSheet('Daily goal', `<div class="note" style="font-size:16px;color:var(--ink)"><b>${fmtXP(t)} of ${DAILY_GOAL} XP today.</b> Reach ${DAILY_GOAL} XP to keep your streak, or the devil comes for it.</div>
+    <p>Verses you actually read: the first ${VERSE_CAP} give 1 XP each, the next 20 give ½, the next 40 give ¼, and so on. You've read ${vx} today, so the next one gives ${cardXP(nextXp)} XP.</p>
     <p>+${XP_CHAPTER} XP for reading a chapter to the end: your plan chapter, plus up to ${FREE_CHAPTER_CAP} others a day.</p>`);
 }
 let reading = null, readTimer = null;
@@ -976,7 +983,7 @@ function celebrate(id, day, got = XP_CHAPTER){
   $('#celDove').innerHTML = DOVE;
   $('#celTitle').textContent = all ? 'Plan complete!' : 'Chapter complete!';
   $('#celMsg').textContent = all ? `You finished ${s.def.title}. What a journey!` : `${bookName(s.def.b)} ${s.def.from + day - 1} is done. Keep walking with the Word.`;
-  $('#celTiles').innerHTML = [['XP earned', got ? '+' + got : '0', 'var(--gold)'], ['Today', `${prog.days[today()] || 0}/${DAILY_GOAL}`, '#FF9F1A'], ['Progress', `${s.count}/${s.len}`, 'var(--green)']]
+  $('#celTiles').innerHTML = [['XP earned', got ? '+' + got : '0', 'var(--gold)'], ['Today', `${fmtXP(prog.days[today()] || 0)}/${DAILY_GOAL}`, '#FF9F1A'], ['Progress', `${s.count}/${s.len}`, 'var(--green)']]
     .map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('');
   confetti(); $('#celebrate').classList.add('show'); $('#celGo').focus();
 }
@@ -1253,7 +1260,7 @@ function finishVerse(){
   const totalXp = L.results.reduce((a, r) => a + r.xp, 0);
   $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${L.results.some(r => r.up) ? 'Hidden in your heart!' : 'Practice done!'}</h2>
     <p class="note" style="text-align:left">${L.results.map(r => `<b>${esc(r.ref)}</b>: ${r.up ? 'level up to ' + r.level + '★' : r.down ? 'back to ' + r.level + '★, it will return tomorrow' : r.level + '★, practise again tomorrow'}`).join('<br>')}</p>
-    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${totalXp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${prog.days[today()] || 0}/${DAILY_GOAL}</span></div><div class="tile" style="--t:var(--green)"><b>Verses</b><span>${L.results.length}</span></div></div></div>`;
+    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${totalXp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${fmtXP(prog.days[today()] || 0)}/${DAILY_GOAL}</span></div><div class="tile" style="--t:var(--green)"><b>Verses</b><span>${L.results.length}</span></div></div></div>`;
   foot('<button class="btn green wide" id="lDone">Continue</button>');
   $('#lDone').onclick = closeLesson;
 }
@@ -1465,7 +1472,7 @@ function bookFinish(){
     msg = `${BOOK_UNITS[BK.unit].name}: ${BK.mistakes === 0 ? 'no mistakes.' : BK.mistakes + ' mistake' + (BK.mistakes === 1 ? '' : 's') + '. Practise it again any time.'}`;
   }
   $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${esc(title)}</h2><p class="note">${esc(msg)}</p>
-    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${prog.days[today()] || 0}/${DAILY_GOAL}</span></div><div class="tile" style="--t:#8E7CFF"><b>Lessons</b><span>${BOOK_UNITS.filter((_, u) => unitDone(u)).length}/8</span></div></div></div>`;
+    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${fmtXP(prog.days[today()] || 0)}/${DAILY_GOAL}</span></div><div class="tile" style="--t:#8E7CFF"><b>Lessons</b><span>${BOOK_UNITS.filter((_, u) => unitDone(u)).length}/8</span></div></div></div>`;
   foot('<button class="btn green wide" id="lDone">Continue</button>');
   $('#lDone').onclick = () => { closeLesson(); learnMode = 'books'; renderLearn() };
   if (BK.unit === 'final' && BK.right >= 8) confetti();
