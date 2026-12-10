@@ -34,7 +34,7 @@ svg{display:block}
 
 /* chunky 3D button */
 .btn{--c:var(--blue);--d:var(--blue-d);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:16px;
-  background:var(--c);color:#fff;font-weight:900;font-size:16px;letter-spacing:.04em;text-transform:uppercase;box-shadow:0 5px 0 var(--d);transition:transform .08s,box-shadow .08s}
+  background:var(--c);color:#fff;font-weight:900;font-size:16px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 5px 0 var(--d);transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translateY(5px);box-shadow:0 0 0 var(--d)}
 .btn.green{--c:var(--green);--d:var(--green-d)}.btn.gold{--c:var(--gold);--d:var(--gold-d)}
 .btn.white{--c:#fff;--d:var(--line);color:var(--blue);border:2px solid var(--line)}
@@ -101,6 +101,9 @@ svg{display:block}
 .verse.wait{opacity:.25}
 .ref{margin-top:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ref .rt{font-size:15px;font-weight:900;color:#fff;background:var(--c2);padding:6px 12px;border-radius:12px}
+.ref .yv{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:var(--blue);background:#EAF3FF;border:2px solid #A9CDFF;border-radius:10px;padding:4px 9px;text-decoration:none;box-shadow:0 3px 0 #A9CDFF}
+.ref .yv:active{transform:translateY(3px);box-shadow:none}
+.ref .yv svg{width:13px;height:13px}
 .ref .vb{font-size:12px;font-weight:900;color:var(--muted);border:2px solid var(--line);border-radius:10px;padding:4px 8px}
 .actions{position:relative;z-index:1;display:flex;gap:12px;margin-top:22px}
 .act{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 2px #0003}
@@ -493,6 +496,8 @@ const kjvText = ([b,c,v]) => KJV[b][1][c][v];
 const bookName = b => KJV[b][0];
 const refStr = ([b,c,v]) => `${bookName(b)} ${c+1}:${v+1}`;
 const usfm = ([b,c,v]) => v == null ? `${USFM[b]}.${c+1}` : `${USFM[b]}.${c+1}.${v+1}`;
+// bible.com link for the same passage and version (opens the YouVersion Bible App when it's installed). Built-in KJV = 1 on bible.com
+const bibleUrl = (r, verId) => `https://www.bible.com/bible/${typeof verId === 'number' ? verId : 1}/${usfm(r)}`;
 
 async function getVerse(r, id = ver.id){
   if (id === 'kjv') return { text: kjvText(r), ref: refStr(r) };
@@ -580,7 +585,7 @@ function card(fixed){
   const tag = fixed ? `${ICON.star}<span>Verse of the Day · ${new Date().toLocaleDateString(undefined, { day:'numeric', month:'short' })}</span>` : `${ICON.sun}<span>Verse for you</span>`;
   el.innerHTML = `<div class="vcard"><div class="vtag">${tag}</div>
       <p class="verse wait">Loading…</p>
-      <div class="ref"><span class="rt">…</span><button class="vb"></button></div></div>
+      <div class="ref"><span class="rt">…</span><button class="vb"></button><a class="yv" target="_blank" rel="noopener" hidden>Read in YouVersion <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div></div>
     <div class="actions">
       <button class="act like"><span class="ic">${ICON.heart}</span>Save</button>
       <button class="act chap"><span class="ic">${ICON.book}</span>Chapter</button>
@@ -623,6 +628,8 @@ async function fill(el, st, like, tries = 0){
   p.className = 'verse' + (st.text.length > 260 ? ' xlong' : st.text.length > 150 ? ' long' : '');
   el.querySelector('.rt').textContent = st.ref;
   el.querySelector('.vb').textContent = st.ver.abbr;
+  const yv = el.querySelector('.yv'); yv.href = bibleUrl(r, st.ver.id); yv.hidden = false;
+  yv.setAttribute('aria-label', `Read ${st.ref} in YouVersion`);
   like.classList.toggle('liked', isSaved(r, st.ver.id));
   const rc = el.getBoundingClientRect();
   if (rc.top >= -10 && rc.top < innerHeight * .3 && !el._counted){ seen.unobserve(el); seen.observe(el) }
@@ -699,7 +706,8 @@ async function openChapter(b, c, o = {}){
   if (planDone) btn = '<button class="btn white small" id="markBtn">Read ✓ Undo</button>';
   else if (o.plan || (!creditedToday && freeLeft)) btn = '<button class="btn green" id="markBtn" disabled style="opacity:.55">Keep reading…</button>';
   else if (creditedToday) btn = '<span style="color:var(--green);font-weight:900">Read today ✓</span>';
-  openSheet(`${bookName(b)} ${c+1}`, '<div class="empty">Loading…</div>', { nav:!o.plan, foot:`<span style="color:var(--muted);font-size:13px;font-weight:900">${esc(vmeta.abbr || '')}</span>${btn}` });
+  const yvLink = `<a class="btn white small" href="${bibleUrl([b, c], vid)}" target="_blank" rel="noopener">YouVersion ↗</a>`;
+  openSheet(`${bookName(b)} ${c+1}`, '<div class="empty">Loading…</div>', { nav:!o.plan, foot:`<span style="color:var(--muted);font-size:13px;font-weight:900">${esc(vmeta.abbr || '')}</span>${yvLink}${btn}` });
   $('#sheetPrev').disabled = b === 0 && c === 0;
   $('#sheetNext').disabled = b === 65 && c === KJV[65][1].length - 1;
   const mb = $('#markBtn');
