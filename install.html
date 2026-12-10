@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Selah — Pause and reflect</title>
+<meta name="description" content="Install Selah on your phone: scroll Scripture one verse at a time, keep a streak and follow daily reading plans. Free, no app store needed.">
+<meta name="theme-color" content="#2E8BFF">
+<meta property="og:title" content="Selah — Scroll the Word">
+<meta property="og:description" content="A free Bible app: one verse per swipe, daily reading plans and streaks. Install it in one tap.">
+<meta property="og:image" content="icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#2E8BFF;--blue-d:#1B67C7;--gold:#FFB21A;--gold-d:#D98B00;--green:#5DBB2E;--green-d:#3F8F18;--ink:#2B3445;--muted:#8792A6;--line:#E4E9F1;
+  --font:"Nunito",ui-rounded,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font-family:var(--font);font-weight:800;color:var(--ink);background:#fff;min-height:100vh}
+button,a{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:linear-gradient(160deg,#4AA8FF,#2E8BFF 55%,#1B67C7);color:#fff;text-align:center;padding:calc(env(safe-area-inset-top) + 34px) 22px 70px;border-radius:0 0 36px 36px;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:#ffffff14;right:-160px;top:-160px}
+.app{display:inline-block;width:104px;height:104px;border-radius:26px;overflow:hidden;box-shadow:0 8px 0 #1B67C7,0 14px 30px #0003}
+.app img{width:100%;height:100%;display:block}
+h1{font-size:46px;font-weight:900;line-height:1;margin-top:18px;text-shadow:0 4px 0 #1B67C7}
+.tag{font-size:18px;opacity:.95;margin-top:8px}
+.facts{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px}
+.facts span{background:#ffffff26;border-radius:999px;padding:6px 12px;font-size:13px}
+main{max-width:480px;margin:-44px auto 0;padding:0 18px calc(env(safe-area-inset-bottom) + 100px);position:relative}
+.panel{background:#fff;border:2px solid var(--line);border-radius:24px;padding:22px 20px;box-shadow:0 6px 0 var(--line)}
+.btn{--c:var(--green);--d:var(--green-d);display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:58px;padding:0 20px;border:0;border-radius:18px;cursor:pointer;
+  background:var(--c);color:#fff;font-size:19px;font-weight:900;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 0 var(--d);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 var(--d)}
+.btn.blue{--c:var(--blue);--d:var(--blue-d)}.btn.white{--c:#fff;--d:var(--line);color:var(--blue);border:2px solid var(--line);font-size:16px;min-height:50px}
+.btn svg{width:26px;height:26px}
+.btn + .btn{margin-top:14px}
+.panel h2{font-size:22px;font-weight:900;margin-bottom:6px}
+.panel p{color:var(--muted);font-size:16px;line-height:1.45;margin-bottom:16px}
+.steps{list-style:none;counter-reset:s;display:grid;gap:12px;margin:6px 0 4px}
+.steps li{counter-increment:s;display:flex;align-items:center;gap:12px;font-size:17px;line-height:1.35}
+.steps li::before{content:counter(s);flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;box-shadow:0 3px 0 var(--blue-d)}
+.ic{display:inline-flex;vertical-align:middle;width:30px;height:30px;border-radius:9px;border:2px solid var(--line);align-items:center;justify-content:center;color:var(--blue);margin:0 2px}
+.ic svg{width:18px;height:18px}
+.qr{display:grid;place-items:center;padding:14px;border:2px solid var(--line);border-radius:20px;margin:4px auto 10px;width:max-content;background:#fff}
+.qr canvas,.qr img{width:200px!important;height:200px!important;image-rendering:pixelated}
+.url{text-align:center;color:var(--blue);font-size:15px;word-break:break-all}
+.small{color:var(--muted);font-size:14px;text-align:center;margin-top:16px;line-height:1.5}
+.small a{color:var(--blue)}
+.ok{text-align:center}.ok .dove{width:150px;margin:0 auto 8px;animation:hop .9s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-10px)}}
+.arrow{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 8px);transform:translateX(-50%);z-index:5;display:none;flex-direction:column;align-items:center;gap:4px;color:var(--blue);font-size:14px;font-weight:900;animation:point 1.1s ease-in-out infinite}
+.arrow.show{display:flex}
+.arrow svg{width:40px;height:40px}
+@keyframes point{50%{transform:translate(-50%,10px)}}
+.feat{display:grid;gap:10px;margin-top:22px}
+.feat div{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-size:16px}
+.feat b{flex:none;width:42px;height:42px;border-radius:14px;display:grid;place-items:center;color:#fff;font-size:18px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="app"><img src="icons/icon-512.png" alt="Selah app icon"></div>
+  <h1>Selah</h1>
+  <p class="tag">Pause and reflect, one verse at a time</p>
+  <div class="facts"><span>Free</span><span>No app store</span><span>Works offline</span></div>
+</header>
+
+<main>
+  <!-- Android / desktop Chrome / Edge / Samsung: real one-tap install -->
+  <section class="panel" id="pOneTap" hidden>
+    <h2>Install in one tap</h2>
+    <p>Selah goes on your home screen like any other app.</p>
+    <button class="btn" id="installBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6 10l6 6 6-6M5 21h14"/></svg>Install Selah</button>
+    <a class="btn white" id="apkBtn" hidden>Download the Android app (.apk)</a>
+  </section>
+
+  <!-- iPhone / iPad -->
+  <section class="panel" id="pIOS" hidden>
+    <h2>Add Selah to your iPhone</h2>
+    <p>Apple only allows this from the Share menu. It takes 2 taps:</p>
+    <ol class="steps">
+      <li><span>Tap <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg></span> <b>Share</b> at the bottom of Safari</span></li>
+      <li><span>Scroll down and tap <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></span> <b>Add to Home Screen</b>, then <b>Add</b></span></li>
+    </ol>
+    <p class="small" id="iosOther" hidden>Not in Safari? Copy this page's link and open it in Safari first.</p>
+  </section>
+
+  <!-- Android, but the browser has not offered one-tap yet -->
+  <section class="panel" id="pAndroidManual" hidden>
+    <h2>Install Selah</h2>
+    <p>Your browser needs one extra step:</p>
+    <ol class="steps">
+      <li><span>Tap the menu <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span> at the top right</span></li>
+      <li><span>Tap <b>Install app</b> or <b>Add to Home screen</b></span></li>
+    </ol>
+    <a class="btn white" id="apkBtn2" hidden style="margin-top:16px">Download the Android app (.apk)</a>
+  </section>
+
+  <!-- Computer -->
+  <section class="panel" id="pDesktop" hidden>
+    <h2>Scan to get it on your phone</h2>
+    <p>Point your phone's camera at this code.</p>
+    <div class="qr" id="qr"></div>
+    <div class="url" id="qrUrl"></div>
+  </section>
+
+  <!-- Already installed / just installed -->
+  <section class="panel ok" id="pDone" hidden>
+    <div class="dove" id="dove"></div>
+    <h2>Selah is installed!</h2>
+    <p>Find Pax on your home screen and tap to open.</p>
+  </section>
+
+  <a class="btn blue" href="./" style="margin-top:22px">Open Selah in the browser</a>
+
+  <div class="feat">
+    <div><b style="background:#4AA8FF">1</b>Swipe through Scripture, one verse at a time</div>
+    <div><b style="background:#5DBB2E">31</b>Daily reading plans like the Proverbs challenge</div>
+    <div><b style="background:#FFB21A">XP</b>Keep your streak, or the devil takes it!</div>
+  </div>
+  <p class="small">No sign-up, no ads. Your progress stays on your phone.</p>
+</main>
+
+<div class="arrow" id="arrow"><span>Tap Share</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M6 13l6 6 6-6"/></svg></div>
+
+<script src="config.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const ua = navigator.userAgent;
+const isIOS = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const isAndroid = /android/i.test(ua);
+const isSafari = isIOS && /safari/i.test(ua) && !/crios|fxios|edgios|opios|gsa\//i.test(ua);
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+const appUrl = new URL('./', location.href).href;
+const apk = (window.SELAH_CONFIG || {}).apkUrl;
+let deferred = null;
+
+function show(id){ ['pOneTap','pIOS','pAndroidManual','pDesktop','pDone'].forEach(p => $('#' + p).hidden = p !== id) }
+function done(){
+  show('pDone');
+  $('#dove').innerHTML = '<img src="icons/icon-512.png" alt="" style="width:100%;border-radius:32px">';
+  $('#arrow').classList.remove('show');
+}
+if (apk){ ['#apkBtn', '#apkBtn2'].forEach(s => { $(s).href = apk; $(s).hidden = false }) }
+
+if (standalone) done();
+else if (isIOS){
+  show('pIOS');
+  if (isSafari) $('#arrow').classList.add('show'); else $('#iosOther').hidden = false;
+} else {
+  // Chrome, Edge, Samsung Internet and others fire this when one-tap install is possible
+  show(isAndroid ? 'pAndroidManual' : 'pDesktop');
+  if (!isAndroid) drawQR();
+}
+
+addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferred = e;
+  if (!standalone) show('pOneTap');
+});
+$('#installBtn').onclick = async () => {
+  if (!deferred) return;
+  deferred.prompt();
+  const { outcome } = await deferred.userChoice;
+  deferred = null;
+  if (outcome === 'accepted') done();
+};
+addEventListener('appinstalled', done);
+
+function drawQR(){
+  $('#qrUrl').textContent = location.href.split('#')[0];
+  const s = document.createElement('script');
+  s.src = 'qrcode.js';   // qrcode-generator by Kazuhiko Arase, MIT licence, bundled with the app
+  s.onload = () => {
+    const q = qrcode(0, 'M'); q.addData(location.href.split('#')[0]); q.make();
+    $('#qr').innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
+    const svg = $('#qr svg'); svg.style.width = svg.style.height = '200px';
+    svg.querySelectorAll('path,rect').forEach(n => { if (n.getAttribute('fill') === 'black') n.setAttribute('fill', '#2B3445') });
+  };
+  s.onerror = () => { $('#qr').hidden = true };
+  document.body.appendChild(s);
+}
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>

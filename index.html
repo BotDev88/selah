@@ -285,6 +285,8 @@ const CFG = window.SELAH_CONFIG || {};
 const API = (CFG.apiBase || '').replace(/\/$/, '');
 const DEFAULT_ID = CFG.defaultBibleId || 316;          // 316 = TS2009 on YouVersion
 const DAILY_GOAL = 20, XP_VERSE = 1, XP_CHAPTER = 10;
+const VERSE_CAP = 10;        // max XP from scrolling verses per day
+const FREE_CHAPTER_CAP = 3;  // max chapters outside plans that earn XP per day
 const USFM = 'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
 const CARD_COLS = [['#4AA8FF','#1F78D6'],['#FFC23D','#D99400'],['#8E7CFF','#6450DB'],['#3CCB9A','#1E9C72'],['#FF8A7A','#DB5E4D'],['#4CC3DC','#2391AA'],['#9BD04F','#6FA22A'],['#FFA24D','#D9771F']];
 const UNIT_COLS = [['#5DBB2E','#3F8F18'],['#2E8BFF','#1B67C7'],['#8E7CFF','#6450DB'],['#FF9F1A','#D97A00'],['#E85DA0','#B83A78']];
@@ -360,15 +362,16 @@ let prog = store.get('selah.xp', { total:0, days:{} });
 const memo = new Map();   // in-session only; Bible text is never stored permanently
 
 /* ---------- XP, streak, daily goal ---------- */
+const goalMet = d => (prog.days[d] || 0) >= DAILY_GOAL;   // a streak day = daily goal reached
 function streak(){
   let d = today(), n = 0;
-  if (!((prog.days[d] || 0) >= 5)) d = addDays(d, -1);
-  while ((prog.days[d] || 0) >= 5){ n++; d = addDays(d, -1) }
+  if (!goalMet(d)) d = addDays(d, -1);
+  while (goalMet(d)){ n++; d = addDays(d, -1) }
   return n;
 }
 function paintStats(){
   const s = streak(), t = prog.days[today()] || 0, pct = Math.min(1, t / DAILY_GOAL);
-  $('#streakN').textContent = s; $('#statFire').classList.toggle('cold', !((prog.days[today()] || 0) >= 5));
+  $('#streakN').textContent = s; $('#statFire').classList.toggle('cold', !goalMet(today()));
   $('#xpN').textContent = prog.total;
   $('#goalArc').style.strokeDashoffset = (94.25 * (1 - pct)).toFixed(2);
   $('#goalPct').textContent = Math.round(pct * 100) + '%';
@@ -379,17 +382,16 @@ function addXP(n){
   const keep = Object.keys(prog.days).sort().slice(-400); prog.days = Object.fromEntries(keep.map(k => [k, prog.days[k]]));
   store.set('selah.xp', prog); paintStats();
   if (prog.stolen && prog.stolen.day === d && before + n >= DAILY_GOAL) return winBack();
-  if (before < DAILY_GOAL && before + n >= DAILY_GOAL) toast('Daily goal reached! Well done');
-  else if (before < 5 && before + n >= 5) toast(`Streak kept: ${streak()} day${streak() === 1 ? '' : 's'}`);
+  if (before < DAILY_GOAL && before + n >= DAILY_GOAL) toast(`Daily goal reached! ${streak()}-day streak`);
 }
 /* ---------- the devil: steals your streak and XP when you skip days ---------- */
-function lastActive(){ return Object.keys(prog.days).filter(d => d < today() && (prog.days[d] || 0) >= 5).sort().pop() }
+function lastActive(){ return Object.keys(prog.days).filter(d => d < today() && goalMet(d)).sort().pop() }
 function checkDevil(){
   if (location.hash === '#devil') return showDevil({ streak:7, xp:20, missed:2, demo:true });
   if (prog.stolen && prog.stolen.day !== today()) { prog.stolen = null; store.set('selah.xp', prog) }   // not won back in time
-  const la = lastActive(); if (!la || (prog.days[today()] || 0) >= 5 || prog.devilDay === today()) return;
+  const la = lastActive(); if (!la || goalMet(today()) || prog.devilDay === today()) return;
   const missed = dayDiff(la, today()) - 1; if (missed < 1) return;
-  let lost = 0, d = la; while ((prog.days[d] || 0) >= 5){ lost++; d = addDays(d, -1) }
+  let lost = 0, d = la; while (goalMet(d)){ lost++; d = addDays(d, -1) }
   const take = Math.min(prog.total, 10 * missed, 50);
   prog.total -= take; prog.devilDay = today(); prog.stolen = take ? { xp:take, day:today() } : null;
   store.set('selah.xp', prog); paintStats();
@@ -421,9 +423,9 @@ function winBack(){
     .map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('');
   confetti(); $('#celebrate').classList.add('show');
 }
-$('#statFire').onclick = () => toast(`${streak()}-day streak. Earn 5 XP a day to keep it.`);
-$('#statXp').onclick = () => toast(`${prog.total} XP total. +${XP_VERSE} per verse, +${XP_CHAPTER} per chapter`);
-$('#goalRing').onclick = () => toast(`Today: ${prog.days[today()] || 0} of ${DAILY_GOAL} XP`);
+$('#statFire').onclick = () => toast(`${streak()}-day streak. Reach ${DAILY_GOAL} XP a day to keep it.`);
+$('#statXp').onclick = () => toast(`${prog.total} XP total`);
+$('#goalRing').onclick = showGoal;
 
 /* ---------- data ---------- */
 async function api(path){
@@ -492,12 +494,19 @@ function pick(){
 }
 const savedKey = (r, id) => r.join('.') + '@' + id;
 const isSaved = (r, id) => saved.some(s => savedKey(s.r, s.ver) === savedKey(r, id));
+// Verse XP only counts if the verse stays on screen long enough to read it, and only up to VERSE_CAP a day
+const dwell = t => Math.min(8, Math.max(3, t.length / 20)) * 1000;
+function verseXP(el){
+  if (el._counted) return; el._counted = true;
+  const d = today(); prog.vx = prog.vx && prog.vx.day === d ? prog.vx : { day:d, n:0 };
+  if (prog.vx.n >= VERSE_CAP){ if (!prog.vx.told){ prog.vx.told = 1; toast('Verse XP maxed today. Read a chapter for more!') } return }
+  prog.vx.n += XP_VERSE; addXP(XP_VERSE);
+  const f = document.createElement('div'); f.className = 'xpfly'; f.textContent = `+${XP_VERSE} XP`; el.appendChild(f); setTimeout(() => f.remove(), 1000);
+}
 const seen = new IntersectionObserver(es => es.forEach(e => {
   const el = e.target;
-  if (e.isIntersecting && el._st && el._st.text && !el._counted){
-    el._counted = true; addXP(XP_VERSE);
-    const f = document.createElement('div'); f.className = 'xpfly'; f.textContent = `+${XP_VERSE} XP`; el.appendChild(f); setTimeout(() => f.remove(), 1000);
-  }
+  clearTimeout(el._dw);
+  if (e.isIntersecting && el._st && el._st.text && !el._counted) el._dw = setTimeout(() => verseXP(el), dwell(el._st.text));
 }), { threshold:.7 });
 
 function card(){
@@ -585,7 +594,7 @@ function openSheet(title, html, opts = {}){
   $('#sheetFoot').hidden = !opts.foot; $('#sheetFoot').innerHTML = opts.foot || '';
   wrap.classList.add('open'); $('#sheetBody').scrollTop = 0;
 }
-const closeSheet = () => { wrap.classList.remove('open'); reading = null };
+const closeSheet = () => { wrap.classList.remove('open'); reading = null; clearInterval(readTimer) };
 $('#sheetBg').onclick = closeSheet; $('#sheetX').onclick = closeSheet;
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet() });
 
@@ -595,17 +604,43 @@ function cleanHTML(html){
   doc.querySelectorAll('*').forEach(n => [...n.attributes].forEach(a => { if (/^on/i.test(a.name) || /javascript:/i.test(a.value)) n.removeAttribute(a.name) }));
   return doc.body.innerHTML;
 }
-let reading = null;
+/* Chapter XP: each chapter pays once a day, plan chapters once ever per plan day,
+   and only after the reader reaches the bottom and has spent a fair reading time */
+function chapterLog(){ const d = today(); if (!prog.ch || prog.ch.day !== d) prog.ch = { day:d, keys:[], free:0 }; return prog.ch }
+function creditChapter(b, c, isPlan){
+  const log = chapterLog(), key = `${b}.${c}`;
+  if (log.keys.includes(key)) return 0;
+  if (!isPlan && log.free >= FREE_CHAPTER_CAP) return 0;
+  log.keys.push(key); if (!isPlan) log.free++;
+  addXP(XP_CHAPTER); return XP_CHAPTER;
+}
+function showGoal(){
+  const t = prog.days[today()] || 0, vx = prog.vx && prog.vx.day === today() ? prog.vx.n : 0;
+  openSheet('Daily goal', `<div class="note" style="font-size:16px;color:var(--ink)"><b>${t} of ${DAILY_GOAL} XP today.</b> Reach ${DAILY_GOAL} XP to keep your streak, or the devil comes for it.</div>
+    <p>+${XP_VERSE} XP for each verse you actually read (up to ${VERSE_CAP} a day). You've earned ${vx}.</p>
+    <p>+${XP_CHAPTER} XP for reading a chapter to the end: your plan chapter, plus up to ${FREE_CHAPTER_CAP} others a day.</p>`);
+}
+let reading = null, readTimer = null;
 async function openChapter(b, c, o = {}){
+  clearInterval(readTimer);
   reading = { b, c, v:o.v, verId:o.verId ?? ver.id };
   const vid = reading.verId, vmeta = vid === 'kjv' ? KJV_VER : (vid === ver.id ? ver : { id:vid, abbr:'', copyright:'' });
-  const planBtn = o.plan ? (isDone(o.plan, o.day) ? '<button class="btn white small" id="markBtn">Read ✓ Undo</button>' : '<button class="btn green" id="markBtn">Mark as read +10 XP</button>') : '';
-  openSheet(`${bookName(b)} ${c+1}`, '<div class="empty">Loading…</div>', { nav:!o.plan, foot:`<span style="color:var(--muted);font-size:13px;font-weight:900">${esc(vmeta.abbr || '')}</span>${planBtn}` });
+  const planDone = o.plan && isDone(o.plan, o.day), creditedToday = chapterLog().keys.includes(`${b}.${c}`);
+  const freeLeft = chapterLog().free < FREE_CHAPTER_CAP;
+  let btn = '';
+  if (planDone) btn = '<button class="btn white small" id="markBtn">Read ✓ Undo</button>';
+  else if (o.plan || (!creditedToday && freeLeft)) btn = '<button class="btn green" id="markBtn" disabled style="opacity:.55">Keep reading…</button>';
+  else if (creditedToday) btn = '<span style="color:var(--green);font-weight:900">Read today ✓</span>';
+  openSheet(`${bookName(b)} ${c+1}`, '<div class="empty">Loading…</div>', { nav:!o.plan, foot:`<span style="color:var(--muted);font-size:13px;font-weight:900">${esc(vmeta.abbr || '')}</span>${btn}` });
   $('#sheetPrev').disabled = b === 0 && c === 0;
   $('#sheetNext').disabled = b === 65 && c === KJV[65][1].length - 1;
-  const mb = $('#markBtn'); if (mb) mb.onclick = () => {
-    const was = isDone(o.plan, o.day); toggleDone(o.plan, o.day);
-    if (!was){ closeSheet(); celebrate(o.plan, o.day) } else openChapter(b, c, o);
+  const mb = $('#markBtn');
+  if (mb) mb.onclick = () => {
+    if (mb.disabled) return;
+    if (planDone){ toggleDone(o.plan, o.day); return openChapter(b, c, o) }
+    const got = creditChapter(b, c, !!o.plan);
+    if (o.plan){ toggleDone(o.plan, o.day); closeSheet(); celebrate(o.plan, o.day, got) }
+    else { toast(got ? `Chapter read +${got} XP` : 'Chapter read'); openChapter(b, c, { verId:vid }) }
   };
   const body = $('#sheetBody');
   if (vid === 'kjv'){
@@ -624,6 +659,24 @@ async function openChapter(b, c, o = {}){
     }
   }
   const h = body.querySelector('.hl'); body.scrollTop = h ? h.offsetTop - 90 : 0;
+  // unlock "Mark as read" after the bottom is reached and enough time has passed (about 6 words a second at most)
+  if (mb && !planDone && reading && reading.b === b && reading.c === c){
+    const words = (body.textContent.match(/\S+/g) || []).length;
+    const need = Math.min(90, Math.max(20, Math.round(words / 6))), start = Date.now();
+    let bottom = false;
+    const atEnd = () => body.scrollTop + body.clientHeight >= body.scrollHeight - 40;
+    body.onscroll = () => { if (atEnd()) bottom = true };
+    const tick = () => {
+      if (!reading || reading.b !== b || reading.c !== c) return clearInterval(readTimer);
+      if (atEnd()) bottom = true;
+      const left = Math.max(0, need - Math.floor((Date.now() - start) / 1000));
+      if (left === 0 && bottom){
+        clearInterval(readTimer); mb.disabled = false; mb.style.opacity = '';
+        mb.textContent = o.plan ? (chapterLog().keys.includes(`${b}.${c}`) ? 'Mark as read' : `Mark as read +${XP_CHAPTER} XP`) : `Finish chapter +${XP_CHAPTER} XP`;
+      } else mb.textContent = left ? `Keep reading… ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')}` : 'Scroll to the end ↓';
+    };
+    tick(); readTimer = setInterval(tick, 1000);
+  }
 }
 function step(dir){
   if (!reading) return;
@@ -685,7 +738,6 @@ function toggleDone(id, day){
   const was = isDone(id, day);
   p.done = was ? p.done.filter(x => x !== day) : [...p.done, day];
   store.set('selah.plans', plans);
-  if (!was) addXP(XP_CHAPTER);
   renderPlans();
 }
 function stats(id){
@@ -743,12 +795,12 @@ function startPlan(id){
   if (!plans[id]) plans[id] = { start:today(), done:[] };
   store.set('selah.plans', plans); renderPlans(); $('#plansView').scrollTop = 0; toast('Plan started. Day 1 is ready!');
 }
-function celebrate(id, day){
+function celebrate(id, day, got = XP_CHAPTER){
   const s = stats(id), all = s.count === s.len;
   $('#celDove').innerHTML = DOVE;
   $('#celTitle').textContent = all ? 'Plan complete!' : 'Chapter complete!';
   $('#celMsg').textContent = all ? `You finished ${s.def.title}. What a journey!` : `${bookName(s.def.b)} ${s.def.from + day - 1} is done. Keep walking with the Word.`;
-  $('#celTiles').innerHTML = [['Total XP', prog.total, 'var(--gold)'], ['Streak', streak() + 'd', '#FF9F1A'], ['Progress', `${s.count}/${s.len}`, 'var(--green)']]
+  $('#celTiles').innerHTML = [['XP earned', got ? '+' + got : '0', 'var(--gold)'], ['Today', `${prog.days[today()] || 0}/${DAILY_GOAL}`, '#FF9F1A'], ['Progress', `${s.count}/${s.len}`, 'var(--green)']]
     .map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('');
   confetti(); $('#celebrate').classList.add('show'); $('#celGo').focus();
 }
@@ -787,10 +839,10 @@ const standalone = matchMedia('(display-mode: standalone)').matches || navigator
 const dismissed = store.get('selah.installNo', false);
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; if (!standalone && !dismissed) $('#install').classList.add('show') });
 if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone && !dismissed){
-  $('#installMsg').textContent = 'Install: tap Share, then "Add to Home Screen"';
-  $('#installGo').style.display = 'none'; $('#install').classList.add('show');
+  $('#installMsg').textContent = 'Put Selah on your home screen';
+  $('#installGo').textContent = 'Show me'; $('#install').classList.add('show');
 }
-$('#installGo').onclick = async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; $('#install').classList.remove('show') };
+$('#installGo').onclick = async () => { if (!deferred) return void (location.href = 'install.html'); deferred.prompt(); await deferred.userChoice; deferred = null; $('#install').classList.remove('show') };
 $('#installNo').onclick = () => { $('#install').classList.remove('show'); store.set('selah.installNo', true) };
 
 if ('serviceWorker' in navigator && location.protocol === 'https:' && !window.BIBLE_DATA) navigator.serviceWorker.register('sw.js').catch(() => {});

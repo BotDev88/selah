@@ -1,9 +1,9 @@
 // Offline support for the app itself and the built-in KJV.
 // Only this site's own files are cached. Bible text from YouVersion is never stored here:
 // their rules allow re-use only within each response's Cache-Control window, which the browser handles.
-const CACHE = 'selah-v4';
-const FILES = ['./', 'index.html', 'config.js', 'kjv.json', 'manifest.webmanifest',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const CACHE = 'selah-v7';
+const FILES = ['./', 'index.html', 'install.html', 'config.js', 'kjv.json', 'manifest.webmanifest',
+  'qrcode.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

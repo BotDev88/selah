@@ -54,8 +54,31 @@ apiBase: "https://selah-bible.yourname.workers.dev",
 - The version's copyright line is shown when reading.
 - Free, non-commercial use. Before adding ads or paid features, read the Terms at platform.youversion.com.
 
-## Streaks and the devil
-- Earn 5 XP in a day to keep your streak (+1 XP per verse, +10 per chapter read in a plan). The daily goal is 20 XP.
+## XP, daily goal and streaks
+- **Daily goal: 20 XP.** Your streak only grows on days you reach it.
+- **Verses:** +1 XP, but only if the verse stays on screen long enough to read (3 to 8 seconds, depending on length). Fast swiping earns nothing. At most 10 XP a day comes from verses.
+- **Chapters:** +10 XP. The button unlocks only after you scroll to the end and spend a fair reading time (20 to 90 seconds, depending on length). Each chapter pays once a day. Your plan chapter always counts, plus up to 3 other chapters a day. Undo and re-marking never pays twice.
+- In practice: about 10 verses plus your plan chapter, or two chapters, reaches the goal.
+- Tap the green ring at the top to see today's progress and the rules.
+
+### The devil
 - If you skip one or more days, the next time you open Selah the devil sneaks in. He takes your streak and 10 XP for each missed day (up to 50).
 - Reach the 20 XP goal that same day and he has to give the XP back. A lost streak stays lost.
 - To see him without losing anything, add `#devil` to the end of the app's address.
+
+## One-tap install page
+Share **install.html** with people: `https://yourname.github.io/selah/install.html`
+- **Android (Chrome, Samsung Internet, Edge):** a big green **Install Selah** button. One tap, then confirm.
+- **iPhone/iPad:** Apple doesn't allow one-tap installs from websites. The page shows a 2-step guide, with an arrow pointing at Safari's Share button.
+- **Computer:** shows a QR code to scan with a phone.
+- If it's already installed, the page says so.
+
+The app itself also shows a small "Put Selah on your home screen" banner. On iPhone, its "Show me" button opens this page.
+
+### Optional: a real Android .apk file
+1. Go to https://www.pwabuilder.com and enter your site address, e.g. `https://yourname.github.io/selah/`.
+2. Click **Package for stores → Android → Generate**, then download the zip.
+3. On GitHub, open your repo → **Releases → Create a new release** and attach the `.apk` from the zip.
+4. Copy the .apk download link into `apkUrl` in `config.js`. A "Download the Android app (.apk)" button then appears on the install page.
+
+People installing the .apk must allow "Install unknown apps" for their browser. For most people, the one-tap web install is simpler.
