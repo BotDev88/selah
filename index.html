@@ -102,9 +102,9 @@ svg{display:block}
 .ref{margin-top:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ref .rt{font-size:15px;font-weight:900;color:#fff;background:var(--c2);padding:6px 12px;border-radius:12px}
 .ref .vb{font-size:12px;font-weight:900;color:var(--muted);border:2px solid var(--line);border-radius:10px;padding:4px 8px}
-.actions{position:relative;z-index:1;display:flex;gap:14px;margin-top:22px}
+.actions{position:relative;z-index:1;display:flex;gap:12px;margin-top:22px}
 .act{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:900;color:#fff;text-shadow:0 1px 2px #0003}
-.act .ic{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--c2);transition:transform .08s,box-shadow .08s}
+.act .ic{width:52px;height:52px;border-radius:18px;display:grid;place-items:center;background:#fff;color:var(--ink);box-shadow:0 5px 0 var(--c2);transition:transform .08s,box-shadow .08s}
 .act:active .ic{transform:translateY(5px);box-shadow:0 0 0 var(--c2)}
 .act svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .act.liked .ic{color:var(--red)}.act.liked svg{fill:var(--red)}
@@ -173,6 +173,42 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .pick select{flex:1;min-width:190px;border:2px solid var(--line);border-radius:16px;padding:0 14px;font-size:16px;font-weight:800;min-height:50px;background:var(--soft)}
 </style>
 <section class="view" id="plansView" aria-label="Reading plans"><div class="wrap" id="plansBody"></div></section>
+<style>
+.mem{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--line);border-radius:18px;margin-bottom:12px;box-shadow:0 4px 0 var(--line)}
+.mem.due{border-color:#FFD98A;box-shadow:0 4px 0 #FFD98A;background:#FFFBEF}
+.mem .tx{flex:1}.mem .t{font-size:17px;font-weight:900}.mem .d{color:var(--muted);font-size:13px;margin-top:2px}
+.stars{display:flex;gap:2px;margin-top:4px}.stars svg{width:16px;height:16px;color:#D5DCE6}.stars svg.on{color:var(--gold)}
+.memx{color:var(--muted);font-size:20px;width:36px;height:36px;border-radius:10px}
+.lesson{position:fixed;inset:0;z-index:75;background:#fff;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 18px calc(env(safe-area-inset-bottom) + 16px)}
+.lesson.show{display:flex}
+.lhead{display:flex;align-items:center;gap:12px}
+.lhead button{font-size:28px;color:var(--muted);width:40px;height:40px}
+.lbar{flex:1;height:16px;border-radius:10px;background:var(--line);overflow:hidden}.lbar i{display:block;height:100%;background:var(--green);border-radius:10px;transition:width .3s;box-shadow:inset 0 4px 0 #ffffff55}
+.lbody{flex:1;overflow-y:auto;padding:22px 2px 10px;max-width:620px;width:100%;margin:0 auto}
+.lbody h2{font-size:22px;font-weight:900;margin-bottom:6px}.lbody .ref{color:var(--blue);font-weight:900;margin:0 0 16px}
+.lverse{font-size:21px;line-height:1.6;font-weight:800}
+.blank{display:inline-block;min-width:64px;border-bottom:3px solid var(--line);margin:0 2px;color:var(--blue)}
+.blank.cur{border-color:var(--blue);background:#EAF3FF;border-radius:6px 6px 0 0}
+.choices{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chip{border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:17px;font-weight:800;box-shadow:0 4px 0 var(--line);background:#fff;transition:transform .08s}
+.chip:active{transform:translateY(3px)}.chip.used{opacity:.25;pointer-events:none}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.chip.bad{border-color:var(--red);color:var(--red)}
+.answer{min-height:90px;border-bottom:2px solid var(--line);padding-bottom:12px;font-size:19px;line-height:1.55;font-weight:800}
+.letters{font-size:24px;letter-spacing:.04em;line-height:1.7;font-weight:900;color:var(--ink);word-spacing:.2em}
+.lesson textarea{width:100%;min-height:140px;border:2px solid var(--line);border-radius:16px;padding:12px;font:inherit;font-size:17px;font-weight:700;background:var(--soft);color:var(--ink)}
+.diff .miss{color:var(--red);text-decoration:underline}.diff .ok{color:var(--green)}
+.lfoot{max-width:620px;width:100%;margin:0 auto;display:grid;gap:10px}
+.lfeedback{border-radius:16px;padding:12px 14px;font-weight:900;font-size:16px}
+.lfeedback.good{background:#E8F7DE;color:var(--green-d)}.lfeedback.bad{background:#FFE6E9;color:var(--red-d)}
+.lres{text-align:center}.lres .dove{width:150px;margin:10px auto}
+</style>
+<section class="view" id="learnView" aria-label="Memorize verses"><div class="wrap" id="learnBody"></div></section>
+<div class="lesson" id="lesson" role="dialog" aria-modal="true" aria-label="Memory lesson">
+  <div class="lhead"><button id="lClose" aria-label="Close lesson">×</button><div class="lbar"><i id="lBar" style="width:0"></i></div></div>
+  <div class="lbody" id="lBody"></div>
+  <div class="lfoot" id="lFoot"></div>
+</div>
 
 <style>
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:35;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;height:calc(var(--nav) + env(safe-area-inset-bottom));
@@ -180,12 +216,14 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:900;color:var(--muted);border-radius:14px;border:2px solid transparent;text-transform:uppercase;letter-spacing:.04em}
 .nav button.on{color:var(--blue);background:#EAF3FF;border-color:#A9CDFF}
 .nav svg{width:28px;height:28px}
+.nav .due{position:absolute;top:2px;right:calc(50% - 26px);min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:900;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+.nav .due[hidden]{display:none}
 </style>
 <nav class="nav" id="nav">
   <button data-tab="feed" class="on"><svg viewBox="0 0 28 28"><rect x="6" y="3" width="16" height="22" rx="5" fill="#58B9FF"/><rect x="9" y="8" width="10" height="3" rx="1.5" fill="#fff"/><rect x="9" y="13" width="7" height="3" rx="1.5" fill="#fff"/></svg>Scroll</button>
   <button data-tab="plans"><svg viewBox="0 0 28 28"><circle cx="9" cy="20" r="5" fill="#5DBB2E"/><circle cx="19" cy="9" r="5" fill="#FFB21A"/><path d="M12 17l4-5" stroke="#C3CAD6" stroke-width="3" stroke-linecap="round"/></svg>Plans</button>
   <button data-tab="saved"><svg viewBox="0 0 28 28"><path fill="#FF5B6E" d="M14 24s-9-5.5-11.2-11C1.3 9.200 3.800 5 8 5c2.4 0 4.100 1.300 5 2.900h2C15.900 6.300 17.600 5 20 5c4.200 0 6.700 4.200 5.200 8C23 18.500 14 24 14 24z"/></svg>Saved</button>
-  <button data-tab="version"><svg viewBox="0 0 28 28"><path fill="#8E7CFF" d="M4 6a2 2 0 0 1 2-2h7v20H6a2 2 0 0 1-2-2zM15 4h7a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-7z"/><path d="M8 9h2M18 9h2" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>Version</button>
+  <button data-tab="learn" style="position:relative"><svg viewBox="0 0 28 28"><path fill="#8E7CFF" d="M4 6a2 2 0 0 1 2-2h7v20H6a2 2 0 0 1-2-2zM15 4h7a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2h-7z"/><path d="M19.5 8.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#FFD24D"/></svg>Learn<b class="due" id="dueBadge" hidden></b></button>
 </nav>
 
 <style>
@@ -345,6 +383,7 @@ const DEVIL_SVG = `<svg viewBox="0 0 170 160" aria-hidden="true"><ellipse cx="82
   <path d="M68 68l4 6 4-5 4 5 4-5 4 5 4-7" fill="#fff"/>
   <circle cx="56" cy="62" r="4" fill="#FF8C9A"/><circle cx="104" cy="62" r="4" fill="#FF8C9A"/></svg>`;
 const ICON = {
+  brain:'<svg viewBox="0 0 24 24"><path d="M12 4v16M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h3M15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h-3"/></svg>',
   heart:'<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.2 8.6 3.3 5 6.8 5c2 0 3.4 1.1 4.2 2.4h2C13.8 6.1 15.2 5 17.2 5c3.5 0 5.6 3.6 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>',
   book:'<svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>',
   share:'<svg viewBox="0 0 24 24"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7M16 6l-4-4-4 4M12 2v14"/></svg>',
@@ -547,6 +586,7 @@ function card(fixed){
       <button class="act chap"><span class="ic">${ICON.book}</span>Chapter</button>
       <button class="act share"><span class="ic">${ICON.share}</span>Share</button>
       <button class="act copy"><span class="ic">${ICON.copy}</span>Copy</button>
+      <button class="act learn"><span class="ic">${ICON.brain}</span>Learn</button>
     </div>
     ${shown === 0 ? '<div class="hint">Swipe up for the next verse ↑</div>' : ''}`;
   shown++;
@@ -556,6 +596,7 @@ function card(fixed){
   el.querySelector('.chap').onclick = () => st.r && openChapter(st.r[0], st.r[1], { v:st.r[2], verId:st.ver.id });
   el.querySelector('.share').onclick = () => st.text && share(st);
   el.querySelector('.copy').onclick = () => st.text && copy(st);
+  el.querySelector('.learn').onclick = () => st.r && addMemory(st.r, st.ver);
   el.querySelector('.vb').onclick = openVersions;
   let last = 0;
   el.addEventListener('click', e => {
@@ -939,14 +980,210 @@ function writeState(){
 }
 addEventListener('hashchange', () => { if (location.hash === '#votd'){ tab('feed'); feed.scrollTop = 0 } });
 
+/* ---------- Learn: memorize verses (spaced repetition + Duolingo-style exercises) ---------- */
+const STARTER = ['PSA.23.1', 'JHN.3.16', 'PRO.3.5', 'PHP.4.13', 'JOS.1.9', 'ROM.8.28', 'ISA.41.10', 'MAT.6.33', 'JER.29.11', 'PSA.119.105', 'JAS.4.7', 'MAT.11.28'];
+const INTERVAL = [0, 1, 2, 4, 7, 14];          // days until the next review, by level reached
+const XP_MEMORY = 5;
+const LEVEL_STEPS = [['read', 'blanks25', 'order'], ['blanks40', 'order'], ['blanks60', 'letters'], ['order', 'letters', 'type'], ['letters', 'type'], ['type']];
+let mem = store.get('selah.mem', []);          // [{r:[b,c,v], ver, abbr, level, due, added}] — references only, never Bible text
+const refIdx = code => { const [b, c, v] = code.split('.'); return [USFM.indexOf(b), c - 1, v - 1] };
+const memKey = r => r.join('.');
+const saveMem = () => { store.set('selah.mem', mem); paintDue() };
+const dueList = () => mem.filter(m => m.due <= today());
+function paintDue(){ const n = dueList().length, b = $('#dueBadge'); if (b){ b.hidden = !n; b.textContent = n } }
+
+function addMemory(r, v = ver){
+  if (mem.some(m => memKey(m.r) === memKey(r))) return toast('Already in your Learn list');
+  mem.push({ r, ver:v.id, abbr:v.abbr, level:0, due:today(), added:today() }); saveMem();
+  toast(`Added ${refStr(r)} to Learn`);
+  if ($('#learnView').classList.contains('show')) renderLearn();
+}
+const starsHTML = n => `<div class="stars" aria-label="${n} of 5 stars">${[1,2,3,4,5].map(i => `<span class="${i <= n ? 'on' : ''}">${ICON.star.replace('<svg', `<svg class="${i <= n ? 'on' : ''}"`)}</span>`).join('')}</div>`;
+function renderLearn(){
+  const due = dueList(), mastered = mem.filter(m => m.level >= 5).length;
+  const msg = !mem.length ? 'Hide God\'s Word in your heart! Pick a verse below and I\'ll help you learn it, a little each day.'
+    : due.length ? `${due.length} verse${due.length === 1 ? ' is' : 's are'} ready to practise. Let's go!`
+    : `All caught up! ${mastered ? mastered + ' verse' + (mastered === 1 ? '' : 's') + ' mastered. ' : ''}Come back tomorrow.`;
+  const html = [`<div class="hero"><div class="dove">${DOVE}</div><div class="bubble">${esc(msg)}</div></div>`];
+  if (due.length) html.push(`<button class="btn green wide" id="practiseAll" style="margin-bottom:22px">Practise ${due.length} verse${due.length === 1 ? '' : 's'}</button>`);
+  if (mem.length){
+    html.push('<h3 class="sec" style="margin-top:4px">Your verses</h3>');
+    [...mem].sort((a, b) => a.due.localeCompare(b.due)).forEach(m => {
+      const isDue = m.due <= today(), days = dayDiff(today(), m.due);
+      html.push(`<div class="mem ${isDue ? 'due' : ''}"><div class="tx"><div class="t">${esc(refStr(m.r))} <span style="color:var(--muted);font-size:13px">${esc(m.abbr)}</span></div>
+        ${starsHTML(m.level)}<div class="d">${m.level >= 5 && !isDue ? 'Mastered · review in ' + days + 'd' : isDue ? 'Ready to practise' : 'Next practice in ' + days + ' day' + (days === 1 ? '' : 's')}</div></div>
+        <button class="btn small ${isDue ? 'green' : 'white'}" data-learn="${memKey(m.r)}">${isDue ? 'Practise' : 'Again'}</button>
+        <button class="memx" data-unlearn="${memKey(m.r)}" aria-label="Remove ${esc(refStr(m.r))}">×</button></div>`);
+    });
+  }
+  const starters = STARTER.map(refIdx).filter(r => !mem.some(m => memKey(m.r) === memKey(r)));
+  if (starters.length){
+    html.push(`<h3 class="sec">${mem.length ? 'Add more verses' : 'Start with a well-known verse'}</h3>`);
+    starters.forEach((r, i) => { const [c] = UNIT_COLS[i % UNIT_COLS.length];
+      html.push(`<div class="offer"><div class="ico" style="background:${c}">${ICON.brain.replace('<svg', '<svg style="width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2"')}</div><div class="tx"><div class="t">${esc(refStr(r))}</div><div class="d">${esc(kjvText(r).slice(0, 60))}…</div></div><button class="btn small" data-add="${memKey(r)}">Add</button></div>`) });
+  }
+  const fromSaved = saved.filter(sv => !mem.some(m => memKey(m.r) === memKey(sv.r)));
+  if (fromSaved.length){
+    html.push('<h3 class="sec">From your saved verses</h3>');
+    fromSaved.slice(0, 12).forEach(sv => html.push(`<div class="offer"><div class="tx"><div class="t">${esc(refStr(sv.r))} <span style="color:var(--muted);font-size:13px">${esc(sv.abbr)}</span></div></div><button class="btn small" data-addsaved="${memKey(sv.r)}">Add</button></div>`));
+  }
+  html.push('<p class="note" style="margin-top:18px">Tip: tap <b>Learn</b> on any verse in the feed to add it here. Verses come back after 1, 2, 4, 7 and 14 days, which is how they stick for good.</p>');
+  const lb = $('#learnBody'); lb.innerHTML = html.join('');
+  const pa = $('#practiseAll'); if (pa) pa.onclick = () => startLessons(dueList());
+  lb.querySelectorAll('[data-learn]').forEach(b => b.onclick = () => startLessons([mem.find(m => memKey(m.r) === b.dataset.learn)]));
+  lb.querySelectorAll('[data-unlearn]').forEach(b => b.onclick = () => {
+    if (b.dataset.sure){ mem = mem.filter(m => memKey(m.r) !== b.dataset.unlearn); saveMem(); renderLearn() }
+    else { b.dataset.sure = 1; b.textContent = '?'; b.style.color = 'var(--red)'; toast('Tap × again to remove') }
+  });
+  lb.querySelectorAll('[data-add]').forEach(b => b.onclick = () => addMemory(b.dataset.add.split('.').map(Number)));
+  lb.querySelectorAll('[data-addsaved]').forEach(b => b.onclick = () => { const sv = saved.find(x => memKey(x.r) === b.dataset.addsaved); addMemory(sv.r, sv.ver === 'kjv' ? KJV_VER : { id:sv.ver, abbr:sv.abbr }) });
+}
+
+/* --- lesson engine --- */
+const norm = w => w.toLowerCase().replace(/[^\p{L}\p{N}']/gu, '').replace(/^'+|'+$/g, '');
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+let L = null;   // current lesson state
+async function startLessons(list){
+  list = list.filter(Boolean); if (!list.length) return;
+  L = { queue:list, i:0 }; $('#lesson').classList.add('show'); nextVerse();
+}
+async function nextVerse(){
+  const m = L.queue[L.i];
+  $('#lBody').innerHTML = '<div class="empty">Loading…</div>'; $('#lFoot').innerHTML = '';
+  let got;
+  try { got = await getVerse(m.r, m.ver) } catch { got = { text:kjvText(m.r), ref:refStr(m.r) }; m.abbrNow = 'KJV' }
+  L.m = m; L.text = got.text; L.ref = got.ref; L.words = got.text.split(/\s+/).filter(Boolean);
+  L.steps = LEVEL_STEPS[Math.min(m.level, 5)]; L.s = 0; L.mistakes = 0;
+  runStep();
+}
+function bar(){ const total = L.queue.length, per = 1 / total; $('#lBar').style.width = ((L.i + L.s / L.steps.length) * per * 100).toFixed(1) + '%' }
+function head(title){ return `<h2>${esc(title)}</h2><p class="ref">${esc(L.ref)} · ${esc(L.m.abbrNow || L.m.abbr)}</p>` }
+function foot(html){ $('#lFoot').innerHTML = html }
+function next(){ L.s++; L.s >= L.steps.length ? finishVerse() : runStep() }
+function feedback(ok, msg, cont = 'Continue'){
+  foot(`<div class="lfeedback ${ok ? 'good' : 'bad'}">${esc(msg)}</div><button class="btn ${ok ? 'green' : ''} wide" id="lNext">${cont}</button>`);
+  $('#lNext').onclick = next; $('#lNext').focus();
+}
+function runStep(){
+  bar();
+  const step = L.steps[L.s], body = $('#lBody');
+  if (step === 'read'){
+    body.innerHTML = head('Read it slowly') + `<p class="lverse" id="lv"></p>`;
+    $('#lv').textContent = L.text;
+    const canSpeak = 'speechSynthesis' in window;
+    foot(`${canSpeak ? '<button class="btn white wide" id="lSpeak">Listen</button>' : ''}<button class="btn green wide" id="lNext">I've read it</button>`);
+    if (canSpeak) $('#lSpeak').onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(L.text + '. ' + L.ref); u.rate = .9; speechSynthesis.speak(u) };
+    $('#lNext').onclick = next;
+    return;
+  }
+  if (step.startsWith('blanks')) return blanks(+step.slice(6) / 100);
+  if (step === 'order') return order();
+  if (step === 'letters') return letters();
+  if (step === 'type') return typeIt();
+}
+function blanks(ratio){
+  const cand = L.words.map((w, i) => [i, norm(w)]).filter(([, n]) => n.length >= 3);
+  const pick = shuffle(cand).slice(0, Math.max(1, Math.min(8, Math.round(L.words.length * ratio)))).map(([i]) => i).sort((a, b) => a - b);
+  let k = 0;
+  const pool = [...new Set(L.words.map(norm).filter(n => n.length >= 3))];
+  const draw = () => {
+    $('#lBody').innerHTML = head('Fill in the missing words') + '<p class="lverse">' + L.words.map((w, i) => {
+      const bi = pick.indexOf(i);
+      if (bi === -1 || bi < k) return esc(w);
+      return `<span class="blank ${bi === k ? 'cur' : ''}">&nbsp;</span>`;
+    }).join(' ') + '</p><div class="choices" id="lCh"></div>';
+    if (k >= pick.length) return feedback(true, 'Well done!');
+    const right = norm(L.words[pick[k]]);
+    const opts = shuffle([right, ...shuffle(pool.filter(n => n !== right)).slice(0, 3)]);
+    $('#lCh').innerHTML = opts.map(o => `<button class="chip">${esc(o)}</button>`).join('');
+    $('#lCh').querySelectorAll('.chip').forEach(c => c.onclick = () => {
+      if (c.textContent === right){ k++; draw() }
+      else { L.mistakes++; c.classList.add('bad', 'shake'); setTimeout(() => c.classList.remove('shake'), 400) }
+    });
+    foot('');
+  };
+  draw();
+}
+function phrases(){
+  let ps = L.text.split(/(?<=[,;:.!?])\s+/).filter(Boolean);
+  if (ps.length < 3 || ps.some(p => p.split(' ').length > 9)){         // chop long phrases into chunks of about 4 words
+    ps = []; for (let i = 0; i < L.words.length; i += 4) ps.push(L.words.slice(i, i + 4).join(' '));
+  }
+  return ps;
+}
+function order(){
+  const ps = phrases(); let k = 0;
+  $('#lBody').innerHTML = head('Tap the pieces in the right order') + '<div class="answer lverse" id="lAns"></div><div class="choices" id="lCh"></div>';
+  const order = shuffle(ps.map((p, i) => i));
+  $('#lCh').innerHTML = order.map(i => `<button class="chip" data-i="${i}"></button>`).join('');
+  $('#lCh').querySelectorAll('.chip').forEach(c => { c.textContent = ps[+c.dataset.i]; c.onclick = () => {
+    if (+c.dataset.i === k){ c.classList.add('used'); $('#lAns').textContent += (k ? ' ' : '') + ps[k]; k++; if (k === ps.length) feedback(true, 'Perfect order!') }
+    else { L.mistakes++; c.classList.add('shake'); setTimeout(() => c.classList.remove('shake'), 400) }
+  } });
+  foot('');
+}
+function letters(){
+  const hint = L.words.map(w => { const m = w.match(/^([^\p{L}\p{N}]*)([\p{L}\p{N}])[\p{L}\p{N}'’-]*(.*)$/u); return m ? m[1] + m[2] + m[3] : w }).join(' ');
+  $('#lBody').innerHTML = head('Say it using the first letters') + '<p class="letters" id="lLet"></p><p class="note">Say the whole verse out loud, then check yourself.</p>';
+  $('#lLet').textContent = hint;
+  foot('<button class="btn wide" id="lShow">Show the verse</button>');
+  $('#lShow').onclick = () => {
+    $('#lLet').textContent = L.text; $('#lLet').style.letterSpacing = '0'; $('#lLet').style.fontSize = '21px';
+    foot('<button class="btn green wide" id="lYes">I got it right</button><button class="btn white wide" id="lNo">I missed some words</button>');
+    $('#lYes').onclick = () => feedback(true, 'Excellent!');
+    $('#lNo').onclick = () => { L.mistakes++; feedback(false, 'That\'s how we learn. It will come back soon.') };
+  };
+}
+function typeIt(){
+  $('#lBody').innerHTML = head('Write it from memory') + '<textarea id="lType" placeholder="Type the verse…" autocapitalize="sentences"></textarea><div id="lDiff"></div>';
+  foot('<button class="btn wide" id="lCheck">Check</button>');
+  $('#lCheck').onclick = () => {
+    const want = L.words.map(norm).filter(Boolean), got = ($('#lType').value.split(/\s+/)).map(norm).filter(Boolean);
+    // longest common subsequence: which of the verse's words were written, in order
+    const dp = Array.from({ length:want.length + 1 }, () => new Array(got.length + 1).fill(0));
+    for (let i = want.length - 1; i >= 0; i--) for (let j = got.length - 1; j >= 0; j--) dp[i][j] = want[i] === got[j] ? dp[i+1][j+1] + 1 : Math.max(dp[i+1][j], dp[i][j+1]);
+    const hit = new Set(); for (let i = 0, j = 0; i < want.length && j < got.length;){ if (want[i] === got[j]){ hit.add(i); i++; j++ } else if (dp[i+1][j] >= dp[i][j+1]) i++; else j++ }
+    const score = want.length ? dp[0][0] / Math.max(want.length, got.length) : 0;
+    $('#lDiff').innerHTML = '<p class="lverse diff" style="margin-top:16px">' + L.words.map((w, i) => `<span class="${hit.has(i) ? 'ok' : 'miss'}">${esc(w)}</span>`).join(' ') + '</p>';
+    const pct = Math.round(score * 100);
+    if (score >= .85) feedback(true, `${pct}% correct. Amazing!`);
+    else { L.mistakes++; feedback(false, `${pct}% correct. The underlined words were missed.`) }
+  };
+}
+function finishVerse(){
+  const m = mem.find(x => memKey(x.r) === memKey(L.m.r)) || L.m, before = m.level;
+  if (L.mistakes === 0) m.level = Math.min(5, m.level + 1);
+  else if (L.mistakes > 2) m.level = Math.max(0, m.level - 1);
+  m.due = addDays(today(), L.mistakes === 0 ? Math.max(1, INTERVAL[m.level]) : 1);
+  saveMem();
+  // XP once per verse per day
+  const d = today(); prog.mx = prog.mx && prog.mx.day === d ? prog.mx : { day:d, keys:[] };
+  let xp = 0; if (!prog.mx.keys.includes(memKey(m.r))){ prog.mx.keys.push(memKey(m.r)); xp = XP_MEMORY; addXP(XP_MEMORY) }
+  L.results = (L.results || []).concat({ ref:L.ref, up:m.level > before, down:m.level < before, level:m.level, xp });
+  L.i++;
+  if (L.i < L.queue.length) return nextVerse();
+  $('#lBar').style.width = '100%';
+  const totalXp = L.results.reduce((a, r) => a + r.xp, 0);
+  $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${L.results.some(r => r.up) ? 'Hidden in your heart!' : 'Practice done!'}</h2>
+    <p class="note" style="text-align:left">${L.results.map(r => `<b>${esc(r.ref)}</b>: ${r.up ? 'level up to ' + r.level + '★' : r.down ? 'back to ' + r.level + '★, it will return tomorrow' : r.level + '★, practise again tomorrow'}`).join('<br>')}</p>
+    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${totalXp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${prog.days[today()] || 0}/${DAILY_GOAL}</span></div><div class="tile" style="--t:var(--green)"><b>Verses</b><span>${L.results.length}</span></div></div></div>`;
+  foot('<button class="btn green wide" id="lDone">Continue</button>');
+  $('#lDone').onclick = closeLesson;
+}
+function closeLesson(){ $('#lesson').classList.remove('show'); if ('speechSynthesis' in window) speechSynthesis.cancel(); L = null; renderLearn() }
+$('#lClose').onclick = closeLesson;   // progress on finished verses is already saved
+paintDue();
+
 /* ---------- tabs ---------- */
 function tab(name){
   if (name === 'saved') return openSaved();
   if (name === 'version') return openVersions();
   document.querySelectorAll('.nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
   $('#plansView').classList.toggle('show', name === 'plans');
-  $('#chips').style.display = name === 'plans' ? 'none' : '';
+  $('#learnView').classList.toggle('show', name === 'learn');
+  $('#chips').style.display = name === 'feed' ? '' : 'none';
   if (name === 'plans') renderPlans();
+  if (name === 'learn') renderLearn();
 }
 document.querySelectorAll('.nav [data-tab]').forEach(b => b.onclick = () => tab(b.dataset.tab));
 document.querySelectorAll('.chips [data-mode]').forEach(btn => btn.onclick = () => {
