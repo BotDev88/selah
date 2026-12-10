@@ -931,12 +931,13 @@ function reminderHTML(){
     <div class="rrow" style="border:0"><div><b>Streak reminder</b><small>Only if today's goal isn't reached</small></div>
       <input type="time" id="rmRemind" value="${esc(rm.remind)}" aria-label="Streak reminder time"><label class="sw"><input type="checkbox" id="rmRemindOn" ${rm.remindOn ? 'checked' : ''} aria-label="Streak reminder on"><i></i></label></div>
     <button class="btn wide" id="rmSave" ${block ? 'disabled style="opacity:.5"' : ''}>Save reminders</button>
-    <p class="rnote" id="rmNote">${esc(block || (rm.endpoint && (rm.verseOn || rm.remindOn) ? 'Reminders are on.' : 'Pick your times and tap Save.'))}</p></section>`;
+    <p class="rnote" id="rmNote">${esc(block || ((rm.verseOn || rm.remindOn) ? (rm.synced ? 'Reminders are on.' : 'Times saved on this phone, waiting for the reminder server' + (rm.err ? ' (' + rm.err + ')' : '') + '. Tap Save to try again.') : 'Pick your times and tap Save.'))}</p></section>`;
 }
 function bindReminders(){
   const btn = $('#rmSave'); if (!btn) return;
   btn.onclick = async () => {
-    rm = { ...rm, verseOn:$('#rmVerseOn').checked, verse:$('#rmVerse').value || '07:00', remindOn:$('#rmRemindOn').checked, remind:$('#rmRemind').value || '19:00' };
+    rm = { ...rm, verseOn:$('#rmVerseOn').checked, verse:$('#rmVerse').value || '07:00', remindOn:$('#rmRemindOn').checked, remind:$('#rmRemind').value || '19:00', synced:false };
+    store.set('selah.remind', rm);          // remember the choices even if the server can't be reached
     btn.disabled = true; btn.textContent = 'Saving…';
     const msg = await applyReminders(true);
     btn.disabled = false; btn.textContent = 'Save reminders'; $('#rmNote').textContent = msg; toast(msg);
@@ -950,7 +951,7 @@ async function applyReminders(ask){
     let sub = await reg.pushManager.getSubscription();
     if (!rm.verseOn && !rm.remindOn){
       if (sub){ await fetch(API + '/push/unsubscribe', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ endpoint:sub.endpoint }) }).catch(() => {}); await sub.unsubscribe() }
-      rm.endpoint = null; store.set('selah.remind', rm); writeState(); return 'Reminders are off.';
+      rm.endpoint = null; rm.synced = true; store.set('selah.remind', rm); writeState(); return 'Reminders are off.';
     }
     if (Notification.permission !== 'granted'){
       if (!ask) return '';
@@ -960,13 +961,16 @@ async function applyReminders(ask){
     const tz = new Date().getTimezoneOffset();
     const r = await fetch(API + '/push/subscribe', { method:'POST', headers:{ 'Content-Type':'application/json' },
       body:JSON.stringify({ subscription:sub.toJSON(), verseTime:rm.verseOn ? rm.verse : null, remindTime:rm.remindOn ? rm.remind : null, tzOffset:tz }) });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    rm.tz = tz; rm.endpoint = sub.endpoint; store.set('selah.remind', rm); writeState();
+    if (!r.ok){ let why = ''; try { why = (await r.json()).error || '' } catch {} throw new Error('server said ' + r.status + (why ? ': ' + why : '')) }
+    rm.tz = tz; rm.endpoint = sub.endpoint; rm.synced = true; rm.err = ''; store.set('selah.remind', rm); writeState();
     return 'Saved! ' + [rm.verseOn && `Verse of the Day at ${rm.verse}`, rm.remindOn && `streak reminder at ${rm.remind}`].filter(Boolean).join(', ') + '.';
-  } catch (e){ return 'Could not save reminders (' + e.message + '). Try again later.' }
+  } catch (e){ rm.synced = false; rm.err = e.message; store.set('selah.remind', rm); return 'Your times are saved on this phone, but the reminder server could not be reached (' + e.message + '). Selah will keep trying each time you open it.' }
 }
 // keep the server in step when the clocks change (daylight saving / travel)
-function syncReminders(){ if ((rm.verseOn || rm.remindOn) && rm.endpoint && rm.tz !== new Date().getTimezoneOffset()) applyReminders(false) }
+function syncReminders(){
+  const on = rm.verseOn || rm.remindOn;
+  if (on && ('Notification' in window) && Notification.permission === 'granted' && (!rm.synced || rm.tz !== new Date().getTimezoneOffset())) applyReminders(false);
+}
 function reportGoalDone(){
   if (!rm.remindOn || !rm.endpoint || !API) return;
   fetch(API + '/push/done', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ endpoint:rm.endpoint, date:today() }) }).catch(() => {});
