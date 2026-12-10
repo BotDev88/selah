@@ -715,7 +715,9 @@ async function openVersions(){
     try { list = await loadVersions() } catch { }
     list.sort((a, b) => (b.id === DEFAULT_ID) - (a.id === DEFAULT_ID) || a.abbr.localeCompare(b.abbr));
     $('#sheetBody').innerHTML = (list.length ? '' : '<div class="note">Could not load versions from YouVersion right now.</div>')
-      + list.map(v => row(v.id, v.abbr, v.title)).join('') + row('kjv', 'KJV', KJV_VER.title) + attr;
+      + list.map(v => row(v.id, v.abbr, v.title)).join('') + row('kjv', 'KJV', KJV_VER.title) + attr
+      + '<button class="btn white small" id="diagBtn" style="width:100%;margin-top:14px">Test connection</button><div id="diagOut"></div>';
+    $('#diagBtn').onclick = diagnose;
   }
   $('#sheetBody').querySelectorAll('.vopt').forEach(btn => btn.onclick = async () => {
     const id = btn.dataset.id === 'kjv' ? 'kjv' : +btn.dataset.id;
@@ -725,6 +727,30 @@ async function openVersions(){
   });
 }
 $('#verChip').onclick = openVersions;
+/* Connection test: shows exactly where the YouVersion link fails, in plain words */
+async function diagnose(){
+  const out = $('#diagOut'), lines = [];
+  const show = () => out.innerHTML = '<div class="note" style="margin-top:12px;font-size:13px;line-height:1.6;color:var(--ink)">' + lines.join('<br>') + '</div>';
+  const step = async (label, path) => {
+    let r, body = '';
+    try { r = await fetch(API + path, { headers:{ Accept:'application/json' } }); body = (await r.text()).slice(0, 160) }
+    catch (e){ lines.push(`✕ ${esc(label)}: could not reach the Worker (switched off, wrong address, or blocked by CORS)`); show(); return false }
+    const ok = r.ok;
+    let why = '';
+    if (!ok){
+      if (/origin not allowed/i.test(body)) why = 'ALLOWED_ORIGINS in Cloudflare must be exactly ' + location.origin;
+      else if (r.status === 401) why = 'App Key rejected: check YVP_APP_KEY in Cloudflare';
+      else if (r.status === 403) why = 'App Key not licensed for this Bible';
+      else if (r.status === 404) why = 'not found';
+    }
+    lines.push(`${ok ? '✓' : '✕'} ${esc(label)}: HTTP ${r.status}${why ? ' — ' + esc(why) : ''}${ok ? '' : '<br><span style="color:var(--muted)">' + esc(body) + '</span>'}`);
+    show(); return ok;
+  };
+  lines.push(`Worker: ${esc(API)}<br>This site: ${esc(location.origin)}`); show();
+  if (!(await step('List versions', '/v1/bibles?language_ranges[]=en&page_size=5'))) return;
+  if (!(await step('TS2009 info', `/v1/bibles/${DEFAULT_ID}`))) return;
+  await step('TS2009 John 3:16', `/v1/bibles/${DEFAULT_ID}/passages/JHN.3.16?format=text`);
+}
 
 /* ---------- plans ---------- */
 function planDef(id){
