@@ -431,7 +431,8 @@ function paintStats(){
   $('#streakN').textContent = s; $('#statFire').classList.toggle('cold', !goalMet(today()));
   $('#xpN').textContent = prog.total;
   $('#goalArc').style.strokeDashoffset = (94.25 * (1 - pct)).toFixed(2);
-  $('#goalPct').textContent = Math.round(pct * 100) + '%';
+  $('#goalPct').textContent = pct >= 1 ? '✓' : Math.round(pct * 100) + '%';
+  $('#goalPct').style.fontSize = pct >= 1 ? '16px' : '';
   writeState();
 }
 function addXP(n){
