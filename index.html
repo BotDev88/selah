@@ -580,7 +580,7 @@ const dwell = t => Math.min(8, Math.max(3, t.length / 20)) * 1000;
 function verseXP(el){
   if (el._counted) return; el._counted = true;
   const d = today(); prog.vx = prog.vx && prog.vx.day === d ? prog.vx : { day:d, n:0 };
-  if (prog.vx.n >= VERSE_CAP){ if (!prog.vx.told){ prog.vx.told = 1; toast('Verse XP maxed today. Read a chapter for more!') } return }
+  if (prog.vx.n >= VERSE_CAP){ if (!prog.vx.told){ prog.vx.told = 1; goalNudge(el) } return }
   prog.vx.n += XP_VERSE; addXP(XP_VERSE);
   const f = document.createElement('div'); f.className = 'xpfly'; f.textContent = `+${XP_VERSE} XP`; el.appendChild(f); setTimeout(() => f.remove(), 1000);
 }
@@ -646,6 +646,28 @@ async function fill(el, st, like, tries = 0){
   like.classList.toggle('liked', isSaved(r, st.ver.id));
   const rc = el.getBoundingClientRect();
   if (rc.top >= -10 && rc.top < innerHeight * .3 && !el._counted){ seen.unobserve(el); seen.observe(el) }
+}
+// shown once a day when scrolling XP is used up: tells the reader exactly how to finish the goal
+function goalNudge(after){
+  const left = DAILY_GOAL - (prog.days[today()] || 0);
+  if (left <= 0) return toast('Scrolling XP done for today. Your goal is already reached!');
+  toast(`Scrolling gave its 10 XP for today. ${left} XP to go!`);
+  const plan = Object.keys(plans).map(id => ({ id, s:stats(id) })).find(x => !isDone(x.id, x.s.dayNum) && x.s.count < x.s.len);
+  const st = after._st || {};
+  const el = document.createElement('section');
+  el.className = 'card nudge'; el.style.setProperty('--c1', '#5DBB2E'); el.style.setProperty('--c2', '#3F8F18');
+  el.innerHTML = `<div class="vcard" style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 6px">${DOVE}</div>
+    <h2 style="font-size:24px;font-weight:900;line-height:1.2">${left} XP to keep your streak!</h2>
+    <p style="color:var(--muted);margin:8px 0 18px;font-size:16px">You've earned all 10 XP from scrolling today. Finish your goal by reading or learning:</p>
+    <div style="display:grid;gap:12px">
+      ${plan ? `<button class="btn green wide" data-n="plan">Read today: ${esc(bookName(plan.s.def.b))} ${plan.s.def.from + plan.s.dayNum - 1} · +10</button>` : ''}
+      ${st.r ? `<button class="btn ${plan ? 'white' : 'green'} wide" data-n="chap">Read ${esc(bookName(st.r[0]))} ${st.r[1] + 1} · +10</button>` : ''}
+      <button class="btn white wide" data-n="learn">Practise a verse · +5</button>
+    </div><p style="color:var(--muted);margin-top:14px;font-size:13px">You can keep scrolling too. It just won't add more XP today.</p></div>`;
+  el.querySelector('[data-n=plan]')?.addEventListener('click', () => openChapter(plan.s.def.b, plan.s.def.from + plan.s.dayNum - 2, { plan:plan.id, day:plan.s.dayNum }));
+  el.querySelector('[data-n=chap]')?.addEventListener('click', () => openChapter(st.r[0], st.r[1], { v:st.r[2], verId:st.ver.id }));
+  el.querySelector('[data-n=learn]').addEventListener('click', () => tab('learn'));
+  after.after(el);
 }
 function more(n = 3){ for (let i = 0; i < n; i++) feed.appendChild(card()) }
 function votdIdx(){ const [b, c, v] = votdRef().split('.'); return [USFM.indexOf(b), c - 1, v - 1] }
