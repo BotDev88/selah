@@ -5,7 +5,7 @@
 //          316 = TS2009 (The Scriptures 2009). If your App Key is not licensed for it, Selah falls back to KJV.
 // apkUrl: optional link to an Android .apk made with PWABuilder (see README). Leave empty to hide the button.
 window.SELAH_CONFIG = {
-  apiBase: "https://selah.bothamediagroup.workers.dev",
+  apiBase: "https://selah-api.bothamediagroup.workers.dev",
   defaultBibleId: 316,
   apkUrl: ""
 };
