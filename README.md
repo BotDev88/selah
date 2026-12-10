@@ -82,3 +82,21 @@ The app itself also shows a small "Put Selah on your home screen" banner. On iPh
 4. Copy the .apk download link into `apkUrl` in `config.js`. A "Download the Android app (.apk)" button then appears on the install page.
 
 People installing the .apk must allow "Install unknown apps" for their browser. For most people, the one-tap web install is simpler.
+
+## Verse of the Day and daily reminders
+- The first card in the feed (on "All") is the **Verse of the Day**. Everyone gets the same verse on the same date. `votd.js` holds a list of 155 well-known verse **references** only. The text always comes from the Bible data.
+- Under **Plans → Daily reminders**, readers choose a Verse of the Day time and a streak reminder time. The streak reminder is skipped on days they've already reached the goal.
+- iPhone: reminders only work in the app installed from Safari (iOS 16.4 or newer). Android: works in Chrome.
+
+### Cloudflare setup (one time)
+1. **Storage & Databases → KV → Create**: name it `selah-subs`.
+2. **selah-api Worker → Settings → Bindings → Add → KV namespace**: variable name `SUBS`, namespace `selah-subs`.
+3. **Settings → Variables and Secrets**: add `VAPID_PUBLIC` (Text), `VAPID_PRIVATE` (Secret) and `VAPID_SUBJECT` (Text, `mailto:` + your email). The values are in `cloudflare-settings.txt`. **Never put VAPID_PRIVATE on GitHub.**
+4. **Settings → Trigger events → Add → Cron trigger**: `*/15 * * * *` (every 15 minutes).
+5. **Edit code**: paste the new `worker.js` and click **Deploy**.
+
+### Free-plan limits (Cloudflare KV)
+About 1,000 writes a day. Each reader uses one write when they save reminders, and one a day when they reach their goal with the streak reminder on. That's plenty for hundreds of daily readers. If Selah grows past that, Cloudflare's $5/month plan removes the limit.
+
+### Versions
+`preferredVersions` in `config.js` decides which version new readers get: the first one your App Key can use. It's TS2009, then WMB, for now. Once TS2009 is licensed, Selah switches to it on its own. A version a reader picks themselves always wins.

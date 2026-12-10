@@ -1,27 +1,83 @@
-// Offline support for the app itself and the built-in KJV.
-// Only this site's own files are cached. Bible text from YouVersion is never stored here:
-// their rules allow re-use only within each response's Cache-Control window, which the browser handles.
-const CACHE = 'selah-v12';
-const FILES = ['./', 'index.html', 'install.html', 'config.js', 'kjv.json', 'manifest.webmanifest',
+// Selah service worker
+// - Offline support for the app itself and the built-in KJV (only this site's own files are cached;
+//   Bible text from YouVersion is never stored here).
+// - Daily notifications: the server sends an empty push at the reader's chosen time, and this file
+//   builds the Verse of the Day or the streak reminder on the phone.
+importScripts('config.js', 'votd.js');
+
+const CACHE = 'selah-v13';
+const FILES = ['./', 'index.html', 'install.html', 'config.js', 'votd.js', 'kjv.json', 'manifest.webmanifest',
   'qrcode.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];
+const API = ((self.SELAH_CONFIG || {}).apiBase || '').replace(/\/$/, '');
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+  e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== 'selah-state').map(k => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;   // leave the Bible API alone
-  // network first for the page and config, so updates you upload reach phones; cache first for everything else
-  if (e.request.mode === 'navigate' || /\/(index\.html|config\.js|manifest\.webmanifest)?$/.test(url.pathname)) {
+  // network first for the page and settings, so updates you upload reach phones; cache first for everything else
+  if (e.request.mode === 'navigate' || /\/(index\.html|config\.js|votd\.js|manifest\.webmanifest)?$/.test(url.pathname)) {
     e.respondWith(fetch(e.request).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return res })
-      .catch(() => caches.match(e.request)));
+      .catch(() => caches.match(e.request, { ignoreSearch: true })));
     return;
   }
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(res => {
     const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res;
   }).catch(() => caches.match('index.html'))));
+});
+
+/* ---------- notifications ---------- */
+async function readState() {
+  try { const r = await caches.match(new URL('selah-state.json', self.registration.scope).href); return r ? await r.json() : {} } catch { return {} }
+}
+const localDate = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+async function verseOfTheDay(st) {
+  const ref = self.votdRef();
+  if (API && st.verId && st.verId !== 'kjv') {
+    try {
+      const r = await fetch(`${API}/v1/bibles/${st.verId}/passages/${ref}?format=text`, { headers: { Accept: 'application/json' } });
+      if (r.ok) { const d = await r.json(); if (d.content) return { text: String(d.content).replace(/\s+/g, ' ').trim(), ref: d.reference || ref, abbr: st.abbr || '' } }
+    } catch {}
+  }
+  // built-in KJV (works offline)
+  const res = (await caches.match('kjv.json', { ignoreSearch: true })) || await fetch('kjv.json');
+  const kjv = await res.json();
+  const [b, c, v] = ref.split('.'); const bi = self.SELAH_USFM.indexOf(b);
+  return { text: kjv[bi][1][c - 1][v - 1], ref: `${kjv[bi][0]} ${c}:${v}`, abbr: 'KJV' };
+}
+
+async function showDaily() {
+  const st = await readState();
+  const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+  const dist = t => { if (!t) return 1e9; const [h, m] = t.split(':').map(Number); const d = Math.abs(h * 60 + m - mins); return Math.min(d, 1440 - d) };
+  const goalMet = st.date === localDate(now) && (st.todayXp || 0) >= (st.goal || 20);
+  const opts = { icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'selah-daily', renotify: true };
+
+  if (st.remindTime && dist(st.remindTime) < dist(st.verseTime) && !goalMet) {
+    const left = Math.max(1, (st.goal || 20) - (st.date === localDate(now) ? (st.todayXp || 0) : 0));
+    const title = st.streak ? `Your ${st.streak}-day streak is in danger!` : 'Pax is waiting for you';
+    const body = st.streak
+      ? `The devil is sneaking around… You're ${left} XP from today's goal. ${left <= 10 ? 'One chapter is enough to stop him.' : 'A chapter and a few verses will stop him.'}`
+      : `Read a little today and start a streak. You're ${left} XP from today's goal.`;
+    return self.registration.showNotification(title, { ...opts, body, data: { url: './' } });
+  }
+  const v = await verseOfTheDay(st);
+  return self.registration.showNotification(`Verse of the Day · ${v.ref}`, { ...opts, body: `${v.text}${v.abbr ? ` (${v.abbr})` : ''}`, data: { url: './#votd' } });
+}
+
+self.addEventListener('push', e => e.waitUntil(showDaily()));
+
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const target = new URL((e.notification.data && e.notification.data.url) || './', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(list => {
+    for (const c of list) if (c.url.startsWith(self.registration.scope)) { c.navigate(target).catch(() => {}); return c.focus() }
+    return self.clients.openWindow(target);
+  }));
 });

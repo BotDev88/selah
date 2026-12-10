@@ -116,6 +116,19 @@ svg{display:block}
 .hint{position:relative;z-index:1;margin-top:18px;color:#fff;font-size:14px;font-weight:900;animation:bob 1.6s ease-in-out infinite;text-shadow:0 1px 2px #0003}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .loading{height:100%;display:grid;place-items:center;color:var(--muted);font-size:18px}
+.card.votd .vcard{border:3px solid var(--gold);box-shadow:0 8px 0 var(--gold-d)}
+.card.votd .vtag{color:var(--gold-d)}
+.remind{border:2px solid var(--line);border-radius:20px;padding:6px 16px 16px;margin:6px 0 22px;box-shadow:0 4px 0 var(--line)}
+.rrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--line)}
+.rrow>div{flex:1}.rrow b{display:block;font-size:16px;font-weight:900}.rrow small{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.rrow input[type=time]{font:inherit;font-size:16px;font-weight:800;border:2px solid var(--line);border-radius:12px;padding:6px 8px;min-height:44px;background:var(--soft);color:var(--ink)}
+.sw{position:relative;width:52px;height:32px;flex:none}
+.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
+.sw i{position:absolute;inset:0;border-radius:20px;background:#D5DCE6;transition:.2s}
+.sw i::after{content:"";position:absolute;width:24px;height:24px;left:4px;top:4px;border-radius:50%;background:#fff;box-shadow:0 2px 0 #0002;transition:.2s}
+.sw input:checked+i{background:var(--green)}.sw input:checked+i::after{left:24px}
+.sw input:focus-visible+i{outline:3px solid var(--blue);outline-offset:2px}
+.rnote{color:var(--muted);font-size:14px;line-height:1.45;margin-top:12px;font-weight:700}
 </style>
 <nav class="chips" id="chips">
   <button data-mode="all" class="on">All</button><button data-mode="ot">Old Testament</button><button data-mode="nt">New Testament</button>
@@ -279,11 +292,13 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="config.js"></script>
+<script src="votd.js"></script>
 <script>
 {
 const CFG = window.SELAH_CONFIG || {};
 const API = (CFG.apiBase || '').replace(/\/$/, '');
 const DEFAULT_ID = CFG.defaultBibleId || 316;          // 316 = TS2009 on YouVersion
+const PREFER = (CFG.preferredVersions || ['TS2009', 'WMB']).map(a => String(a).toUpperCase());   // first one your App Key has wins
 const DAILY_GOAL = 20, XP_VERSE = 1, XP_CHAPTER = 10;
 const VERSE_CAP = 10;        // max XP from scrolling verses per day
 const FREE_CHAPTER_CAP = 3;  // max chapters outside plans that earn XP per day
@@ -375,12 +390,14 @@ function paintStats(){
   $('#xpN').textContent = prog.total;
   $('#goalArc').style.strokeDashoffset = (94.25 * (1 - pct)).toFixed(2);
   $('#goalPct').textContent = Math.round(pct * 100) + '%';
+  writeState();
 }
 function addXP(n){
   const d = today(), before = prog.days[d] || 0;
   prog.total += n; prog.days[d] = before + n;
   const keep = Object.keys(prog.days).sort().slice(-400); prog.days = Object.fromEntries(keep.map(k => [k, prog.days[k]]));
   store.set('selah.xp', prog); paintStats();
+  if (before < DAILY_GOAL && before + n >= DAILY_GOAL) reportGoalDone();
   if (prog.stolen && prog.stolen.day === d && before + n >= DAILY_GOAL) return winBack();
   if (before < DAILY_GOAL && before + n >= DAILY_GOAL) toast(`Daily goal reached! ${streak()}-day streak`);
 }
@@ -457,7 +474,7 @@ async function loadVersions(){
   }
   return versions = out;
 }
-async function useVersion(id, quiet){
+async function useVersion(id, quiet, persist = true){
   if (id === 'kjv'){ ver = KJV_VER }
   else {
     try {
@@ -470,7 +487,8 @@ async function useVersion(id, quiet){
       return false;
     }
   }
-  store.set('selah.ver', ver.id);
+  if (persist) store.set('selah.verPick', ver.id);   // only the reader's own choice is remembered
+  writeState();
   $('#verChip').textContent = ver.abbr;
   return true;
 }
@@ -480,10 +498,16 @@ async function load(){
   const range = (a, z) => flat.filter(x => x[0] >= a && x[0] <= z);
   pools = { all:flat, ot:range(0,38), nt:range(39,65), wis:range(17,21), gos:range(39,42) };
   if (API){
-    const want = store.get('selah.ver', DEFAULT_ID);
-    if (!(await useVersion(want, true)) && want !== DEFAULT_ID) await useVersion(DEFAULT_ID, true);
+    // a version the reader picked themselves wins; otherwise the first of PREFER that this App Key can use
+    const picked = store.get('selah.verPick', null);
+    let ok = picked != null && await useVersion(picked, true, false);
+    if (!ok){
+      let list = []; try { list = await loadVersions() } catch {}
+      for (const a of PREFER){ const v = list.find(x => x.abbr.toUpperCase() === a); if (v && (ok = await useVersion(v.id, true, false))) break }
+      if (!ok) await useVersion(DEFAULT_ID, true, false);
+    }
   }
-  feed.innerHTML = ''; more(4);
+  resetFeed(); writeState(); syncReminders();
 }
 
 /* ---------- feed ---------- */
@@ -509,11 +533,13 @@ const seen = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting && el._st && el._st.text && !el._counted) el._dw = setTimeout(() => verseXP(el), dwell(el._st.text));
 }), { threshold:.7 });
 
-function card(){
+function card(fixed){
   const el = document.createElement('section');
   const [c1, c2] = CARD_COLS[shown % CARD_COLS.length];
   el.className = 'card'; el.style.setProperty('--c1', c1); el.style.setProperty('--c2', c2);
-  el.innerHTML = `<div class="vcard"><div class="vtag">${ICON.sun}<span>Verse for you</span></div>
+  if (fixed) el.classList.add('votd');
+  const tag = fixed ? `${ICON.star}<span>Verse of the Day · ${new Date().toLocaleDateString(undefined, { day:'numeric', month:'short' })}</span>` : `${ICON.sun}<span>Verse for you</span>`;
+  el.innerHTML = `<div class="vcard"><div class="vtag">${tag}</div>
       <p class="verse wait">Loading…</p>
       <div class="ref"><span class="rt">…</span><button class="vb"></button></div></div>
     <div class="actions">
@@ -524,7 +550,7 @@ function card(){
     </div>
     ${shown === 0 ? '<div class="hint">Swipe up for the next verse ↑</div>' : ''}`;
   shown++;
-  const st = el._st = {};
+  const st = el._st = { fixed };
   const like = el.querySelector('.like');
   like.onclick = () => st.text && toggleSave(st, like);
   el.querySelector('.chap').onclick = () => st.r && openChapter(st.r[0], st.r[1], { v:st.r[2], verId:st.ver.id });
@@ -543,11 +569,11 @@ function card(){
   return el;
 }
 async function fill(el, st, like, tries = 0){
-  const r = pick(), v = ver;
+  const r = st.fixed || pick(), v = ver;
   let got;
   try { got = await getVerse(r, v.id) }
   catch (e){
-    if (e.status === 404 && tries < 4) return fill(el, st, like, tries + 1);   // versification differs: pick again
+    if (e.status === 404 && tries < 4 && !st.fixed) return fill(el, st, like, tries + 1);   // versification differs: pick again
     got = { text:kjvText(r), ref:refStr(r) }; st.ver = KJV_VER;
   }
   Object.assign(st, { r, text:got.text, ref:got.ref }); if (!st.ver) st.ver = v;
@@ -561,7 +587,8 @@ async function fill(el, st, like, tries = 0){
   if (rc.top >= -10 && rc.top < innerHeight * .3 && !el._counted){ seen.unobserve(el); seen.observe(el) }
 }
 function more(n = 3){ for (let i = 0; i < n; i++) feed.appendChild(card()) }
-function resetFeed(){ shown = 1; feed.innerHTML = ''; feed.scrollTop = 0; more(4) }
+function votdIdx(){ const [b, c, v] = votdRef().split('.'); return [USFM.indexOf(b), c - 1, v - 1] }
+function resetFeed(){ shown = 0; feed.innerHTML = ''; feed.scrollTop = 0; if (mode === 'all') feed.appendChild(card(votdIdx())); more(mode === 'all' ? 3 : 4) }
 feed.addEventListener('scroll', () => {
   if (feed.scrollTop + feed.clientHeight * 3 > feed.scrollHeight) more(3);
   const cards = feed.children;
@@ -714,7 +741,9 @@ async function openVersions(){
     let list = [];
     try { list = await loadVersions() } catch { }
     list.sort((a, b) => (b.id === DEFAULT_ID) - (a.id === DEFAULT_ID) || a.abbr.localeCompare(b.abbr));
+    const noTS = list.length && !list.some(v => v.abbr.toUpperCase() === 'TS2009');
     $('#sheetBody').innerHTML = (list.length ? '' : '<div class="note">Could not load versions from YouVersion right now.</div>')
+      + (noTS ? '<div class="note">TS2009 is not available on this App Key yet. Selah uses the first available of: ' + esc(PREFER.join(', ')) + '. It switches to TS2009 automatically once it is licensed.</div>' : '')
       + list.map(v => row(v.id, v.abbr, v.title)).join('') + row('kjv', 'KJV', KJV_VER.title) + attr
       + '<button class="btn white small" id="diagBtn" style="width:100%;margin-top:14px">Test connection</button><div id="diagOut"></div>';
     $('#diagBtn').onclick = diagnose;
@@ -779,7 +808,7 @@ function renderPlans(){
   const due = active.map(id => ({ id, s:stats(id) })).find(x => !isDone(x.id, x.s.dayNum) && x.s.count < x.s.len);
   if (due) msg = `Today's reading is ready: ${bookName(due.s.def.b)} ${due.s.def.from + due.s.dayNum - 1}. Let's go!`;
   else if (active.length) msg = 'You\'re all caught up today. See you tomorrow!';
-  const html = [`<div class="hero"><div class="dove">${DOVE}</div><div class="bubble">${esc(msg)}</div></div>`];
+  const html = [`<div class="hero"><div class="dove">${DOVE}</div><div class="bubble">${esc(msg)}</div></div>`, reminderHTML()];
   active.forEach((id, ui) => {
     const s = stats(id), [u, ud] = UNIT_COLS[ui % UNIT_COLS.length], all = s.count === s.len;
     const nodes = Array.from({ length:s.len }, (_, i) => {
@@ -816,6 +845,7 @@ function renderPlans(){
     else { btn.dataset.sure = 1; btn.textContent = 'Sure?' }
   });
   $('#bookStart').onclick = () => startPlan('book-' + $('#bookPick').value);
+  bindReminders();
 }
 function startPlan(id){
   if (!plans[id]) plans[id] = { start:today(), done:[] };
@@ -840,6 +870,75 @@ function confetti(){
   }
 }
 $('#celGo').onclick = () => $('#celebrate').classList.remove('show');
+
+/* ---------- daily reminders (web push) ---------- */
+const VAPID = CFG.vapidPublic || '';
+let rm = store.get('selah.remind', { verseOn:false, verse:'07:00', remindOn:false, remind:'19:00', tz:null, endpoint:null });
+const isiOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function pushBlocker(){
+  if (!API || !VAPID) return 'Reminders are not set up on the server yet.';
+  if (window.BIBLE_DATA || location.protocol !== 'https:') return 'Reminders work in the installed app on your phone.';
+  if (isiOS && !standalone) return 'On iPhone, install Selah from Safari first (Share → Add to Home Screen), then turn reminders on inside the app.';
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) return 'This browser does not support notifications.';
+  if (Notification.permission === 'denied') return 'Notifications are blocked for Selah. Allow them in your phone settings, then try again.';
+  return '';
+}
+function reminderHTML(){
+  const block = pushBlocker();
+  return `<section class="remind"><h3 class="sec" style="margin:12px 0 2px">Daily reminders</h3>
+    <div class="rrow"><div><b>Verse of the Day</b><small>A verse from Pax every day</small></div>
+      <input type="time" id="rmVerse" value="${esc(rm.verse)}" aria-label="Verse of the Day time"><label class="sw"><input type="checkbox" id="rmVerseOn" ${rm.verseOn ? 'checked' : ''} aria-label="Verse of the Day on"><i></i></label></div>
+    <div class="rrow" style="border:0"><div><b>Streak reminder</b><small>Only if today's goal isn't reached</small></div>
+      <input type="time" id="rmRemind" value="${esc(rm.remind)}" aria-label="Streak reminder time"><label class="sw"><input type="checkbox" id="rmRemindOn" ${rm.remindOn ? 'checked' : ''} aria-label="Streak reminder on"><i></i></label></div>
+    <button class="btn wide" id="rmSave" ${block ? 'disabled style="opacity:.5"' : ''}>Save reminders</button>
+    <p class="rnote" id="rmNote">${esc(block || (rm.endpoint && (rm.verseOn || rm.remindOn) ? 'Reminders are on.' : 'Pick your times and tap Save.'))}</p></section>`;
+}
+function bindReminders(){
+  const btn = $('#rmSave'); if (!btn) return;
+  btn.onclick = async () => {
+    rm = { ...rm, verseOn:$('#rmVerseOn').checked, verse:$('#rmVerse').value || '07:00', remindOn:$('#rmRemindOn').checked, remind:$('#rmRemind').value || '19:00' };
+    btn.disabled = true; btn.textContent = 'Saving…';
+    const msg = await applyReminders(true);
+    btn.disabled = false; btn.textContent = 'Save reminders'; $('#rmNote').textContent = msg; toast(msg);
+  };
+}
+const b64ToBytes = b64 => { const s = atob(b64.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((b64.length + 3) % 4)); return Uint8Array.from(s, c => c.charCodeAt(0)) };
+async function applyReminders(ask){
+  const block = pushBlocker(); if (block) return block;
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!rm.verseOn && !rm.remindOn){
+      if (sub){ await fetch(API + '/push/unsubscribe', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ endpoint:sub.endpoint }) }).catch(() => {}); await sub.unsubscribe() }
+      rm.endpoint = null; store.set('selah.remind', rm); writeState(); return 'Reminders are off.';
+    }
+    if (Notification.permission !== 'granted'){
+      if (!ask) return '';
+      if ((await Notification.requestPermission()) !== 'granted') return 'Notifications were not allowed. You can allow them in your phone settings.';
+    }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64ToBytes(VAPID) });
+    const tz = new Date().getTimezoneOffset();
+    const r = await fetch(API + '/push/subscribe', { method:'POST', headers:{ 'Content-Type':'application/json' },
+      body:JSON.stringify({ subscription:sub.toJSON(), verseTime:rm.verseOn ? rm.verse : null, remindTime:rm.remindOn ? rm.remind : null, tzOffset:tz }) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    rm.tz = tz; rm.endpoint = sub.endpoint; store.set('selah.remind', rm); writeState();
+    return 'Saved! ' + [rm.verseOn && `Verse of the Day at ${rm.verse}`, rm.remindOn && `streak reminder at ${rm.remind}`].filter(Boolean).join(', ') + '.';
+  } catch (e){ return 'Could not save reminders (' + e.message + '). Try again later.' }
+}
+// keep the server in step when the clocks change (daylight saving / travel)
+function syncReminders(){ if ((rm.verseOn || rm.remindOn) && rm.endpoint && rm.tz !== new Date().getTimezoneOffset()) applyReminders(false) }
+function reportGoalDone(){
+  if (!rm.remindOn || !rm.endpoint || !API) return;
+  fetch(API + '/push/done', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ endpoint:rm.endpoint, date:today() }) }).catch(() => {});
+}
+// a small note the service worker reads when a notification arrives (it cannot see localStorage)
+function writeState(){
+  if (!('caches' in window)) return;
+  const st = { verId:ver.id, abbr:ver.abbr, streak:streak(), todayXp:prog.days[today()] || 0, date:today(), goal:DAILY_GOAL,
+    verseTime:rm.verseOn ? rm.verse : null, remindTime:rm.remindOn ? rm.remind : null };
+  caches.open('selah-state').then(c => c.put(new URL('selah-state.json', location.href).href, new Response(JSON.stringify(st), { headers:{ 'Content-Type':'application/json' } }))).catch(() => {});
+}
+addEventListener('hashchange', () => { if (location.hash === '#votd'){ tab('feed'); feed.scrollTop = 0 } });
 
 /* ---------- tabs ---------- */
 function tab(name){
