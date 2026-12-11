@@ -5,7 +5,7 @@
 //   builds the Verse of the Day or the streak reminder on the phone.
 importScripts('config.js', 'votd.js', 'activity.js');
 
-const CACHE = 'selah-v66';
+const CACHE = 'selah-v67';
 const FILES = ['./', 'index.html', 'install.html', 'privacy.html', 'config.js', 'votd.js', 'prayers.js', 'kjv.json', 'manifest.webmanifest',
   'activity.js', 'fonts/nunito-latin-600-normal.woff2', 'fonts/nunito-latin-700-normal.woff2', 'fonts/nunito-latin-800-normal.woff2', 'fonts/nunito-latin-900-normal.woff2', 'qrcode.js', 'hls.light.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 // pictures are saved too, but one that is missing (not uploaded yet) never stops an update

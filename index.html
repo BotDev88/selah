@@ -359,6 +359,8 @@ html.dark .won{color:var(--green)}
 .vxpcap svg{width:15px;height:15px;flex:none}
 .vsound{position:absolute;right:12px;bottom:30px;width:42px;height:42px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center}
 .vsound svg{width:22px;height:22px}
+.vmeta{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#C9D3E3;margin-bottom:8px}.vmeta svg{width:12px;height:12px}
+.preview .vxp .mk{display:none}
 .vtag2{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;background:#000a;color:#fff;font-size:12px;font-weight:900;padding:5px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:.05em}
 .vtag2 svg{width:12px;height:12px}
 .vinfo{position:relative;z-index:1;width:100%;max-width:560px;color:#fff}
@@ -1178,14 +1180,17 @@ function videoXP(el, key, kind, xp){
 }
 function nextVideo(){ if (vids.queue.length < 3) loadVideos(); return vids.queue.shift() }
 
-// choose something this phone can play: mp4/webm first, then HLS (native on iPhone, hls.js elsewhere)
+// choose something this phone can play. The FULL video always wins over a short preview clip; within each list
+// mp4/webm first, then HLS (native on iPhone, hls.js elsewhere). A preview is marked so it never counts as watched.
 function pickSource(v){
-  const test = document.createElement('video');
-  const all = [...(v.playback_sources || []), ...(v.playback_preview_sources || [])];
-  for (const f of ['mp4', 'webm']){ const s = all.find(x => (x.format || '').toLowerCase() === f && test.canPlayType('video/' + f)); if (s) return { url:s.url, hls:false } }
-  const h = all.find(x => /hls|m3u8/i.test(x.format || '') || /\.m3u8/i.test(x.url || ''));
-  if (h) return { url:h.url, hls:true, native:!!test.canPlayType('application/vnd.apple.mpegurl') };
-  return null;
+  const test = document.createElement('video'), nativeHls = !!test.canPlayType('application/vnd.apple.mpegurl');
+  const pick = list => {
+    for (const f of ['mp4', 'webm']){ const s = list.find(x => (x.format || '').toLowerCase() === f && test.canPlayType('video/' + f)); if (s) return { url:s.url, hls:false } }
+    const h = list.find(x => /hls|m3u8/i.test(x.format || '') || /\.m3u8/i.test(x.url || ''));
+    return h ? { url:h.url, hls:true, native:nativeHls } : null;
+  };
+  const full = pick(v.playback_sources || []); if (full) return full;
+  const pre = pick(v.playback_preview_sources || []); return pre ? { ...pre, preview:true } : null;
 }
 let hlsLib = null;
 const loadHls = () => hlsLib || (hlsLib = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'hls.light.min.js'; s.onload = () => ok(window.Hls); s.onerror = no; document.head.appendChild(s) }));
@@ -1196,9 +1201,8 @@ function videoCard(v){
   const refs = (v.passage_ids || []).filter(Boolean);
   el.innerHTML = `<div class="vwrap"><video playsinline muted preload="none" aria-label=""></video>
       <button class="vplay" aria-label="Play">${ICON.play}</button><button class="vsound" aria-label="Turn sound on">${ICON.mute}</button>
-      <div class="vtag2">${ICON.play}<span>Video</span><span class="rt2"></span></div>
       <div class="vxp" aria-hidden="true"><i class="fill"></i><span class="mk m1">+${XP_VIDEO_WATCH}</span><span class="mk m2">+${XP_VIDEO_FINISH}</span></div></div>
-    <div class="vinfo"><div class="vxpcap"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg><span>Watch <span class="cap1"></span>: +${XP_VIDEO_WATCH} XP · Finish: +${XP_VIDEO_FINISH} XP</span></div><h3></h3><p></p>
+    <div class="vinfo"><div class="vmeta">${ICON.play}<span>Video</span><span class="rt2"></span></div><div class="vxpcap"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg><span>Watch <span class="cap1"></span>: +${XP_VIDEO_WATCH} XP · Finish: +${XP_VIDEO_FINISH} XP</span></div><h3></h3><p></p>
       <div class="vbtns">${refs.length ? '<button class="btn small white" data-v="read">Read the passage</button>' : ''}${v.share_url ? '<a class="btn small white" data-v="yv" target="_blank" rel="noopener">YouVersion ↗</a>' : ''}</div></div>`;
   const video = el.querySelector('video');
   el.querySelector('h3').textContent = v.title || 'Video';
@@ -1214,6 +1218,7 @@ function videoCard(v){
   const prepare = async () => {
     if (ready) return true; ready = true;
     const src = pickSource(v); if (!src) return fail();
+    if (src.preview) markPreview();
     if (!src.hls || src.native){ video.src = src.url; return true }
     try { const Hls = await loadHls(); if (!Hls || !Hls.isSupported()) return fail(); const h = new Hls({ capLevelToPlayerSize:true }); h.loadSource(src.url); h.attachMedia(video); el._hls = h; h.on(Hls.Events.ERROR, (_, d) => { if (d.fatal) fail() }); return true }
     catch { return fail() }
@@ -1224,7 +1229,14 @@ function videoCard(v){
   el.querySelector('.vplay').onclick = () => { video.paused ? el._play() : el._pause() };
   video.onclick = () => { video.paused ? el._play() : el._pause() };
   el.querySelector('.vsound').onclick = () => { video.muted = !video.muted; el.querySelector('.vsound').innerHTML = video.muted ? ICON.mute : ICON.sound; if (video.paused) el._play() };
-  // XP: +2 for watching 20 seconds (or most of a short video), +10 for finishing it; each once per video per day
+  // only a short preview could be played: say so, point to the full video, and give no XP for it
+  function markPreview(){
+    el._preview = true; el.classList.add('preview');
+    el.querySelector('.vxpcap span').textContent = 'Preview clip · watch the full video on YouVersion';
+    el.querySelector('.rt2').textContent = '· preview';
+  }
+  // XP: +2 after 20 seconds really watched (or most of a short video), +10 once at least 80% of it was really watched.
+  // Skipping ahead doesn't count: only normal playback adds to the watched time. Each once per video per day.
   const vkey = (v.share_url || v.title || v.id || '').slice(0, 120);
   const watchAt = Math.min(20, (v.runtime || 40) * .6), fill = el.querySelector('.vxp .fill'), m1 = el.querySelector('.m1'), m2 = el.querySelector('.m2');
   el.querySelector('.cap1').textContent = watchAt >= 20 ? '20 s' : Math.round(watchAt) + ' s';
@@ -1234,11 +1246,22 @@ function videoCard(v){
   if (earned('watched')){ el._watched = true; m1.classList.add('got') }
   if (earned('finished')) m2.classList.add('got');
   video.onloadedmetadata = () => placeM1(video.duration);
+  let seen = 0, lastT = 0;
+  video.onseeking = () => { lastT = video.currentTime };
   video.ontimeupdate = () => {
+    const dt = video.currentTime - lastT; lastT = video.currentTime;
+    if (dt > 0 && dt < 1.5 && !video.seeking) seen += dt;
     if (video.duration) fill.style.width = (video.currentTime / video.duration * 100).toFixed(1) + '%';
-    if (!el._watched && video.currentTime >= watchAt){ el._watched = true; m1.classList.add('got'); videoXP(el, vkey, 'watched', XP_VIDEO_WATCH) }
+    if (el._preview) return;
+    if (!el._watched && seen >= watchAt){ el._watched = true; m1.classList.add('got'); videoXP(el, vkey, 'watched', XP_VIDEO_WATCH) }
   };
-  video.onended = () => { el.classList.remove('playing'); fill.style.width = '100%'; m2.classList.add('got'); videoXP(el, vkey, 'finished', XP_VIDEO_FINISH) };
+  video.onended = () => {
+    el.classList.remove('playing'); lastT = 0;
+    if (el._preview){ toast('That was a preview. Tap YouVersion to watch the whole video'); return }
+    const full = video.duration && (!v.runtime || video.duration >= v.runtime * .8);
+    if (full && seen >= video.duration * .8){ fill.style.width = '100%'; m2.classList.add('got'); videoXP(el, vkey, 'finished', XP_VIDEO_FINISH) }
+    else if (!earned('finished')) toast(`Watch the whole video for +${XP_VIDEO_FINISH} XP`);
+  };
   video.onerror = () => { if (!el.classList.contains('noplay')) fail() };
   vidSeen.observe(el);
   return el;

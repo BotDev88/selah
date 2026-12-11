@@ -200,6 +200,12 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - The facts are short summaries in plain words, not Bible quotes. The Bible text itself is always read in your Bible version.
 - XP: +5 per lesson and +15 for the final test, once a day. Progress is kept in `selah.people` (included in backups). New badge: **Cloud of Witnesses** (pass the final test).
 
+## Videos
+- The **full** video is always chosen over YouVersion's short preview clip (within each: mp4/webm first, then HLS). Earlier versions could pick the preview on iPhone, which ended after a few seconds and wrongly gave "Video finished +10 XP".
+- **XP counts time really watched**: +2 after 20 seconds of normal playback (or 60% of a very short video), and +10 when at least 80% was watched and the video was the full length. Skipping ahead doesn't count. Each once per video per day.
+- If only a preview exists, the card says **Video · Preview**, gives no XP, and points to YouVersion for the whole video.
+- The "Video · 5:38" label sits under the video, so it doesn't cover the poster's title.
+
 ## Fun: Noah's Ark, treasure chests, Dress up Pax and Selah Wrapped
 - **Noah's Ark** (Your progress → Noah's Ark): every day the reader reaches the daily goal, a pair of animals walks aboard: 40 pairs for the 40 days of rain (Genesis 7:12), in a fixed order (`ARK` in index.html). A missed day never takes animals away. Readers who already had goal days start with that many pairs. Pair 40 (the doves) fills the ark.
 - **Treasure chest**: after the arrival screen, a chest opens with a random prize: XP (10–50), a Shield of Faith (if there is room), a chest-only Pax outfit, or one of 8 rare animals (`RARE`). The first chest always holds the party hat. An unopened chest waits on the Noah's Ark screen. The reward screens wait until nothing else is on screen (celebrations, the devil, lessons, open panels), and badge pop-ups wait for them.
