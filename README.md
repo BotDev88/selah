@@ -182,3 +182,9 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - Every chapter has a **Listen** bar at the top. Your phone's own voice reads the chapter aloud, verse by verse, in the version you're reading. It works offline with the built-in KJV and costs nothing.
 - It starts from the verse you opened the chapter from (or verse 1), highlights the verse being read and scrolls along. Use **Pause/Resume**, **previous/next verse**, and **speed** (0.8×, 1×, 1.2×, 1.5×, remembered in `selah.speed`).
 - Reading stops when you close the chapter or open another sheet. On iPhone, speech may stop when the screen locks.
+
+## Topic feeds
+- The **Topics ▾** chip (at the end of the feed chips) opens 10 themes: Peace, Courage, Hope, Strength, God's love, Forgiveness, Comfort, Guidance, Provision and Joy.
+- Picking one fills the feed with verses on that theme, in the topic's colour, with its name on each card. Verses don't repeat until the whole list has been shown. Tap **"Peace ✕"** to go back to All.
+- Each topic is a list of about 15 well-known references (`TOPICS` in index.html). Only references are stored; the verse text comes from your Bible version, with the built-in KJV as a fallback. Every reference was checked against the KJV data.
+- Topic verses earn XP like any other verse card.
