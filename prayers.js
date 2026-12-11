@@ -293,3 +293,155 @@ self.SELAH_NAMES = [
 ];
 // Glory to God: verses of praise (references only)
 self.SELAH_PRAISE = ['PSA.150.6', 'PSA.103.1', 'PSA.103.2', 'PSA.115.1', 'PSA.34.1', 'PSA.34.3', '1CH.29.11', 'PSA.96.8', 'REV.4.11', 'ROM.11.36', 'EPH.3.20', 'EPH.3.21', 'JUD.1.24', 'JUD.1.25', '1TI.1.17', 'PSA.145.3'];
+
+// ---------- Spiritual warfare (its own tab inside Pray). "teach" items are teaching guides with verses, not prayers. ----------
+self.SELAH_PRAYERS.push(
+  { id:'w-authority', cat:'Know your authority', title:'Your authority in Jesus', teach:true,
+    intro:'Before you fight, know who you are and who is with you.',
+    guide:[
+      ['The battle is real', 'The Bible says our fight is not against people but against spiritual forces of evil. The devil comes to steal, kill and destroy, and he works through lies, fear, temptation and accusation. But you do not fight alone, and you do not fight for victory: you fight from victory.'],
+      ['Jesus has already won', 'At the cross Jesus disarmed the powers of darkness and triumphed over them. All authority in heaven and on earth belongs to Him, and He has given His followers authority over the power of the enemy.'],
+      ['Where your authority comes from', '• You belong to Jesus: you are a child of God, forgiven and made right by His blood.\n• You act in His name, not your own strength or anger.\n• You stand on His Word: Jesus answered every temptation with Scripture.\n• You live under His lordship: submit to God first, then resist the devil, and he must flee.'],
+      ['Keep the doors closed', 'Unconfessed sin, unforgiveness, bitterness, occult involvement and ongoing rebellion can give the enemy a foothold. Confess quickly, forgive freely and stay close to Jesus. That is half the battle won.'],
+    ],
+    refs:['EPH.6.12', 'COL.2.15', 'MAT.28.18', 'LUK.10.19', 'JAS.4.7', '1JN.4.4', 'JHN.10.10', 'EPH.4.27', 'REV.12.11'] },
+
+  { id:'w-armour-word', cat:'The armour of God', title:'The armour of God', scripture:'EPH.6.10-18',
+    intro:'God gives you armour for the battle. Read it straight from the Bible, then see what each piece means below.',
+    guide:[
+      ['Belt of truth', 'Hold on to what God says is true, and live honestly. Lies are the enemy’s first weapon.'],
+      ['Breastplate of righteousness', 'You are made right with God through Jesus, and you choose to live rightly. It guards your heart against accusation and guilt.'],
+      ['Shoes of the gospel of peace', 'Stand firm and ready to go, carrying the good news of peace with God wherever you walk.'],
+      ['Shield of faith', 'Trust God’s promises. Faith puts out the fiery arrows of fear, doubt and temptation. (It’s the shield you collect in Selah too!)'],
+      ['Helmet of salvation', 'Guard your mind with the certainty that you are saved and belong to Jesus.'],
+      ['Sword of the Spirit', 'God’s Word: your one weapon for attack. Speak Scripture out loud against lies, as Jesus did.'],
+      ['Praying always', 'The armour is worn in prayer: pray at all times in the Spirit, stay alert, and pray for other believers.'],
+    ] },
+
+  { id:'w-armour', cat:'The armour of God', title:'Putting on the armour (daily prayer)',
+    intro:'Pray this each morning as you get dressed for the day.',
+    text:`Father, I come to You in the name of Jesus. I am Yours, and I stand in Your strength, not my own.
+I put on the belt of truth. Let me believe what You say about me, and live honestly before You.
+I put on the breastplate of righteousness. I am made right with You by the blood of Jesus; guard my heart.
+I put on the shoes of the gospel of peace. Make me steady, and ready to share Your good news today.
+I take up the shield of faith. I trust Your promises, and I put out every fiery arrow of fear, lies and temptation.
+I put on the helmet of salvation. Guard my mind; I know whose I am.
+I take up the sword of the Spirit, Your Word. Bring Scripture to my mind when I need it.
+Holy Spirit, help me to pray at all times, to stay alert, and to stand firm.
+I submit myself to You, God, and I resist the devil. In the mighty name of Jesus, Amen.`,
+    refs:['EPH.6.10', 'EPH.6.11', 'EPH.6.13', 'JAS.4.7', 'ROM.13.12'] },
+
+  { id:'w-resist', cat:'Resist the devil', title:'Resisting an attack',
+    intro:'When fear, temptation, heaviness or confusion hits, pray this out loud. Then speak the Sword verses.',
+    text:`Father, I come to You in the name of Jesus. I submit my whole life to You again: my mind, my body, my emotions and my will.
+I confess any sin that has opened a door, and I receive Your forgiveness. I close every door to the enemy by the blood of Jesus.
+Satan, I resist you in the name of Jesus Christ. You have no authority over me, because I belong to Him. I refuse your lies, your fear and your accusations.
+Every spirit of fear, heaviness, confusion and temptation, I command you to leave me now in the name of Jesus.
+I take every thought captive and make it obey Christ. I choose to believe what God says about me.
+Lord, fill me again with Your Holy Spirit, Your peace and Your joy. Thank You that greater is He who is in me than he who is in the world.
+In the name of Jesus, Amen.`,
+    refs:['JAS.4.7', '1PE.5.8', '1PE.5.9', '2CO.10.4', '2CO.10.5', '1JN.4.4', '2TI.1.7'] },
+
+  { id:'w-temptation', cat:'Resist the devil', title:'How Jesus fought temptation', scripture:'MAT.4.1-11',
+    intro:'Jesus answered every temptation with the words: it is written. Read how He did it, straight from the Bible.',
+    guide:[
+      ['What to learn from it', '• The devil attacked when Jesus was hungry and alone. Be alert when you are tired, hungry, lonely or stressed.\n• Each lie was answered with a specific verse. Know the Word for your battles.\n• The enemy even twisted Scripture. Read the Bible in context.\n• Jesus commanded him to leave, and he left. Then angels came and served Jesus.'],
+    ] },
+
+  { id:'w-power', cat:'Power of the Holy Spirit', title:'Praying for power', teach:true,
+    intro:'You were never meant to live the Christian life, or fight spiritual battles, in your own strength.',
+    guide:[
+      ['God gives His Spirit to those who ask', 'Jesus promised that the Father will give the Holy Spirit to those who ask Him, and that His followers would receive power when the Spirit comes on them, to be His witnesses.'],
+      ['How to pray for power', '• Come clean: confess sin and forgive others, so nothing blocks the flow.\n• Ask simply and boldly, as a child asks a good Father.\n• Receive by faith; thank Him even before you feel anything.\n• Ask again and again. The early church was filled more than once.\n• Use the power for its purpose: to love, to serve, to witness and to set people free.'],
+      ['Signs of His power', 'Boldness to speak about Jesus, love for people, the fruit of the Spirit in your character, and the gifts of the Spirit (such as faith, healing, discernment and prophecy) used to build others up.'],
+    ],
+    refs:['LUK.11.13', 'ACT.1.8', 'ACT.4.31', 'EPH.5.18', 'EPH.3.16', '1CO.12.7', 'GAL.5.22', 'GAL.5.23'] },
+
+  { id:'w-fill', cat:'Power of the Holy Spirit', title:'Prayer to be filled with the Spirit',
+    text:`Father, thank You for the promise of Your Holy Spirit.
+I confess my sins and I let go of all bitterness and unforgiveness. Wash me clean.
+I give You every part of my life. I want You more than anything.
+Holy Spirit, fill me now. Fill me with Your power, Your love, Your wisdom and Your boldness.
+Give me the gifts You choose, so I can build up others and bring glory to Jesus.
+Let Your fruit grow in me: love, joy, peace, patience, kindness, goodness, faithfulness, gentleness and self-control.
+Use me to bring hope, healing and freedom to the people around me.
+I receive Your Spirit by faith, and I thank You. In Jesus' name, Amen.`,
+    refs:['LUK.11.13', 'ACT.1.8', 'EPH.5.18', 'GAL.5.22', 'GAL.5.23', 'ACT.2.38'] },
+
+  { id:'w-deliver-guide', cat:'Deliverance', title:'How to pray deliverance for someone', teach:true,
+    intro:'Jesus set people free, and He sent His followers to do the same. Do it with love, humility and wisdom.',
+    guide:[
+      ['Prepare yourself', '• Make sure you are right with God: confess, forgive, stay humble.\n• Pray beforehand, and fast if you can. Jesus said some kinds only come out by prayer (many Bibles add fasting).\n• Don’t go alone. Pray with a mature believer or with your church leaders.'],
+      ['Love and safety first', '• Only pray with the person’s permission, and for a child, with a parent present.\n• Never shout at, hold down, hurt, shame or frighten anyone. Speak to the enemy with authority, and to the person with gentleness.\n• Not every struggle is a demon. Depression, anxiety, trauma, addiction and illness often need doctors and counsellors as well as prayer. Pray, and encourage professional help. Never tell anyone to stop medication or treatment.\n• If someone is in danger of harming themselves or others, get emergency help first.'],
+      ['Steps of freedom', '1. Lead them to Jesus. Freedom comes from Him; make sure they want Him as Lord.\n2. Repent: they confess sin and turn from it.\n3. Renounce: they say no out loud to any occult involvement, curses, vows or agreements with darkness, and give up anything connected to it.\n4. Forgive: they choose to forgive those who hurt them. Unforgiveness keeps doors open.\n5. Break the hold: in Jesus’ name, break every curse and ungodly tie, and close every door by His blood.\n6. Command: calmly command any evil spirit to leave in the name of Jesus Christ. Be specific if the Spirit shows you. Keep it short and confident.\n7. Fill: ask the Holy Spirit to fill every place that has been emptied.\n8. Bless and thank God.'],
+      ['After deliverance', 'Freedom is kept by following Jesus: reading the Word, prayer, worship, a good church, and accountability. Jesus warned that an empty house can be re-entered, so help them stay filled and close to Him. Keep checking on them with love.'],
+    ],
+    refs:['MRK.16.17', 'LUK.10.17', 'LUK.10.20', 'ACT.16.18', 'MRK.9.29', 'LUK.11.24', 'LUK.11.25', 'LUK.11.26', 'JHN.8.36', 'GAL.5.1'] },
+
+  { id:'w-deliver-self', cat:'Deliverance', title:'Prayer for my own freedom',
+    intro:'Pray this out loud, slowly, adding anything specific the Holy Spirit brings to mind.',
+    text:`Lord Jesus, I believe You are the Son of God, that You died for my sins and rose again. I give You my whole life.
+I confess my sins to You, especially [name them], and I turn away from them. Thank You for Your forgiveness.
+I choose to forgive everyone who has hurt me, including [names]. I release them to You.
+I renounce every involvement I or my family have had with the occult, witchcraft, fortune-telling, false gods and every agreement with darkness. I give everything to Jesus.
+In the name of Jesus Christ, I break every curse, every ungodly soul tie and every hold the enemy has had over my life, and I close every door by the blood of Jesus.
+Every evil spirit that has tormented me, I command you to leave me now in the name of Jesus Christ, and never return.
+Holy Spirit, fill every part of me: my mind, my emotions, my body and my will. I am free, because the Son has set me free.
+Thank You, Jesus. In Your name, Amen.`,
+    refs:['JHN.8.36', '1JN.1.9', 'COL.1.13', 'GAL.5.1', 'ROM.8.1'] },
+
+  { id:'w-deliver-other', cat:'Deliverance', title:'Praying freedom over someone',
+    intro:'Pray this with the person, after they have chosen Jesus, repented, renounced and forgiven (see the guide above). Put your hand on their shoulder only if they are comfortable with it.',
+    text:`Father, thank You for [name]. Thank You that You love them and that Jesus died to set them free.
+We stand together in the name of Jesus Christ, who has all authority in heaven and on earth.
+By the blood of Jesus we break every curse, every ungodly tie and every hold of darkness over [name], and we close every door the enemy has used.
+In the name of Jesus Christ, we command every evil spirit troubling [name] to leave now, quietly and completely, and go where Jesus sends you. You have no right to stay.
+Lord, heal every wound those things have caused. Restore their mind, their emotions and their body.
+Holy Spirit, fill [name] now with Your presence, Your peace and Your joy. Fill every empty place.
+Father, keep them close to You. Surround them with Your people and Your Word.
+Thank You, Jesus, that whom the Son sets free is free indeed. Amen.`,
+    refs:['MAT.10.8', 'MRK.16.17', 'LUK.4.18', 'ACT.10.38', 'JHN.8.36'] },
+
+  { id:'w-heal-guide', cat:'Healing', title:'How to pray for the sick', teach:true,
+    intro:'Jesus healed the sick and told His followers to pray for healing too. Here is a simple, loving way to do it.',
+    guide:[
+      ['Simple steps', '1. Ask: what is wrong, and may I pray for you?\n2. Listen to the person, and to the Holy Spirit.\n3. With their permission, gently place a hand on their shoulder or on the painful area if appropriate. Anointing with oil is a biblical option too.\n4. Pray short and in faith, in the name of Jesus: thank God, command the sickness or pain to go, and speak healing and life.\n5. Check: ask them how they feel now, or to test it carefully.\n6. Pray again if needed. Jesus Himself laid His hands on one man twice.\n7. Thank God for whatever He does, and bless them.'],
+      ['Wisdom and care', '• Keep seeing the doctor and taking medicine. God heals through doctors too, and a doctor should confirm a healing.\n• Never tell someone they were not healed because of a lack of faith. That brings shame, not healing.\n• Confess sin and forgive; James links confession, prayer and healing.\n• Call the elders of your church to pray, as James teaches.\n• Keep praying and keep loving, even when healing does not come yet. God is good, and He is with them.'],
+    ],
+    refs:['JAS.5.14', 'JAS.5.15', 'JAS.5.16', 'MRK.16.18', 'MAT.10.8', 'ISA.53.5', 'MRK.8.25', 'PSA.103.3'] },
+
+  { id:'w-heal-other', cat:'Healing', title:'Praying healing over someone',
+    text:`Father, thank You for [name], and thank You that You are YHWH Rapha, the LORD who heals.
+Thank You that Jesus carried our sicknesses and bore our pains, and by His wounds we are healed.
+In the name of Jesus, we speak to this [sickness/pain] and command it to go. Every infection, every disease, every pain, leave now in the name of Jesus.
+Lord, we ask You to restore [name]'s body to full health: every cell, organ, bone and system working the way You made it to work.
+Heal their emotions and their heart as well, and give them Your peace.
+Give wisdom to their doctors and nurses, and let every treatment work.
+We thank You for what You are doing, and we give You all the glory.
+In the name of Jesus, Amen.`,
+    refs:['EXO.15.26', 'ISA.53.4', 'ISA.53.5', 'MAT.8.17', 'JER.17.14', 'JAS.5.15'] },
+
+  { id:'w-heal-self', cat:'Healing', title:'When I need healing',
+    text:`Lord Jesus, You are my healer. You know my body, my pain and my fears.
+I bring You this sickness, and I ask You to heal me.
+I forgive anyone I have held anything against, and I confess my sins, so that nothing stands between us.
+By Your wounds I am healed. I receive Your healing touch now, in my body, my mind and my emotions.
+Give me strength for each day, wisdom for my doctors, and peace while I wait.
+Whatever happens, I trust You, and I know You will never leave me.
+In Jesus' name, Amen.`,
+    refs:['JER.17.14', 'PSA.103.2', 'PSA.103.3', 'ISA.53.5', '3JN.1.2', 'PSA.30.2'] },
+
+  { id:'w-house', cat:'Protect your home', title:'House cleansing prayer', link:'house' },
+  { id:'w-protect', cat:'Protect your home', title:'Prayer for protection', link:'protection' },
+);
+self.SELAH_WAR_CATS = ['Know your authority', 'The armour of God', 'Resist the devil', 'Power of the Holy Spirit', 'Deliverance', 'Healing', 'Protect your home'];
+// Sword of the Spirit: verses to speak out loud in battle (references only; the text comes from the Bible data)
+self.SELAH_SWORD = [
+  ['Victory', ['ROM.8.37', '1CO.15.57', '2CO.2.14', '1JN.5.4', 'REV.12.11']],
+  ['Authority', ['LUK.10.19', 'JAS.4.7', '1JN.4.4', 'COL.2.15', 'PHP.2.10']],
+  ['Protection', ['PSA.91.1', 'PSA.91.11', 'ISA.54.17', '2TH.3.3', 'PRO.18.10']],
+  ['Against fear', ['2TI.1.7', 'ISA.41.10', 'PSA.27.1', 'PSA.56.3', 'JOS.1.9']],
+  ['Against lies and accusation', ['ROM.8.1', 'JHN.8.32', '2CO.5.17', 'ROM.8.33', 'EPH.1.7']],
+  ['Healing', ['ISA.53.5', 'EXO.15.26', 'PSA.103.3', 'JER.17.14', 'MAT.8.17']],
+  ['Freedom', ['JHN.8.36', 'GAL.5.1', 'COL.1.13', '2CO.3.17', 'LUK.4.18']],
+];

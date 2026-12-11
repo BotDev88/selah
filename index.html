@@ -163,6 +163,7 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .linkbtn{border:0;background:none;font:inherit;font-size:14px;font-weight:900;color:var(--blue)}
 .lgcode{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px dashed var(--line);border-radius:16px;padding:10px 12px}
 .lgcode b{font-size:26px;letter-spacing:.12em;font-weight:900}
+.praytabs{margin:0 0 14px}.praytabs button{flex:1}
 .pguide{white-space:pre-line;font-size:16px;line-height:1.6;margin:0 0 6px}
 .names{display:grid;gap:10px}
 .gname{border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);background:var(--card);overflow:hidden}
@@ -2168,9 +2169,45 @@ paintDue();
 const PRAYERS = self.SELAH_PRAYERS || [], PCATS = self.SELAH_PRAYER_CATS || [];
 let myPrayers = store.get('selah.myprayers', []);   // [{id, text, added, answered}]
 const savePrayers = () => store.set('selah.myprayers', myPrayers);
+let prayMode = 'pray';
+const prayTabs = () => `<div class="seg praytabs" role="tablist" aria-label="Pray sections"><button role="tab" data-pm="pray">Prayer</button><button role="tab" data-pm="war">Spiritual warfare</button></div>`;
+function bindPrayTabs(){ $('#prayBody').querySelectorAll('[data-pm]').forEach(b => { b.classList.toggle('on', b.dataset.pm === prayMode); b.setAttribute('aria-selected', b.dataset.pm === prayMode); b.onclick = () => { prayMode = b.dataset.pm; renderPray(); $('#prayView').scrollTop = 0 } }) }
+/* ---------- Spiritual warfare tab ---------- */
+const WARCATS = self.SELAH_WAR_CATS || [];
+const WAR_COLS = { 'Know your authority':'#2E8BFF', 'The armour of God':'#5C6B82', 'Resist the devil':'#E8434F', 'Power of the Holy Spirit':'#FF9F1A', 'Deliverance':'#8E7CFF', 'Healing':'#3CCB9A', 'Protect your home':'#16A085' };
+function renderWarfare(){
+  const html = [prayTabs(), `<div class="hero"><div class="dove">${DOVE}</div><div class="bubble">Stand firm! The battle belongs to the Lord, and in Jesus you fight from victory, not for it.</div></div>`,
+    `<button class="offer prow warsword" id="openSword"><div class="ico" style="background:#1D1D1F"><svg viewBox="0 0 24 24" style="width:28px;height:28px" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H21v6.5L9 21.5 2.5 15z"/><path d="M5 12.5l6.5 6.5M3 21l3-3"/></svg></div><div class="tx"><div class="t">Sword of the Spirit</div><div class="d">Verses to speak out loud in the battle</div></div><span class="chev2">›</span></button>`];
+  WARCATS.forEach(cat => {
+    const list = PRAYERS.filter(p => p.cat === cat); if (!list.length) return;
+    html.push(`<h3 class="sec">${esc(cat)}</h3>`);
+    list.forEach(p => {
+      const t = p.link ? PRAYERS.find(x => x.id === p.link) : p, kind = p.teach ? 'Teaching guide' : t && t.scripture ? 'Scripture' + (t.guide ? ' · with a guide' : '') : 'Written prayer';
+      html.push(`<button class="offer prow" data-pray="${p.link || p.id}"><div class="ico" style="background:${WAR_COLS[cat] || '#2E8BFF'}">${p.teach ? '<svg viewBox="0 0 24 24" style="width:26px;height:26px">' + G.book + '</svg>' : ICON.hands}</div><div class="tx"><div class="t">${esc(p.title)}</div><div class="d">${kind}${t && t.refs ? ` · ${t.refs.length} verses` : ''}</div></div><span class="chev2">›</span></button>`);
+    });
+  });
+  html.push('<p class="note" style="margin-top:18px">If someone is in danger of harming themselves or others, get emergency help first. Prayer and good medical or professional care belong together.</p>');
+  const pb = $('#prayBody'); pb.innerHTML = html.join(''); bindPrayTabs();
+  pb.querySelectorAll('[data-pray]').forEach(b => b.onclick = () => openPrayer(b.dataset.pray));
+  $('#openSword').onclick = openSword;
+}
+function openSword(){
+  const groups = self.SELAH_SWORD || [];
+  openSheet('Sword of the Spirit', `<p class="note" style="margin-bottom:14px">Jesus answered the devil with the words it is written. Speak these verses out loud over your situation.</p>
+    ${groups.map(([h, refs], gi) => `<h4 class="pv">${esc(h)}</h4><div data-g="${gi}"></div>`).join('')}`);
+  groups.forEach(([, refs], gi) => {
+    const box = $('#sheetBody').querySelector(`[data-g="${gi}"]`);
+    refs.forEach(code => {
+      const r = refIdx(code), row = document.createElement('div'); row.className = 'pverse'; row.innerHTML = '<p></p><small></small>'; box.appendChild(row);
+      getVerse(r).then(g => { row.querySelector('p').textContent = g.text; row.querySelector('small').textContent = `${g.ref} · ${ver.abbr}` })
+        .catch(() => { row.querySelector('p').textContent = kjvText(r); row.querySelector('small').textContent = refStr(r) + ' · KJV' });
+    });
+  });
+}
 function renderPray(){
+  if (prayMode === 'war') return renderWarfare();
   const prayedDays = Object.keys(store.get('selah.prayed', {})).length;
-  const html = [`<div class="hero"><div class="dove">${DOVE}</div><div class="bubble">Talk with your Father. He hears every word.${prayedDays ? ` You've prayed on ${prayedDays} day${prayedDays === 1 ? '' : 's'} with Selah.` : ''}</div></div>`];
+  const html = [prayTabs() + `<div class="hero"><div class="dove">${DOVE}</div><div class="bubble">Talk with your Father. He hears every word.${prayedDays ? ` You've prayed on ${prayedDays} day${prayedDays === 1 ? '' : 's'} with Selah.` : ''}</div></div>`];
   // my prayer list
   const open = myPrayers.filter(p => !p.answered), answered = myPrayers.filter(p => p.answered);
   html.push(`<section class="remind"><h3 class="sec" style="margin:12px 0 8px">My prayer list</h3>
@@ -2195,7 +2232,7 @@ function renderPray(){
   pb.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { const p = myPrayers.find(x => x.id === b.dataset.ans); p.answered = today(); savePrayers(); renderPray(); toast('Praise God! Prayer answered') });
   pb.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (b.dataset.sure){ myPrayers = myPrayers.filter(x => x.id !== b.dataset.del); savePrayers(); renderPray() } else { b.dataset.sure = 1; b.textContent = '?'; b.style.color = 'var(--red)' } });
   pb.querySelectorAll('[data-pray]').forEach(b => b.onclick = () => openPrayer(b.dataset.pray));
-  $('#openGlory').onclick = openGlory; $('#openNames').onclick = openNames;
+  $('#openGlory').onclick = openGlory; $('#openNames').onclick = openNames; bindPrayTabs();
 }
 /* ---------- Names of God (meanings in plain words; the verse for each comes from the Bible data) ---------- */
 const NAMES = self.SELAH_NAMES || [];
@@ -2253,7 +2290,8 @@ function openGlory(){
 async function openPrayer(id){
   const p = PRAYERS.find(x => x.id === id); if (!p) return;
   const foot = `<button class="btn white small" id="pShare">Share</button><button class="btn green" id="pAmen">Amen</button>`;
-  openSheet(p.title, `<div class="prayer"><p class="pintro"></p><div class="ptext" id="pText"></div><div id="pGuide"></div>${p.refs ? '<h4 class="pv">Scripture to stand on</h4><div id="pRefs"></div>' : ''}${p.scripture ? (p.guide ? '<p class="attr">The guide is written to help you pray. It is not Scripture; the verses are.</p>' : '') : '<p class="attr">A written prayer to help you pray. It is not Scripture; the verses are.</p>'}</div>`, { foot });
+  openSheet(p.title, `<div class="prayer"><p class="pintro"></p><div class="ptext" id="pText"></div><div id="pGuide"></div>${p.refs ? '<h4 class="pv">Scripture to stand on</h4><div id="pRefs"></div>' : ''}${p.teach ? '<p class="attr">A teaching guide. It is not Scripture; the verses are.</p>' : p.scripture ? (p.guide ? '<p class="attr">The guide is written to help you pray. It is not Scripture; the verses are.</p>' : '') : '<p class="attr">A written prayer to help you pray. It is not Scripture; the verses are.</p>'}</div>`, { foot });
+  if (p.teach){ $('#pText').hidden = true; $('#pAmen').textContent = 'Done' }
   if (p.guide){ const g = $('#pGuide'); p.guide.forEach(([h, t]) => { const hh = document.createElement('h4'); hh.className = 'pv'; hh.textContent = h; const pp = document.createElement('p'); pp.className = 'pguide'; pp.textContent = t; g.append(hh, pp) }) }
   $('#sheetBody .pintro').textContent = p.intro || '';
   const box = $('#pText');
@@ -2266,7 +2304,7 @@ async function openPrayer(id){
     const ref = document.createElement('p'); ref.className = 'pref'; ref.textContent = `${bookName(bi)} ${c}:${span} · ${ver.abbr}`; box.after(ref);
     shareText = `${parts.join(' ')}\n— ${bookName(bi)} ${c}:${span} (${ver.abbr})`;
   } else {
-    box.textContent = p.text; shareText = `${p.title}\n\n${p.text}`;
+    box.textContent = p.text || ''; shareText = p.teach ? `${p.title}\n\n${p.guide.map(([h, t]) => h + '\n' + t).join('\n\n')}` : `${p.title}\n\n${p.text}`;
   }
   if (p.refs){
     const rb = $('#pRefs');
@@ -2278,6 +2316,7 @@ async function openPrayer(id){
     }
   }
   $('#pAmen').onclick = () => {
+    if (p.teach) return closeSheet();
     const pr = store.get('selah.prayed', {}); pr[today()] = (pr[today()] || 0) + 1; store.set('selah.prayed', pr); challengeHit('pray');
     closeSheet(); toast('Amen. Selah: pause and reflect.'); if ($('#prayView').classList.contains('show')) renderPray();
   };

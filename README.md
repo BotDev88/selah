@@ -253,3 +253,15 @@ Readers can sign in with their YouVersion account to keep their progress safe an
 - **Glory to God:** your own "Glory to God for…" list (`selah.praise`, in backups and sync), where answered prayers show up automatically, with share buttons, a **prayer of praise**, and **Praise from Scripture** verses (`SELAH_PRAISE`).
 - Written prayers, guides and name meanings are labelled as not Scripture; every verse comes from the Bible data.
 - **Blessings** (Pray tab): 11 blessings from Scripture, all shown from the Bible data: the Aaronic blessing (Numbers 6:24–26, with a guide on what it means, why to speak it and how to use it), Jude 1:24–25, 2 Corinthians 13:14, Romans 15:13, Hebrews 13:20–21, 1 Thessalonians 5:23–24, Psalm 20:1–5, Ephesians 3:16–19, Psalm 121:7–8, 2 Thessalonians 3:16 and 3 John 1:2. Scripture prayers can now be a single verse too (e.g. `2CO.13.14`).
+
+## Spiritual warfare (Pray tab → "Spiritual warfare")
+- A second tab inside Pray with 15 items in 7 sections, plus **Sword of the Spirit**: 35 verses to speak out loud, grouped as Victory, Authority, Protection, Against fear, Against lies and accusation, Healing, and Freedom.
+- **Know your authority:** teaching guide (the battle is real, Jesus has already won, where your authority comes from, keep the doors closed).
+- **The armour of God:** Ephesians 6:10–18 from the Bible data, with each piece explained, plus a daily "Putting on the armour" prayer.
+- **Resist the devil:** a prayer for when an attack hits, and How Jesus fought temptation (Matthew 4:1–11 with lessons).
+- **Power of the Holy Spirit:** teaching on praying for power, and a prayer to be filled.
+- **Deliverance:** a guide (prepare, love and safety first, 8 steps of freedom, after deliverance), a prayer for my own freedom, and a prayer for praying freedom over someone.
+- **Healing:** how to pray for the sick (simple steps, wisdom and care), praying healing over someone, and a prayer for when I need healing.
+- **Protect your home:** links to the House cleansing prayer and Prayer for protection.
+- **Safety:** the guides say to pray only with permission (a parent present for children); never to shout at, hold down, hurt or shame anyone; to keep seeing doctors and taking medicine; that not every struggle is a demon; and to get emergency help first when someone is in danger.
+- Teaching guides (`teach:true` in `prayers.js`) have a **Done** button and don't count as a prayer day. Edit the content in `prayers.js` (`SELAH_WAR_CATS`, `SELAH_SWORD`).
