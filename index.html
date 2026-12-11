@@ -1201,8 +1201,9 @@ async function openChapter(b, c, o = {}){
       $('#sheetTitle').textContent = d.reference || `${bookName(b)} ${c+1}`;
       body.innerHTML = `<div class="yvwrap" data-slot="yv-bible-renderer" data-yv-sdk>${cleanHTML(d.content || '')}</div><p class="attr"></p>`;
       body.querySelector('.attr').textContent = vmeta.copyright || '';
+      markVerses(body.querySelector('.yvwrap'));
       fixHang(body.querySelector('.yvwrap'));
-      if (o.v != null) body.querySelectorAll(`[v="${o.v + 1}"]`).forEach(n => n.classList.add('hl'));
+      if (o.v != null) body.querySelectorAll(`[data-vn="${o.v + 1}"]`).forEach(n => n.classList.add('hl'));
     } catch (e){
       if (e.status === 404) body.innerHTML = '<div class="empty">This chapter is not in this version.</div>';
       else {   // offline or the service is down: fall back to the built-in KJV so reading (and plans) still work
@@ -1271,7 +1272,7 @@ function addListenBar(body, b, c){
 }
 function verseEls(st, n){
   const w = st.body.querySelector('.yvwrap');
-  if (w) return [...w.querySelectorAll(`[v="${n}"]`)];
+  if (w) return [...w.querySelectorAll(`[data-vn="${n}"]`)];
   return [...st.body.querySelectorAll('p')].filter(p => { const sup = p.querySelector('sup'); return sup && +sup.textContent === n });
 }
 function paintListen(){
@@ -1314,13 +1315,37 @@ let pendingQuiz = null, Q = null;
 function chapterVerses(b, c){
   const wrap = $('#sheetBody .yvwrap');
   if (!wrap) return KJV[b][1][c].map((t, i) => ({ n:i + 1, t }));
+  markVerses(wrap);
   const by = new Map();
-  wrap.querySelectorAll('[v]').forEach(el => {
-    const n = +el.getAttribute('v'); if (!n) return;
-    const cl = el.cloneNode(true); cl.querySelectorAll('.yv-vlbl,.vlbl,.label,.yv-n,.note,.f,.x,sup').forEach(x => x.remove());
-    by.set(n, ((by.get(n) || '') + ' ' + cl.textContent).replace(/\s+/g, ' ').trim());
+  const lastBlock = new Map();   // a verse that runs over several poetry lines needs a space between the lines
+  wrap.querySelectorAll('[data-vn]').forEach(el => {
+    const n = +el.dataset.vn, blk = el.parentElement.closest('div,p,li') || wrap, prev = lastBlock.get(n);
+    by.set(n, (by.get(n) || '') + ((prev && prev !== blk) || (el.previousSibling && el.previousSibling.nodeName === 'BR') ? ' ' : '') + el.textContent); lastBlock.set(n, blk);
   });
-  return [...by].sort((a, b) => a[0] - b[0]).map(([n, t]) => ({ n, t })).filter(v => v.t);
+  return [...by].sort((a, b) => a[0] - b[0]).map(([n, t]) => ({ n, t:t.replace(/\s+/g, ' ').trim() })).filter(v => v.t);
+}
+// YouVersion marks verses in different ways (verse spans, empty start markers, usfm ids, or just number labels).
+// Walk the text in reading order and wrap every piece in <span data-vn="n"> so all of them work the same.
+const VERSE_LABEL = '.yv-vlbl,.vlbl,.label,.va,.v-num,.verse-num';
+const VERSE_SKIP = '.c,.yv-c,.yv-h,.yv-n,.note,.f,.x,.fn,[data-verse-footnote],.s,.s1,.s2,.s3,.ms,.ms1,.mr,.r,.sp,.d,.cl,.heading,h1,h2,h3,h4,h5,h6,sup.yv-fn';
+function markVerses(wrap){
+  if (!wrap || wrap.dataset.marked) return; wrap.dataset.marked = '1';
+  let cur = 0;
+  const num = el => { const m = (el.textContent || '').match(/\d+/); return m ? +m[0] : 0 };
+  const walk = node => {
+    for (const ch of [...node.childNodes]){
+      if (ch.nodeType === 3){
+        if (cur && ch.nodeValue.trim()){ const sp = document.createElement('span'); sp.dataset.vn = cur; ch.replaceWith(sp); sp.appendChild(ch) }
+      } else if (ch.nodeType === 1){
+        if (ch.matches(VERSE_LABEL)){ const n = num(ch); if (n) cur = n; continue }
+        if (ch.matches(VERSE_SKIP)) continue;
+        if (ch.hasAttribute('v') && +ch.getAttribute('v')) cur = +ch.getAttribute('v');
+        else { const u = ch.getAttribute('data-usfm'); const m = u && u.split('+')[0].match(/\.(\d+)$/); if (m && u.split('.').length >= 3) cur = +m[1] }
+        walk(ch);
+      }
+    }
+  };
+  walk(wrap);
 }
 const STOP = new Set('the and that unto with which shall have from they them their there this were when what will your thee thou thy hath said also into upon unto then than been being because before after should would could about over them those these whom whose shalt even every other said says saying come came went made make like only very each such ever unto among against through'.split(' '));
 const bare = w => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
