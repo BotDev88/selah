@@ -24,9 +24,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Selah">
-<link rel="manifest" href="manifest.webmanifest?v=4">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
+<link rel="manifest" href="manifest.webmanifest?v=5">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=5">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=5">
 <link rel="preload" href="fonts/nunito-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:Nunito;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
@@ -93,7 +93,7 @@ svg{display:block}
 @keyframes hop{50%{transform:translateY(-12px) rotate(-3deg)}}
 </style>
 <div class="splash" id="splash" role="img" aria-label="Selah is loading">
-  <div class="sdove"><svg viewBox="0 0 140 120"><path d="M14 70c-6 14 4 24 22 20l12-14z" fill="#fff" stroke="#CFDDEE" stroke-width="3" stroke-linejoin="round"/><path d="M28 72c-2-26 18-40 44-38 24 2 34 22 28 42-6 18-26 26-46 22-14-3-25-12-26-26z" fill="#fff" stroke="#CFDDEE" stroke-width="3"/><circle cx="90" cy="38" r="19" fill="#fff" stroke="#CFDDEE" stroke-width="3"/><path d="M42 62c12-14 30-12 36 4-8 16-26 20-40 10z" fill="#EAF3FF" stroke="#CFDDEE" stroke-width="3" stroke-linejoin="round"/><circle cx="95" cy="35" r="5" fill="#2B3445"/><circle cx="96.8" cy="33.2" r="1.8" fill="#fff"/><circle cx="86" cy="45" r="4" fill="#FFB3C0" opacity=".8"/><path d="M107 38l13 4-13 5z" fill="#FFB21A" stroke="#D98B00" stroke-width="2" stroke-linejoin="round"/><path d="M118 44c6 6 7 14 3 22" fill="none" stroke="#5B8C2A" stroke-width="3" stroke-linecap="round"/><ellipse cx="126" cy="52" rx="7" ry="3.5" transform="rotate(35 126 52)" fill="#7CC33F"/><ellipse cx="113" cy="58" rx="7" ry="3.5" transform="rotate(-35 113 58)" fill="#7CC33F"/><ellipse cx="124" cy="64" rx="6" ry="3" transform="rotate(30 124 64)" fill="#7CC33F"/><path d="M60 102l-3 8M72 102l2 8" stroke="#FFB21A" stroke-width="4" stroke-linecap="round"/></svg></div>
+  <div class="sdove"><img src="pax/pax.webp" alt="" width="140" height="140" style="width:100%;height:auto;display:block"></div>
   <h1>Selah</h1><p>Scroll the Word</p>
   <div class="dots"><i></i><i></i><i></i></div>
 </div>
@@ -714,48 +714,9 @@ const FEATURED = [
   { id:'jas5', title:'James in 5 days', book:'JAS', from:1, to:5, d:'Faith that works, in one week.' },
   { id:'gen50', title:'Genesis in 50 days', book:'GEN', from:1, to:50, d:'In the beginning, one chapter a day.' }
 ];
-const DOVE_BASE = `<svg viewBox="0 0 140 120" aria-hidden="true"><ellipse cx="66" cy="112" rx="38" ry="6" fill="#0000000f"/>
-  <path d="M14 70c-6 14 4 24 22 20l12-14z" fill="#fff" stroke="#CFDDEE" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M28 72c-2-26 18-40 44-38 24 2 34 22 28 42-6 18-26 26-46 22-14-3-25-12-26-26z" fill="#fff" stroke="#CFDDEE" stroke-width="3"/>
-  <circle cx="90" cy="38" r="19" fill="#fff" stroke="#CFDDEE" stroke-width="3"/>
-  <path d="M42 62c12-14 30-12 36 4-8 16-26 20-40 10z" fill="#EAF3FF" stroke="#CFDDEE" stroke-width="3" stroke-linejoin="round"/>
-  <circle cx="95" cy="35" r="5" fill="#2B3445"/><circle cx="96.8" cy="33.2" r="1.8" fill="#fff"/>
-  <circle cx="86" cy="45" r="4" fill="#FFB3C0" opacity=".8"/>
-  <path d="M107 38l13 4-13 5z" fill="#FFB21A" stroke="#D98B00" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M118 44c6 6 7 14 3 22" fill="none" stroke="#5B8C2A" stroke-width="3" stroke-linecap="round"/>
-  <ellipse cx="126" cy="52" rx="7" ry="3.5" transform="rotate(35 126 52)" fill="#7CC33F"/>
-  <ellipse cx="113" cy="58" rx="7" ry="3.5" transform="rotate(-35 113 58)" fill="#7CC33F"/>
-  <ellipse cx="124" cy="64" rx="6" ry="3" transform="rotate(30 124 64)" fill="#7CC33F"/>
-  <path d="M60 102l-3 8M72 102l2 8" stroke="#FFB21A" stroke-width="4" stroke-linecap="round"/></svg>`;
+const DOVE_BASE = `<svg viewBox="0 0 140 140" overflow="visible" aria-hidden="true"><image href="pax/pax.webp" width="140" height="140"/></svg>`;
 let DOVE = DOVE_BASE;   // Pax as drawn now: DOVE_BASE plus any outfit he wears (see applyOutfit)
-const PAX_ARMOR = `<svg viewBox="0 0 150 124" aria-hidden="true"><ellipse cx="68" cy="116" rx="42" ry="6" fill="#0000000f"/>
-  <g transform="translate(-10 -4)">
-  <path d="M120 98 L132 22 L137 18 L138 24 L126 99z" fill="#E3EAF3" stroke="#8A97AB" stroke-width="2.5" stroke-linejoin="round"/>
-  <path d="M131 30 L127 92" stroke="#B9C4D3" stroke-width="1.6"/>
-  <path d="M113 98 L134 101" stroke="#D98B00" stroke-width="5" stroke-linecap="round"/>
-  <path d="M123 101 L121 114" stroke="#8A5A2B" stroke-width="5" stroke-linecap="round"/><circle cx="120.6" cy="116" r="3.2" fill="#FFB21A"/>
-  </g>
-  <path d="M14 74c-6 14 4 24 22 20l12-14z" fill="#fff" stroke="#CFDDEE" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M28 76c-2-26 18-40 44-38 24 2 34 22 28 42-6 18-26 26-46 22-14-3-25-12-26-26z" fill="#fff" stroke="#CFDDEE" stroke-width="3"/>
-  <path d="M60 46c14-4 30 0 38 12 4 14 0 28-10 36-10 6-24 6-32 0-6-12-6-32 4-48z" fill="#CFD8E4" stroke="#7D8BA0" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M77 48c-2 14-2 30 0 46" stroke="#9AA7B9" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M64 58c8-3 18-3 28 1" stroke="#ffffffcc" stroke-width="3" stroke-linecap="round" fill="none"/>
-  <path d="M55 90c12 6 28 6 40-1" stroke="#D98B00" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="71" y="88" width="9" height="8" rx="2" fill="#FFD24D" stroke="#B07000" stroke-width="1.5"/>
-  <circle cx="92" cy="42" r="19" fill="#fff" stroke="#CFDDEE" stroke-width="3"/>
-  <path d="M84 21c6-9 18-10 24-4" stroke="#E8434F" stroke-width="7" stroke-linecap="round" fill="none"/>
-  <path d="M72 38c0-13 9-21 20-21s20 8 20 21z" fill="#CFD8E4" stroke="#7D8BA0" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M70 38h44" stroke="#7D8BA0" stroke-width="4" stroke-linecap="round"/>
-  <path d="M79 26c4-4 9-5 13-5" stroke="#ffffffcc" stroke-width="3" stroke-linecap="round" fill="none"/>
-  <circle cx="97" cy="44" r="5" fill="#2B3445"/><circle cx="98.8" cy="42.2" r="1.8" fill="#fff"/>
-  <circle cx="88" cy="51" r="4" fill="#FFB3C0" opacity=".8"/>
-  <path d="M109 44l13 4-13 5z" fill="#FFB21A" stroke="#D98B00" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M44 56 22 64v16c0 14 9 25 22 31 13-6 22-17 22-31V64z" fill="#2E8BFF" stroke="#1B67C7" stroke-width="3.5" stroke-linejoin="round"/>
-  <path d="M44 62 28 68v12c0 11 6.6 19.6 16 24.5 9.4-4.9 16-13.5 16-24.5V68z" fill="#5BB3FF"/>
-  <path d="M44 70v28M34 80h20" stroke="#FFD24D" stroke-width="5.5" stroke-linecap="round"/>
-  <path d="M96 84c8-6 16-4 18 2 2 7-4 12-12 12-6 0-10-6-6-14z" fill="#fff" stroke="#CFDDEE" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M60 106l-3 6M74 106l2 6" stroke="#FFB21A" stroke-width="4" stroke-linecap="round"/>
-  <rect x="51" y="110" width="10" height="5" rx="2.5" fill="#8A5A2B"/><rect x="72" y="110" width="10" height="5" rx="2.5" fill="#8A5A2B"/>
-</svg>`;   // Pax in the armour of God (Spiritual warfare)
+const PAX_ARMOR = `<svg viewBox="0 0 140 140" overflow="visible" aria-hidden="true"><image href="pax/pax-armour.webp" width="140" height="140"/></svg>`;   // Pax in the armour of God (Spiritual warfare)
 const DEVIL_SVG = `<svg viewBox="0 0 170 160" aria-hidden="true"><ellipse cx="82" cy="152" rx="44" ry="6" fill="#00000040"/>
   <path d="M112 112c24 4 34-8 36-24" fill="none" stroke="#C92F45" stroke-width="6" stroke-linecap="round"/><path d="M140 84l16-4-6 16z" fill="#C92F45"/>
   <path d="M20 30v104" stroke="#5A6378" stroke-width="6" stroke-linecap="round"/><path d="M8 34c0-14 24-14 24 0M20 16v20" fill="none" stroke="#5A6378" stroke-width="6" stroke-linecap="round"/>
@@ -1320,8 +1281,8 @@ function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.a
 let doveImg = null;
 function loadDove(){
   if (doveImg) return doveImg;
-  return doveImg = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null);
-    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(DOVE.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="280" height="240" ')) });
+  const o = OUTFITS.find(x => x.id === pax.wear && hasOutfit(x));
+  return doveImg = paxImage(o ? o.id : '');
 }
 async function drawShare(st, fmt, c1, c2){
   const W = 1080, H = fmt === 'story' ? 1920 : 1350, F = '"Nunito",ui-rounded,system-ui,sans-serif';
@@ -1348,7 +1309,7 @@ async function drawShare(st, fmt, c1, c2){
   const fy = top + ch + 50, dove = await loadDove();
   ctx.font = `900 66px ${F}`; const nameW = ctx.measureText('Selah').width, dw = 150, total = dw + 22 + Math.max(nameW, 300);
   const fx = (W - total) / 2;
-  if (dove) ctx.drawImage(dove, fx, fy, dw, dw * 120 / 140);
+  if (dove) ctx.drawImage(dove, fx, fy - dw * 40 / 280, dw, dw * 320 / 280);
   ctx.fillStyle = '#fff'; ctx.fillText('Selah', fx + dw + 22, fy + 72);
   ctx.font = `800 30px ${F}`; ctx.fillStyle = '#ffffffd9'; ctx.fillText('Scroll the Word', fx + dw + 24, fy + 114);
   return cv;
@@ -3639,7 +3600,7 @@ const ARK = [['lion','🦁','lions'],['giraffe','🦒','giraffes'],['sheep','�
   ['mouse','🐁','mice'],['frog','🐸','frogs'],['snail','🐌','snails'],['butterfly','🦋','butterflies'],['bee','🐝','bees'],['ladybird','🐞','ladybirds'],['ox','🐂','oxen'],['dove','🕊️','doves']];
 const RARE = [['peacock','🦚','peacocks'],['leopard','🐆','leopards'],['eagle','🦅','eagles'],['flamingo','🦩','flamingos'],['parrot','🦜','parrots'],['koala','🐨','koalas'],['panda','🐼','pandas'],['tiger','🐅','tigers']];
 // animals with a drawn picture in animals/<id>.webp; the rest show as emoji until their picture is added
-const ANIMAL_ART = new Set([]);
+const ANIMAL_ART = new Set(['lion']);
 const artOf = a => ANIMAL_ART.has(a[0]) ? `<img src="animals/${a[0]}.webp" alt="" class="aimg">` : a[1];
 const animal = id => ARK.find(a => a[0] === id) || RARE.find(a => a[0] === id);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
@@ -3763,14 +3724,14 @@ const OUTFITS = [
   { id:'grad',    name:'Graduation cap',     note:'Pass a Learn course test', how:'course' },
   { id:'armour',  name:'Armour of God',      note:'Reach a 30-day streak', how:'str30' }];
 const OUTFIT_SVG = {
-  santa:['', '<path d="M74 26Q80 4 100 2q14-1 20 13-8-3-14 2l2 8z" fill="#E5484D"/><rect x="70" y="20" width="42" height="9" rx="4.5" transform="rotate(-8 91 25)" fill="#fff" stroke="#CFDDEE" stroke-width="2"/><circle cx="120" cy="15" r="5" fill="#fff" stroke="#CFDDEE" stroke-width="2"/>'],
-  glasses:['', '<path d="M86 33l-14-3" stroke="#2B3445" stroke-width="3"/><rect x="86" y="28" width="19" height="12" rx="5" fill="#2B3445"/><path d="M90 31h5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>'],
-  staff:['<path d="M30 112L42 34c2-12 14-14 20-6 4 6 0 12-4 12" fill="none" stroke="#9A5B2E" stroke-width="5" stroke-linecap="round"/>', ''],
-  crown:['', '<path d="M76 24l2-16 7 8 6-12 6 12 7-8 1 16z" fill="#FFB21A" stroke="#D98B00" stroke-width="2" stroke-linejoin="round"/><circle cx="91" cy="18" r="2.5" fill="#E5484D"/>'],
-  party:['', '<path d="M78 22l14-30 14 28z" fill="#8E7CFF"/><path d="M84 10l14 6M81 16l20 6" stroke="#FFD98A" stroke-width="3"/><circle cx="92" cy="-8" r="5" fill="#FF9F1A"/>'],
-  flowers:['', '<path d="M73 26q17-10 35-4" fill="none" stroke="#5DBB2E" stroke-width="3"/><g><circle cx="76" cy="24" r="4.5" fill="#FF8FA3"/><circle cx="86" cy="19" r="4.5" fill="#FFD98A"/><circle cx="97" cy="18" r="4.5" fill="#8E7CFF"/><circle cx="107" cy="22" r="4.5" fill="#FF8FA3"/></g><g fill="#fff"><circle cx="76" cy="24" r="1.6"/><circle cx="86" cy="19" r="1.6"/><circle cx="97" cy="18" r="1.6"/><circle cx="107" cy="22" r="1.6"/></g>'],
-  grad:['', '<path d="M70 14l22-8 22 8-22 8z" fill="#2B3445"/><path d="M80 18v8q12 6 24 0v-8" fill="#2B3445"/><path d="M110 15v12" stroke="#FFB21A" stroke-width="2.5"/><circle cx="110" cy="28" r="2.5" fill="#FFB21A"/>'],
-  armour:['', '<path d="M71 30q2-20 20-20t20 18z" fill="#B5BDCB" stroke="#69758A" stroke-width="2"/><path d="M90 10q-6-12 6-16" fill="none" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/><path d="M34 60l18-6 18 6v14c0 12-8 20-18 24-10-4-18-12-18-24z" fill="#2E8BFF" stroke="#fff" stroke-width="3"/><path d="M52 62v28M43 73h18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>']};
+  santa:['', '<g transform="translate(-1 9)"><g transform="rotate(-8 70 24)"><path d="M44 26Q50 0 74-2q20-1 30 14-10-4-16 2l4 10z" fill="#E5484D"/><rect x="40" y="19" width="62" height="12" rx="6" fill="#fff" stroke="#CFDDEE" stroke-width="2.5"/><circle cx="104" cy="12" r="7" fill="#fff" stroke="#CFDDEE" stroke-width="2.5"/></g></g>'],
+  glasses:['', '<g transform="translate(-0.5 1.5)"><g transform="rotate(-13.6 84.2 43.9)"><rect x="62.3" y="36.9" width="20" height="14" rx="6" fill="#2B3445"/><rect x="86.1" y="36.9" width="20" height="14" rx="6" fill="#2B3445"/><path d="M82 42h4.5" stroke="#2B3445" stroke-width="3"/><path d="M66 40.5h5M90 40.5h5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".55"/></g></g>'],
+  staff:['', '<path d="M121 131V50q0-15-11-15-9 0-8 10" fill="none" stroke="#9A5B2E" stroke-width="5" stroke-linecap="round"/>'],
+  crown:['', '<g transform="translate(0 11)"><g transform="rotate(-8 70 22)"><path d="M48 26l3-20 10 10 9-16 9 16 10-10 3 20z" fill="#FFB21A" stroke="#D98B00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="70" cy="18" r="3" fill="#E5484D"/></g></g>'],
+  party:['', '<g transform="translate(0 5)"><g transform="rotate(-8 70 22)"><path d="M56 24L70-10l14 34z" fill="#8E7CFF"/><path d="M62 10l16 6M59 18l22 6" stroke="#FFD98A" stroke-width="3"/><circle cx="70" cy="-12" r="6" fill="#FF9F1A"/></g></g>'],
+  flowers:['', '<g transform="translate(0 8)"><g transform="rotate(-8 70 26)"><path d="M42 33q28-18 56-6" fill="none" stroke="#5DBB2E" stroke-width="3"/><circle cx="46" cy="31" r="5.5" fill="#FF8FA3"/><circle cx="57" cy="24" r="5.5" fill="#FFD98A"/><circle cx="69" cy="21" r="5.5" fill="#8E7CFF"/><circle cx="81" cy="22" r="5.5" fill="#FF8FA3"/><circle cx="93" cy="27" r="5.5" fill="#FFD98A"/><g fill="#fff"><circle cx="46" cy="31" r="2"/><circle cx="57" cy="24" r="2"/><circle cx="69" cy="21" r="2"/><circle cx="81" cy="22" r="2"/><circle cx="93" cy="27" r="2"/></g></g></g>'],
+  grad:['', '<g transform="translate(0 9)"><g transform="rotate(-8 70 20)"><path d="M54 19v9q16 7 32 0v-9z" fill="#2B3445"/><path d="M38 14L70 2l32 12-32 12z" fill="#2B3445" stroke="#4A5568" stroke-width="1.5"/><path d="M98 15v14" stroke="#FFB21A" stroke-width="2.5"/><circle cx="98" cy="30" r="3" fill="#FFB21A"/></g></g>'],
+  armour:['', '']};
 let pax = store.get('selah.pax', { own:[], wear:'' });
 const savePax = () => { store.set('selah.pax', pax); applyOutfit() };
 const isDec = () => new Date().getMonth() === 11;
@@ -3781,10 +3742,21 @@ function hasOutfit(o){
   if (o.how === 'str30') return Math.max(bestStreak(), streak()) >= 30;
   return false;
 }
-function dressed(id){
-  const o = OUTFITS.find(x => x.id === id), s = o && hasOutfit(o) && OUTFIT_SVG[id];
-  if (!s) return DOVE_BASE;
-  return DOVE_BASE.replace('<svg viewBox="0 0 140 120"', '<svg viewBox="0 0 140 120" overflow="visible"').replace('fill="#0000000f"/>', 'fill="#0000000f"/>' + s[0]).replace(/<\/svg>$/, s[1] + '</svg>');
+function paxSvg(id){                       // Pax in outfit id, owned or not (for previews)
+  if (id === 'armour') return PAX_ARMOR;
+  const s = OUTFIT_SVG[id]; if (!s) return DOVE_BASE;
+  return DOVE_BASE.replace('<image', s[0] + '<image').replace(/<\/svg>$/, s[1] + '</svg>');
+}
+function dressed(id){ const o = OUTFITS.find(x => x.id === id); return o && hasOutfit(o) ? paxSvg(id) : DOVE_BASE }
+const imgLoad = src => new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src });
+// Pax as a picture for share images: 280 x 320, with room above his head for a hat
+async function paxImage(id){
+  const c = document.createElement('canvas'); c.width = 280; c.height = 320; const x = c.getContext('2d');
+  const base = await imgLoad(id === 'armour' ? 'pax/pax-armour.webp' : 'pax/pax.webp');
+  if (base) x.drawImage(base, 0, 40, 280, 280);
+  const s = OUTFIT_SVG[id];
+  if (s && id !== 'armour' && (s[0] || s[1])){ const ov = await imgLoad('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 140 160" width="280" height="320">${s[0]}${s[1]}</svg>`)); if (ov) x.drawImage(ov, 0, 0) }
+  return c;
 }
 function applyOutfit(){ DOVE = dressed(pax.wear); doveImg = null }
 function paxRow(){
@@ -3795,7 +3767,7 @@ function paxRow(){
 function openWardrobe(preview){
   const show = preview !== undefined ? preview : pax.wear;
   const card = o => { const own = hasOutfit(o), on = pax.wear === o.id && own, buy = !own && o.cost;
-    return `<button class="pxo${on ? ' on' : ''}" data-o="${o.id}"><span class="pxp">${dressed(o.id) === DOVE_BASE && !own ? DOVE_BASE.replace('<svg viewBox="0 0 140 120"', '<svg viewBox="0 0 140 120" overflow="visible"').replace(/<\/svg>$/, OUTFIT_SVG[o.id][1] + '</svg>').replace('fill="#0000000f"/>', 'fill="#0000000f"/>' + OUTFIT_SVG[o.id][0]) : dressed(o.id)}</span>
+    return `<button class="pxo${on ? ' on' : ''}" data-o="${o.id}"><span class="pxp">${paxSvg(o.id)}</span>
       <b>${esc(o.name)}</b><small>${esc(o.note)}</small><em class="${on ? 'won' : own ? 'wown' : buy ? 'wbuy' : 'wlock'}">${on ? 'Wearing' : own ? 'Wear' : buy ? o.cost + ' XP' : 'Locked'}</em></button>` };
   openSheet('Dress up Pax', `<div class="pxstage">${dressed(show)}</div>
     <p class="note" style="text-align:center;margin:8px 0 14px">You have <b>${fmtXP(prog.total)} XP</b>. Pax wears his outfit everywhere: in the feed, in lessons and when you celebrate.</p>
@@ -3807,7 +3779,7 @@ function openWardrobe(preview){
     if (hasOutfit(o)){ pax.wear = o.id; savePax(); buzz(15); return openWardrobe() }
     if (o.cost){
       if (prog.total < o.cost) return toast(`${o.name} costs ${o.cost} XP. You have ${fmtXP(prog.total)}.`);
-      if (!b.classList.contains('sure')){ $('#sheetBody').querySelectorAll('.pxo.sure').forEach(x => x.classList.remove('sure')); b.classList.add('sure'); b.querySelector('em').textContent = 'Tap to buy'; $('.pxstage').innerHTML = dressed(o.id) === DOVE_BASE ? b.querySelector('.pxp').innerHTML : dressed(o.id); return }
+      if (!b.classList.contains('sure')){ $('#sheetBody').querySelectorAll('.pxo.sure').forEach(x => x.classList.remove('sure')); b.classList.add('sure'); b.querySelector('em').textContent = 'Tap to buy'; $('.pxstage').innerHTML = paxSvg(o.id); return }
       prog.total -= o.cost; store.set('selah.xp', prog); paintStats(); pax.own.push(o.id); pax.wear = o.id; savePax(); confetti(); toast(`Pax loves his ${o.name.toLowerCase()}!`); return openWardrobe();
     }
     $('.pxstage').innerHTML = b.querySelector('.pxp').innerHTML; toast(o.chest ? 'Find it in a treasure chest: reach your daily goal to get one' : o.note);
@@ -3870,9 +3842,8 @@ async function shareWrapped(){
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
   c.fillStyle = '#2E8BFF'; c.fillRect(0, 0, W, H);
   c.fillStyle = '#ffffff1f'; c.beginPath(); c.arc(W + 40, 200, 340, 0, 7); c.fill(); c.beginPath(); c.arc(-60, H - 180, 260, 0, 7); c.fill();
-  const dv = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null);
-    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(dressed('party').replace('<svg viewBox="0 0 140 120" overflow="visible"', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 140 136" width="280" height="272"')) });
-  if (dv) c.drawImage(dv, 80, 70, 250, 243);
+  const dv = await paxImage('party');
+  if (dv) c.drawImage(dv, 80, 40, 250, 286);
   c.fillStyle = '#FFE7B0'; c.font = `900 40px ${F}`; c.fillText('SELAH WRAPPED', 360, 160);
   c.fillStyle = '#fff'; c.font = `900 74px ${F}`; c.fillText(`My ${wr.y}`, 360, 250); c.fillText("in God's Word", 360, 330);
   const n = x => Number(x).toLocaleString('en-ZA').replace(/ /g, ' ');

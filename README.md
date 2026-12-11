@@ -211,6 +211,7 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
   - the longest streak, how often the Shield of Faith stopped the devil, the first verse they saved (loaded in their Bible version), and prayers answered and ark pairs
   - a share card, which saves or shares as a 1080×1350 PNG
   A one-time toast announces it in December to readers with 3 or more goal days. The numbers are lifetime totals, which is the same as this year for a 2026 app.
+- **Pax** is a picture (`pax/pax.webp`, armoured: `pax/pax-armour.webp`, 512 px, from the GPT drawings), shown through a small SVG (`DOVE_BASE`, `PAX_ARMOR`) so outfits can be drawn on top in a 140×140 box. Wearing the Armour of God swaps to the armoured picture. Share images draw Pax with his outfit (`paxImage`). The app icons in `icons/` use the same Pax.
 - New badges: **All Aboard**, **Ark Complete**, **Rare Find**. New saved data: `selah.ark` and `selah.pax`, both included in backups and sync.
 
 ## Fast start and updates
