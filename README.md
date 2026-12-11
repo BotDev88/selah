@@ -159,3 +159,9 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - **Newest** or **Bible order** (grouped by book). With more than 5 saved verses, a search box finds verses by reference or words.
 - Verse text loads only as cards scroll into view, so a long list stays quick. Bible text is never stored; only references are saved.
 - Learn no longer lists saved verses. It shows one card that opens Saved, where the brain button adds a verse to Learn.
+
+## Night mode
+- **Your progress → Appearance:** Auto (follows the phone's dark mode, the default), Light, or Night.
+- It switches before the first paint, so there's no white flash, and the phone's top bar colour changes with it.
+- The feed keeps each card's colour but deepens it; sheets, Learn, Pray, Plans, lessons and the chapter reader all go dark.
+- The choice is kept in `selah.theme` and included in backups.
