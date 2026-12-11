@@ -191,6 +191,61 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .ptc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ptc b{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums}.ptc small{font-size:13px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .ptstep{width:100%;text-align:center}.ptstep h2{font-size:26px;font-weight:900;margin-bottom:6px}.ptstep > p{font-size:18px;font-weight:700;color:var(--muted);margin:0 auto 14px;max-width:34ch}.ptstep .pverse{text-align:left}.praytabs button{flex:1}
 .pguide{white-space:pre-line;font-size:16px;line-height:1.6;margin:0 0 6px}
+.reward,.wrapped{position:fixed;inset:0;z-index:72;display:none;flex-direction:column;align-items:center;color:#fff;overflow:auto;text-align:center}
+.reward{justify-content:center;padding:28px 22px calc(28px + env(safe-area-inset-bottom))}.reward.show,.wrapped.show{display:flex}
+.reward.arr{background:#1F6FCF}.reward.chest{background:#2A2350}
+.rwin{width:100%;max-width:420px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.reward h2{font-size:30px;font-weight:900;line-height:1.15;margin:0}.reward p{font-size:17px;font-weight:700;line-height:1.45;margin:0;max-width:330px}
+.rwchip{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#ffffff26;border-radius:99px;padding:6px 14px}.rwchip.gold{background:none;color:#FFD98A}
+.rwart{position:relative;width:min(342px,100%)}.rwsvg{width:100%;display:block}
+.rwa{position:absolute;font-size:46px;line-height:1;bottom:18%;animation:walk 1.6s ease-out both}.rwa.a1{left:34%}.rwa.a2{left:14%;animation-delay:.25s}
+.rwa .aimg,.rwemoji .aimg{width:64px;height:64px;object-fit:contain}
+@keyframes walk{from{transform:translate(-90px,24px)}to{transform:none}}
+.rwpax{position:absolute;right:0;bottom:4%;width:24%}
+.rwlink{background:none;border:2px solid #ffffff80;border-radius:14px;color:#fff;font:inherit;font-weight:900;font-size:15px;min-height:44px;padding:0 16px}
+.reward .btn{margin-top:8px}
+.rwart.shake{animation:shake .7s}@keyframes shake{0%,100%{transform:none}20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+.rwprize{position:absolute;left:50%;top:10%;transform:translateX(-50%);animation:pop .6s ease-out both}@keyframes pop{from{transform:translate(-50%,60px) scale(.3);opacity:0}to{transform:translateX(-50%)}}
+.rwemoji{font-size:54px;display:flex;gap:4px}.rwxp{font-size:56px;font-weight:900;color:#FFD98A;text-shadow:0 4px 0 #9A5B2E}.rwpaxbig{width:130px}.rwshield{width:90px}
+.rwcard{width:100%;box-sizing:border-box;background:#fff;color:#2B3445;border-radius:20px;padding:16px;box-shadow:0 5px 0 #17123A;display:flex;flex-direction:column;gap:4px}
+.rwcard b{font-size:22px;font-weight:900}.rwcard span{font-size:15px;font-weight:700;line-height:1.4;color:#4A5568}.reward .rwsmall{font-size:14px;color:#CFC8F5}
+.arkhero{border:2px solid var(--tintb);background:var(--tint);border-radius:22px;box-shadow:0 4px 0 var(--tintb);overflow:hidden;position:relative}
+.arksvg{width:100%;display:block;background:#7DB8FF22}.arkwin{position:absolute;left:47%;top:31%;display:flex;gap:6px;font-size:22px}.arkwin .aimg{width:30px;height:30px;object-fit:contain}
+.arkprog{padding:10px 14px 14px}.arkprog b{font-size:17px;font-weight:900;display:block;margin-bottom:6px}
+.arkprog .pbar{margin:0;height:14px;background:var(--card);border:2px solid var(--tintb)}.arkprog .pbar i{background:var(--green)}
+.arknext{display:flex;align-items:center;gap:14px;padding:12px 14px;border:2px dashed var(--lockd);border-radius:18px;margin-bottom:8px}
+.arknext .ae{font-size:38px;filter:grayscale(1);opacity:.55}.arknext .aimg{width:52px;height:52px;object-fit:contain}
+.arknext small{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.arknext b{display:block;font-size:18px;font-weight:900}.arknext span{font-size:14px;font-weight:700;color:var(--muted)}
+.arkgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}
+.arkt{border:2px solid var(--line);border-radius:14px;box-shadow:0 3px 0 var(--line);padding:6px 2px 5px;text-align:center;min-width:0}
+.arkt .ae{display:block;font-size:30px;line-height:1.25;height:38px}.arkt .aimg{width:38px;height:38px;object-fit:contain}.arkt .ae svg{width:22px;height:22px;margin-top:8px;opacity:.5}
+.arkt b{display:block;font-size:11px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arkt.lock{border-style:dashed;box-shadow:none;background:var(--soft);color:var(--muted)}.arkt.lock .ae{font-weight:900;font-size:22px;color:var(--lockfg)}
+.arkt.rare{border-color:#FFB21A;box-shadow:0 3px 0 #FFB21A;background:var(--warm)}
+.pxstage{height:190px;border-radius:22px;background:var(--tint);border:2px solid var(--tintb);display:flex;justify-content:center;align-items:flex-end;padding:22px 0 10px}.pxstage svg{height:150px;width:auto}
+.pxgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pxo{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:10px 12px 12px;border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line);background:var(--card);color:var(--ink);font:inherit;min-width:0}
+.pxo.on{border-color:var(--green);box-shadow:0 4px 0 var(--green);background:var(--goodbg)}.pxo.sure{border-color:var(--blue);box-shadow:0 4px 0 var(--blue)}
+.pxp{display:block;width:70px;height:62px;margin:6px auto 4px}.pxp svg{width:100%;height:100%}
+.pxo b{font-size:15px;font-weight:900}.pxo small{font-size:13px;font-weight:700;color:var(--muted);line-height:1.3}
+.pxo em{font-style:normal;margin-top:auto;padding-top:4px;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}.won{color:var(--green-d)}.wown{color:var(--blue)}.wbuy{color:var(--blue-d)}.wlock{color:var(--muted)}
+html.dark .won{color:var(--green)}
+.wrapped{padding:14px 20px calc(24px + env(safe-area-inset-bottom));cursor:pointer;user-select:none}
+.wrtop{width:100%;max-width:440px;display:flex;align-items:center;gap:10px}.wrbars{flex:1;display:flex;gap:5px}.wrbars i{flex:1;height:5px;border-radius:9px;background:#ffffff55}.wrbars i.on{background:#fff}
+#wrX{width:44px;height:44px;border:0;background:none;color:#fff;font-size:28px;font-weight:900}
+.wrbody{flex:1;width:100%;max-width:440px;display:flex;flex-direction:column}
+.wrc{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px}.wrc.left{align-items:stretch;text-align:left;gap:14px}
+.wrk{font-size:17px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#FFD98A}.wry{font-size:110px;font-weight:900;line-height:1;letter-spacing:-.03em}
+.wrc h2{font-size:27px;font-weight:900;margin:0}.wrpax{width:180px;margin-top:14px}.wrhint{font-size:15px;font-weight:800;opacity:.85;margin:0}
+.wrl{font-size:19px;font-weight:800}.wrbig{font-size:76px;font-weight:900;line-height:1;color:#FFD98A;letter-spacing:-.02em}.wrl2{font-size:24px;font-weight:900;margin-top:-8px}
+.wrc p{font-size:17px;font-weight:700;line-height:1.45;margin:0}
+.wrgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wrt{background:#ffffff1f;border-radius:16px;padding:12px}.wrt b{display:block;font-size:30px;font-weight:900;line-height:1.15}.wrt span{font-size:14px;font-weight:800}
+.wrverse{background:#fff;color:#2B3445;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px;cursor:auto}.wrverse small{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:#5A44C9}
+.wrverse b{font-size:19px;font-weight:900}.wrverse span{font-size:15px;font-weight:700;line-height:1.45;color:#4A5568;border-left:4px solid #FFB21A;padding-left:10px}
+.wrcard{width:100%;box-sizing:border-box;background:#2E8BFF;border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 0 #1B67C7;text-align:left;margin:6px 0 10px}
+.wrch{display:flex;align-items:center;gap:10px}.wrcp{width:78px;flex:none}.wrch small{display:block;font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#FFE7B0}.wrch b{font-size:23px;font-weight:900;line-height:1.15}
+.wrcard .wrt{background:#fff;color:#2B3445}.wrcard .wrt b{font-size:24px;color:#1B67C7}.wrlink{font-size:13px;font-weight:900;text-align:center;overflow-wrap:anywhere}
+.wrapped .btn{width:100%}.wrapped .rwlink{margin-top:10px}
 .actdot{position:absolute;top:2px;right:0;width:11px;height:11px;border-radius:50%;background:#FF4B5C;border:2px solid var(--card)}#statXp{position:relative}
 .actn{display:inline-block;background:#FF4B5C;color:#fff;font-size:12px;font-weight:900;border-radius:8px;padding:1px 7px;vertical-align:2px;margin-left:4px}
 #actList{display:grid;gap:8px}
@@ -593,6 +648,8 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
   <div class="tiles" id="celTiles"></div>
   <button class="btn green wide" id="celGo" style="max-width:400px">Continue</button>
 </div>
+<div class="reward" id="reward" role="dialog" aria-modal="true" aria-labelledby="rwTitle"><div class="rwin" id="rwIn"></div></div>
+<div class="wrapped" id="wrapped" role="dialog" aria-modal="true" aria-label="Selah Wrapped"><div class="wrtop"><div class="wrbars" id="wrBars"></div><button id="wrX" aria-label="Close">×</button></div><div class="wrbody" id="wrBody"></div></div>
 <style>
 .devil{position:fixed;inset:0;z-index:90;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;overflow:hidden;
   padding:calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 22px);background:radial-gradient(120% 80% at 50% 30%,#4A1E3A,#1E0F1F);color:#fff}
@@ -657,7 +714,7 @@ const FEATURED = [
   { id:'jas5', title:'James in 5 days', book:'JAS', from:1, to:5, d:'Faith that works, in one week.' },
   { id:'gen50', title:'Genesis in 50 days', book:'GEN', from:1, to:50, d:'In the beginning, one chapter a day.' }
 ];
-const DOVE = `<svg viewBox="0 0 140 120" aria-hidden="true"><ellipse cx="66" cy="112" rx="38" ry="6" fill="#0000000f"/>
+const DOVE_BASE = `<svg viewBox="0 0 140 120" aria-hidden="true"><ellipse cx="66" cy="112" rx="38" ry="6" fill="#0000000f"/>
   <path d="M14 70c-6 14 4 24 22 20l12-14z" fill="#fff" stroke="#CFDDEE" stroke-width="3" stroke-linejoin="round"/>
   <path d="M28 72c-2-26 18-40 44-38 24 2 34 22 28 42-6 18-26 26-46 22-14-3-25-12-26-26z" fill="#fff" stroke="#CFDDEE" stroke-width="3"/>
   <circle cx="90" cy="38" r="19" fill="#fff" stroke="#CFDDEE" stroke-width="3"/>
@@ -670,6 +727,7 @@ const DOVE = `<svg viewBox="0 0 140 120" aria-hidden="true"><ellipse cx="66" cy=
   <ellipse cx="113" cy="58" rx="7" ry="3.5" transform="rotate(-35 113 58)" fill="#7CC33F"/>
   <ellipse cx="124" cy="64" rx="6" ry="3" transform="rotate(30 124 64)" fill="#7CC33F"/>
   <path d="M60 102l-3 8M72 102l2 8" stroke="#FFB21A" stroke-width="4" stroke-linecap="round"/></svg>`;
+let DOVE = DOVE_BASE;   // Pax as drawn now: DOVE_BASE plus any outfit he wears (see applyOutfit)
 const PAX_ARMOR = `<svg viewBox="0 0 150 124" aria-hidden="true"><ellipse cx="68" cy="116" rx="42" ry="6" fill="#0000000f"/>
   <g transform="translate(-10 -4)">
   <path d="M120 98 L132 22 L137 18 L138 24 L126 99z" fill="#E3EAF3" stroke="#8A97AB" stroke-width="2.5" stroke-linejoin="round"/>
@@ -787,7 +845,7 @@ function addXP(n){
   const keep = Object.keys(prog.days).sort().slice(-400); prog.days = Object.fromEntries(keep.map(k => [k, prog.days[k]]));
   store.set('selah.xp', prog); paintStats();
   if (before < DAILY_GOAL && before + n >= DAILY_GOAL){
-    reportGoalDone();
+    reportGoalDone(); arkGoal();
     prog.total += GOAL_BONUS; prog.days[d] += GOAL_BONUS; life('xp', GOAL_BONUS); store.set('selah.xp', prog); paintStats();   // daily goal bonus
     if (prog.stolen && prog.stolen.day === d) return winBack();
     if (streakMilestone()) return;
@@ -3230,6 +3288,9 @@ const BADGES = [
   ['repair1', 'Restored',           'Restore a stolen streak',         '#16A085', 'undo',  s => [s.repaired, 1]],
   ['xp1k',    'Shining Light',      'Earn 1,000 XP in total',          '#FFB21A', 'bolt',  s => [s.xp, 1000]],
   ['xp5k',    'City on a Hill',     'Earn 5,000 XP in total',          '#E09A00', 'bolt',  s => [s.xp, 5000]],
+  ['ark1',    'All Aboard',         'Welcome a pair onto your ark',    '#9A5B2E', 'heart', s => [s.pairs, 1]],
+  ['arkfull', 'Ark Complete',       'Fill your ark with all 40 pairs', '#7A4520', 'crown', s => [s.pairs, 40]],
+  ['rare1',   'Rare Find',          'Find a rare animal in a chest',   '#E85DA0', 'star',  s => [s.rare, 1]],
 ];
 function shade(hex, f){ const n = parseInt(hex.slice(1), 16), c = x => Math.max(0, Math.min(255, Math.round(x * f))); return `rgb(${c(n >> 16)},${c(n >> 8 & 255)},${c(n & 255)})` }
 function medal(b, got){
@@ -3243,7 +3304,7 @@ function badgeStats(){
   const L = prog.life || {}, plansDone = Object.keys(plans).filter(id => { try { const s = stats(id); return s.count >= s.len } catch { return false } }).length;
   return { goalDays:Object.keys(prog.days).filter(goalMet).length, best:Math.max(bestStreak(), streak()), cards:L.cards || 0, ch:L.ch || 0, plans:plansDone,
     saved:saved.length, mastered:mem.filter(m => m.level >= 5).length, books:books.final ? 1 : 0, prayed:Object.keys(store.get('selah.prayed', {})).length,
-    answered:myPrayers.filter(p => p.answered).length, vids:L.vf || 0, dc:L.dc || 0, friends:L.friends || 0, people:people.final ? 1 : 0, quiz:L.quiz || 0, quizPerfect:L.quizPerfect || 0, blocked:L.blocked || 0, repaired:L.repaired || 0, xp:L.xp || 0 };
+    answered:myPrayers.filter(p => p.answered).length, vids:L.vf || 0, dc:L.dc || 0, friends:L.friends || 0, people:people.final ? 1 : 0, quiz:L.quiz || 0, quizPerfect:L.quizPerfect || 0, blocked:L.blocked || 0, repaired:L.repaired || 0, xp:L.xp || 0, pairs:typeof ark !== 'undefined' && ark ? ark.pairs.length : 0, rare:typeof ark !== 'undefined' && ark ? ark.rare.length : 0 };
 }
 let badgeQ = [], badgeTimer = 0, badgeBusy = false;
 function badgeSoon(){ clearTimeout(badgeTimer); badgeTimer = setTimeout(checkBadges, 700) }
@@ -3261,7 +3322,7 @@ function checkBadges(){
 }
 function showNextBadge(){
   if (badgeBusy || !badgeQ.length) return;
-  if ($('#celebrate').classList.contains('show') || $('#devil').classList.contains('show') || $('#quiz').classList.contains('show') || $('#sheetWrap').classList.contains('open') || $('#splash')) return setTimeout(showNextBadge, 800);
+  if ($('#celebrate').classList.contains('show') || $('#devil').classList.contains('show') || $('#quiz').classList.contains('show') || $('#sheetWrap').classList.contains('open') || $('#splash') || $('#reward').classList.contains('show') || $('#wrapped').classList.contains('show')) return setTimeout(showNextBadge, 800);
   badgeBusy = true;
   const b = badgeQ.shift(), pop = $('#bdPop');
   pop.innerHTML = `${medal(b, true)}<div><b>${b[0] === 'dc' ? 'Daily challenge' : 'Badge earned!'}</b><strong></strong><span></span></div>`; if (b[0] === 'dc') confetti();
@@ -3288,7 +3349,7 @@ function bindBadgeGrid(){
 }
 
 /* ---------- Your progress + backup / restore ---------- */
-const BACKUP_KEYS = ['selah.theme', 'selah.fast', 'selah.praise', 'selah.hl', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
+const BACKUP_KEYS = ['selah.theme', 'selah.fast', 'selah.praise', 'selah.hl', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans', 'selah.ark', 'selah.pax'];
 // streak calendar: orange = goal reached, blue = saved by a Shield of Faith, pale = read but goal not reached
 let calOffset = 0;
 function calendarHTML(){
@@ -3329,7 +3390,7 @@ function openProgress(){
   const tiles = [['XP', fmtXP(prog.total), 'var(--blue)'], ['Streak', streak() + 'd', '#FF9F1A'], ['Best', bestStreak() + 'd', 'var(--gold)'],
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
   openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
-    ${actRow()}${fbRow()}
+    ${wrappedRow()}${arkRow()}${paxRow()}${actRow()}${fbRow()}
     ${repairOpen() ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
     <div class="dcslot" style="margin-bottom:18px"></div>
     <div id="calBox"></div>
@@ -3360,6 +3421,8 @@ function openProgress(){
   };
   if ($('#openFb')) $('#openFb').onclick = openFeedback;
   if ($('#openAct')) $('#openAct').onclick = openInbox;
+  $('#openArk').onclick = openArk; $('#openPax').onclick = () => openWardrobe();
+  if ($('#openWrapped')) $('#openWrapped').onclick = () => { closeSheet(); setTimeout(openWrapped, 200) };
   appVersion().then(v => { if ($('#appVer') && v) $('#appVer').textContent = 'Selah ' + v });
   $('#bkSave').onclick = backupNow;
   $('#bkLoad').onclick = restoreNow;
@@ -3566,6 +3629,273 @@ function syncBoot(){
     if (document.hidden){ if (acct() && syncState().dirty) pushSync(true) }
     else { pollSignIn(); if (acct()) syncOnOpen() }
   });
+}
+
+/* ---------- Noah's Ark (a pair a day you reach your goal), treasure chests and Pax's wardrobe ---------- */
+const ARK = [['lion','🦁','lions'],['giraffe','🦒','giraffes'],['sheep','🐑','sheep'],['penguin','🐧','penguins'],['turtle','🐢','turtles'],['rabbit','🐇','rabbits'],['fox','🦊','foxes'],['owl','🦉','owls'],
+  ['elephant','🐘','elephants'],['zebra','🦓','zebras'],['bear','🐻','bears'],['monkey','🐒','monkeys'],['hippo','🦛','hippos'],['rhino','🦏','rhinos'],['camel','🐫','camels'],['kangaroo','🦘','kangaroos'],
+  ['crocodile','🐊','crocodiles'],['horse','🐎','horses'],['cow','🐄','cows'],['pig','🐖','pigs'],['goat','🐐','goats'],['dog','🐕','dogs'],['cat','🐈','cats'],['chicken','🐓','chickens'],
+  ['duck','🦆','ducks'],['swan','🦢','swans'],['deer','🦌','deer'],['hedgehog','🦔','hedgehogs'],['squirrel','🐿️','squirrels'],['llama','🦙','llamas'],['otter','🦦','otters'],['badger','🦡','badgers'],
+  ['mouse','🐁','mice'],['frog','🐸','frogs'],['snail','🐌','snails'],['butterfly','🦋','butterflies'],['bee','🐝','bees'],['ladybird','🐞','ladybirds'],['ox','🐂','oxen'],['dove','🕊️','doves']];
+const RARE = [['peacock','🦚','peacocks'],['leopard','🐆','leopards'],['eagle','🦅','eagles'],['flamingo','🦩','flamingos'],['parrot','🦜','parrots'],['koala','🐨','koalas'],['panda','🐼','pandas'],['tiger','🐅','tigers']];
+// animals with a drawn picture in animals/<id>.webp; the rest show as emoji until their picture is added
+const ANIMAL_ART = new Set([]);
+const artOf = a => ANIMAL_ART.has(a[0]) ? `<img src="animals/${a[0]}.webp" alt="" class="aimg">` : a[1];
+const animal = id => ARK.find(a => a[0] === id) || RARE.find(a => a[0] === id);
+const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+let ark = store.get('selah.ark', null);
+const saveArk = () => store.set('selah.ark', ark);
+function arkInit(){
+  if (ark) return;
+  // readers who already have goal days start with a pair for each one (up to 40)
+  const past = Math.min(ARK.length, Object.keys(prog.days).filter(d => d < today() && goalMet(d)).length);
+  ark = { pairs:ARK.slice(0, past).map(a => a[0]), rare:[], last:'', chest:null, arrive:null, opened:0 };
+  saveArk();
+}
+function arkGoal(){
+  arkInit();
+  const d = today(); if (ark.last === d) return;
+  ark.last = d;
+  if (ark.pairs.length < ARK.length){ const nx = ARK[ark.pairs.length]; ark.pairs.push(nx[0]); ark.arrive = nx[0] }
+  ark.chest = { day:d };                                   // one chest at a time; an unopened one simply waits
+  saveArk(); scheduleReward();
+}
+let rewardTimer = 0;
+const screenFree = () => !$('#splash') && document.visibilityState === 'visible' && !['#celebrate', '#devil', '#lesson', '#bdPop', '#reward', '#wrapped'].some(s => $(s) && $(s).classList.contains('show')) && !wrap.classList.contains('open');
+function scheduleReward(){
+  if (rewardTimer || !ark || (!ark.arrive && !ark.chest)) return;
+  const tick = () => { if (!ark.arrive && !ark.chest){ rewardTimer = 0; return } if (screenFree()){ rewardTimer = 0; showReward() } else rewardTimer = setTimeout(tick, 1500) };
+  rewardTimer = setTimeout(tick, 900);
+}
+const ARK_ART = `<svg viewBox="0 0 342 230" class="rwsvg" aria-hidden="true"><path d="M60 60a120 100 0 0 1 222 0" fill="none" stroke="#ffffff33" stroke-width="10"/>
+  <path d="M150 118l62-30 62 30z" fill="#7A4520"/><rect x="162" y="116" width="100" height="56" fill="#C9854B"/><rect x="198" y="130" width="30" height="42" rx="8" fill="#5C3416"/>
+  <path d="M120 166h196l-18 40c-30 8-140 8-170 0z" fill="#9A5B2E"/><path d="M126 182h186" stroke="#7A4520" stroke-width="3"/><path d="M20 222L200 172l12 8L34 232z" fill="#C9854B"/>
+  <path d="M0 214c24-10 48 10 72 0s48 10 72 0 48 10 72 0 48 10 72 0 30 10 54 0v20H0z" fill="#7DB8FF"/></svg>`;
+const CHEST_SVG = open => `<svg viewBox="0 0 300 230" class="rwsvg" aria-hidden="true">${open ? '<g fill="#FFD98A" opacity=".22"><path d="M150 120L60 0h40z"/><path d="M150 120L200 0h40z"/><path d="M150 120L0 60v40z"/><path d="M150 120L300 60v40z"/><path d="M150 120L130 0h40z"/></g><circle cx="150" cy="120" r="70" fill="#FFB21A" opacity=".18"/><path d="M90 140l-6-44c0-10 8-18 18-18h96c10 0 18 8 18 18l-6 44z" fill="#9A5B2E" transform="rotate(-8 150 140)"/>'
+  : '<path d="M80 140v-30c0-16 12-28 28-28h84c16 0 28 12 28 28v30z" fill="#9A5B2E"/><path d="M80 140v-30c0-16 12-28 28-28h84c16 0 28 12 28 28v30z" fill="none" stroke="#FFB21A" stroke-width="6"/>'}
+  <rect x="80" y="140" width="140" height="78" rx="12" fill="#B26A33"/><rect x="80" y="140" width="140" height="78" rx="12" fill="none" stroke="#FFB21A" stroke-width="6"/><path d="M118 ${open ? 140 : 82}v136M182 ${open ? 140 : 82}v136" stroke="#FFB21A" stroke-width="6"/>
+  <rect x="138" y="${open ? 154 : 130}" width="24" height="28" rx="6" fill="#FFB21A"/><circle cx="150" cy="${open ? 166 : 142}" r="4" fill="#9A5B2E"/></svg>`;
+function showReward(){
+  if (!ark) return;
+  const R = $('#reward'), box = $('#rwIn');
+  if (ark.arrive){
+    const a = animal(ark.arrive), n = ark.pairs.indexOf(ark.arrive) + 1, full = n === ARK.length;
+    R.className = 'reward arr show';
+    box.innerHTML = `<span class="rwchip">Goal reached · Pair ${n} of ${ARK.length}</span>
+      <div class="rwart">${ARK_ART}<span class="rwa a1">${artOf(a)}</span><span class="rwa a2">${artOf(a)}</span><div class="rwpax">${DOVE}</div></div>
+      <h2 id="rwTitle">${full ? 'Your ark is full!' : `Two ${esc(a[2])} came aboard!`}</h2>
+      <p>${full ? `The two ${esc(a[2])} were the last to walk in. All ${ARK.length} pairs are safe on board, one for each day of rain. Now look for the rare animals in treasure chests!` : `You reached today's goal. ${ARK.length - n} pair${ARK.length - n === 1 ? '' : 's'} to go until your ark is full.`}</p>
+      <button class="rwlink" id="rwRead">Read the story · Genesis ${full ? 8 : 7}</button>
+      <button class="btn green wide" id="rwGo">Continue</button>`;
+    confetti(); buzz(30);
+    $('#rwRead').onclick = () => { ark.arrive = null; saveArk(); R.classList.remove('show'); openChapter(0, full ? 7 : 6); scheduleReward() };
+    $('#rwGo').onclick = () => { ark.arrive = null; saveArk(); badgeSoon(); ark.chest ? showReward() : R.classList.remove('show') };
+    $('#rwGo').focus(); return;
+  }
+  if (ark.chest){
+    R.className = 'reward chest show';
+    box.innerHTML = `<span class="rwchip gold">Daily goal reached</span><h2 id="rwTitle">You found a treasure chest!</h2>
+      <div class="rwart" id="rwChest">${CHEST_SVG(false)}</div><p>What's inside? Tap to open it.</p>
+      <button class="btn gold wide" id="rwOpen">Open it</button><button class="rwlink" id="rwLater">Later</button>`;
+    $('#rwLater').onclick = () => { R.classList.remove('show'); toast('Your chest waits on the Noah’s Ark screen') };
+    $('#rwOpen').onclick = () => {
+      $('#rwOpen').disabled = true; $('#rwChest').classList.add('shake'); buzz(20);
+      setTimeout(() => {
+        const p = openChest();
+        box.innerHTML = `<span class="rwchip gold">Your prize</span><div class="rwart">${CHEST_SVG(true)}<div class="rwprize">${p.icon}</div></div>
+          <div class="rwcard"><b id="rwTitle">${esc(p.title)}</b><span>${esc(p.msg)}</span></div>
+          <p class="rwsmall">Chests can also hold XP, a Shield of Faith, outfits for Pax and rare animals.</p>
+          <button class="btn gold wide" id="rwGo">Collect</button>`;
+        confetti(); $('#rwGo').onclick = () => { R.classList.remove('show'); badgeSoon() }; $('#rwGo').focus();
+      }, 750);
+    };
+    $('#rwOpen').focus();
+  }
+}
+const pickOne = a => a[Math.floor(Math.random() * a.length)];
+function openChest(){
+  const rareLeft = RARE.filter(x => !ark.rare.includes(x[0])), outLeft = OUTFITS.filter(o => o.chest && !pax.own.includes(o.id)), r = Math.random();
+  let p;
+  if (!ark.opened && outLeft.length) p = { k:'outfit', o:outLeft[0] };            // the very first chest always holds a party hat
+  else if (r < .15 && rareLeft.length) p = { k:'rare', a:pickOne(rareLeft) };
+  else if (r < .25 && outLeft.length) p = { k:'outfit', o:pickOne(outLeft) };
+  else if (r < .40 && (prog.shields || 0) < SHIELD_MAX) p = { k:'shield' };
+  else p = { k:'xp', n:pickOne([10, 10, 15, 15, 20, 25, 30, 50]) };
+  ark.chest = null; ark.opened = (ark.opened || 0) + 1;
+  if (p.k === 'rare'){ ark.rare.push(p.a[0]); saveArk(); return { icon:`<span class="rwemoji">${artOf(p.a)}${artOf(p.a)}</span>`, title:`Two ${p.a[2]}! A rare find`, msg:'Rare animals only come from treasure chests. They’re on your ark now.' } }
+  saveArk();
+  if (p.k === 'outfit'){ pax.own.push(p.o.id); pax.wear = p.o.id; savePax(); return { icon:`<div class="rwpaxbig">${DOVE}</div>`, title:`${p.o.name} for Pax!`, msg:'Pax is wearing it now. Change outfits any time in Dress up Pax.' } }
+  if (p.k === 'shield'){ prog.shields = (prog.shields || 0) + 1; store.set('selah.xp', prog); paintStats(); return { icon:`<div class="rwshield">${SHIELD_SVG}</div>`, title:'Shield of Faith', msg:'Blocks the devil for one missed day, so your streak survives.' } }
+  addXP(p.n); return { icon:`<span class="rwxp">+${p.n}</span>`, title:`+${p.n} XP`, msg:'Added to today’s total.' };
+}
+function arkRow(){
+  arkInit();
+  const n = ark.pairs.length;
+  return `<button class="offer prow" id="openArk"><div class="ico" style="background:#9A5B2E;font-size:26px">🚢</div><div class="tx"><div class="t">Noah's Ark${ark.chest ? ' <span class="actn" style="background:#D98B00">Chest!</span>' : ''}</div>
+    <div class="d">${n >= ARK.length ? `Full! ${ark.rare.length} of ${RARE.length} rare animals found` : `${n} of ${ARK.length} pairs on board`}</div></div><span class="chev2">›</span></button>`;
+}
+function openArk(){
+  arkInit();
+  const n = ark.pairs.length, next = ARK[n], left = Math.max(0, DAILY_GOAL - Math.floor((prog.days[today()] || 0) + 1e-9)), metToday = goalMet(today());
+  const msg = ark.chest ? 'You have a treasure chest to open!' : n >= ARK.length ? 'Your ark is full! Find the rare animals in treasure chests.'
+    : metToday ? `Goal reached today. The ${next[2]} come aboard tomorrow!` : `Reach today's goal and the ${next[2]} walk on board!`;
+  const tile = (a, got, rare) => got ? `<div class="arkt${rare ? ' rare' : ''}"><span class="ae" aria-hidden="true">${artOf(a)}</span><b>${esc(cap(a[2]))}</b></div>`
+    : `<div class="arkt lock"><span class="ae" aria-hidden="true">${rare ? '?' : ICON.lock}</span><b>${rare ? 'Rare' : '?'}</b></div>`;
+  openSheet("Noah's Ark", `<div class="arkhero">${ARK_ART.replace('class="rwsvg"', 'class="arksvg"')}<div class="arkwin">${ark.pairs.slice(-3).map(id => `<span>${artOf(animal(id))}</span>`).join('')}</div>
+      <div class="arkprog"><b>${n} of ${ARK.length} pairs on board</b><div class="pbar"><i style="width:${Math.max(3, n / ARK.length * 100)}%"></i></div></div></div>
+    <div class="hero" style="margin:14px 0 4px"><div class="dove">${DOVE}</div><div class="bubble">${esc(msg)}</div></div>
+    ${ark.chest ? '<button class="btn gold wide" id="arkChest" style="margin-bottom:14px">Open your treasure chest</button>' : ''}
+    ${next ? `<div class="arknext"><span class="ae" aria-hidden="true">${artOf(next)}</span><div><small>Next pair</small><b>${esc(cap(next[2]))}</b><span>${metToday ? 'Tomorrow, when you reach your goal' : `Reach ${DAILY_GOAL} XP today · ${left} XP to go`}</span></div></div>` : ''}
+    <h4 class="pv">On board</h4><div class="arkgrid">${ARK.map((a, i) => tile(a, i < n)).join('')}</div>
+    <h4 class="pv">Rare animals · ${ark.rare.length} of ${RARE.length}</h4><div class="arkgrid">${RARE.map(a => tile(a, ark.rare.includes(a[0]), true)).join('')}</div>
+    <p class="attr" style="text-align:center">A new pair comes aboard every day you reach your goal: ${ARK.length} pairs for the ${ARK.length} days of rain (Genesis 7:12). A missed day never takes animals away. Rare animals only hide in treasure chests.</p>`);
+  if ($('#arkChest')) $('#arkChest').onclick = () => { closeSheet(); setTimeout(showReward, 250) };
+}
+
+/* Pax's wardrobe: outfits drawn on top of Pax wherever he appears */
+const OUTFITS = [
+  { id:'santa',   name:'Christmas hat',      note:'Free every December', how:'dec' },
+  { id:'glasses', name:'Sunglasses',         note:'Too cool for the lions’ den', cost:150 },
+  { id:'staff',   name:'Shepherd’s staff', note:'Like David the shepherd boy', cost:200 },
+  { id:'crown',   name:'Golden crown',       note:'Fit for a king', cost:300 },
+  { id:'party',   name:'Party hat',          note:'Hidden in treasure chests', chest:true },
+  { id:'flowers', name:'Flower crown',       note:'Hidden in treasure chests', chest:true },
+  { id:'grad',    name:'Graduation cap',     note:'Pass a Learn course test', how:'course' },
+  { id:'armour',  name:'Armour of God',      note:'Reach a 30-day streak', how:'str30' }];
+const OUTFIT_SVG = {
+  santa:['', '<path d="M74 26Q80 4 100 2q14-1 20 13-8-3-14 2l2 8z" fill="#E5484D"/><rect x="70" y="20" width="42" height="9" rx="4.5" transform="rotate(-8 91 25)" fill="#fff" stroke="#CFDDEE" stroke-width="2"/><circle cx="120" cy="15" r="5" fill="#fff" stroke="#CFDDEE" stroke-width="2"/>'],
+  glasses:['', '<path d="M86 33l-14-3" stroke="#2B3445" stroke-width="3"/><rect x="86" y="28" width="19" height="12" rx="5" fill="#2B3445"/><path d="M90 31h5" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".6"/>'],
+  staff:['<path d="M30 112L42 34c2-12 14-14 20-6 4 6 0 12-4 12" fill="none" stroke="#9A5B2E" stroke-width="5" stroke-linecap="round"/>', ''],
+  crown:['', '<path d="M76 24l2-16 7 8 6-12 6 12 7-8 1 16z" fill="#FFB21A" stroke="#D98B00" stroke-width="2" stroke-linejoin="round"/><circle cx="91" cy="18" r="2.5" fill="#E5484D"/>'],
+  party:['', '<path d="M78 22l14-30 14 28z" fill="#8E7CFF"/><path d="M84 10l14 6M81 16l20 6" stroke="#FFD98A" stroke-width="3"/><circle cx="92" cy="-8" r="5" fill="#FF9F1A"/>'],
+  flowers:['', '<path d="M73 26q17-10 35-4" fill="none" stroke="#5DBB2E" stroke-width="3"/><g><circle cx="76" cy="24" r="4.5" fill="#FF8FA3"/><circle cx="86" cy="19" r="4.5" fill="#FFD98A"/><circle cx="97" cy="18" r="4.5" fill="#8E7CFF"/><circle cx="107" cy="22" r="4.5" fill="#FF8FA3"/></g><g fill="#fff"><circle cx="76" cy="24" r="1.6"/><circle cx="86" cy="19" r="1.6"/><circle cx="97" cy="18" r="1.6"/><circle cx="107" cy="22" r="1.6"/></g>'],
+  grad:['', '<path d="M70 14l22-8 22 8-22 8z" fill="#2B3445"/><path d="M80 18v8q12 6 24 0v-8" fill="#2B3445"/><path d="M110 15v12" stroke="#FFB21A" stroke-width="2.5"/><circle cx="110" cy="28" r="2.5" fill="#FFB21A"/>'],
+  armour:['', '<path d="M71 30q2-20 20-20t20 18z" fill="#B5BDCB" stroke="#69758A" stroke-width="2"/><path d="M90 10q-6-12 6-16" fill="none" stroke="#E5484D" stroke-width="5" stroke-linecap="round"/><path d="M34 60l18-6 18 6v14c0 12-8 20-18 24-10-4-18-12-18-24z" fill="#2E8BFF" stroke="#fff" stroke-width="3"/><path d="M52 62v28M43 73h18" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>']};
+let pax = store.get('selah.pax', { own:[], wear:'' });
+const savePax = () => { store.set('selah.pax', pax); applyOutfit() };
+const isDec = () => new Date().getMonth() === 11;
+function hasOutfit(o){
+  if (pax.own.includes(o.id)) return true;
+  if (o.how === 'dec') return isDec();
+  if (o.how === 'course') return !!(books.final || people.final);
+  if (o.how === 'str30') return Math.max(bestStreak(), streak()) >= 30;
+  return false;
+}
+function dressed(id){
+  const o = OUTFITS.find(x => x.id === id), s = o && hasOutfit(o) && OUTFIT_SVG[id];
+  if (!s) return DOVE_BASE;
+  return DOVE_BASE.replace('<svg viewBox="0 0 140 120"', '<svg viewBox="0 0 140 120" overflow="visible"').replace('fill="#0000000f"/>', 'fill="#0000000f"/>' + s[0]).replace(/<\/svg>$/, s[1] + '</svg>');
+}
+function applyOutfit(){ DOVE = dressed(pax.wear); doveImg = null }
+function paxRow(){
+  const o = OUTFITS.find(x => x.id === pax.wear && hasOutfit(x));
+  return `<button class="offer prow" id="openPax"><div class="ico" style="background:#EAF3FF;padding:4px">${DOVE}</div><div class="tx"><div class="t">Dress up Pax</div>
+    <div class="d">${o ? 'Wearing: ' + esc(o.name) : 'Hats, sunglasses, a crown and more'}</div></div><span class="chev2">›</span></button>`;
+}
+function openWardrobe(preview){
+  const show = preview !== undefined ? preview : pax.wear;
+  const card = o => { const own = hasOutfit(o), on = pax.wear === o.id && own, buy = !own && o.cost;
+    return `<button class="pxo${on ? ' on' : ''}" data-o="${o.id}"><span class="pxp">${dressed(o.id) === DOVE_BASE && !own ? DOVE_BASE.replace('<svg viewBox="0 0 140 120"', '<svg viewBox="0 0 140 120" overflow="visible"').replace(/<\/svg>$/, OUTFIT_SVG[o.id][1] + '</svg>').replace('fill="#0000000f"/>', 'fill="#0000000f"/>' + OUTFIT_SVG[o.id][0]) : dressed(o.id)}</span>
+      <b>${esc(o.name)}</b><small>${esc(o.note)}</small><em class="${on ? 'won' : own ? 'wown' : buy ? 'wbuy' : 'wlock'}">${on ? 'Wearing' : own ? 'Wear' : buy ? o.cost + ' XP' : 'Locked'}</em></button>` };
+  openSheet('Dress up Pax', `<div class="pxstage">${dressed(show)}</div>
+    <p class="note" style="text-align:center;margin:8px 0 14px">You have <b>${fmtXP(prog.total)} XP</b>. Pax wears his outfit everywhere: in the feed, in lessons and when you celebrate.</p>
+    <div class="pxgrid"><button class="pxo${!pax.wear ? ' on' : ''}" data-o=""><span class="pxp">${DOVE_BASE}</span><b>Just Pax</b><small>No outfit</small><em class="${!pax.wear ? 'won' : 'wown'}">${!pax.wear ? 'Wearing' : 'Wear'}</em></button>
+    ${OUTFITS.map(card).join('')}</div>`);
+  $('#sheetBody').querySelectorAll('.pxo').forEach(b => b.onclick = () => {
+    const o = OUTFITS.find(x => x.id === b.dataset.o);
+    if (!o){ pax.wear = ''; savePax(); return openWardrobe() }
+    if (hasOutfit(o)){ pax.wear = o.id; savePax(); buzz(15); return openWardrobe() }
+    if (o.cost){
+      if (prog.total < o.cost) return toast(`${o.name} costs ${o.cost} XP. You have ${fmtXP(prog.total)}.`);
+      if (!b.classList.contains('sure')){ $('#sheetBody').querySelectorAll('.pxo.sure').forEach(x => x.classList.remove('sure')); b.classList.add('sure'); b.querySelector('em').textContent = 'Tap to buy'; $('.pxstage').innerHTML = dressed(o.id) === DOVE_BASE ? b.querySelector('.pxp').innerHTML : dressed(o.id); return }
+      prog.total -= o.cost; store.set('selah.xp', prog); paintStats(); pax.own.push(o.id); pax.wear = o.id; savePax(); confetti(); toast(`Pax loves his ${o.name.toLowerCase()}!`); return openWardrobe();
+    }
+    $('.pxstage').innerHTML = b.querySelector('.pxp').innerHTML; toast(o.chest ? 'Find it in a treasure chest: reach your daily goal to get one' : o.note);
+  });
+}
+
+/* ---------- Selah Wrapped: your year in four cards (December to mid-January) ---------- */
+function wrappedYear(){ const d = new Date(); return d.getMonth() === 11 ? d.getFullYear() : d.getMonth() === 0 && d.getDate() <= 15 ? d.getFullYear() - 1 : 0 }
+function wrappedStats(){
+  const s = badgeStats(), first = saved.length ? saved[saved.length - 1] : null;
+  // the biggest book of the Bible with no more verses than the reader read
+  let comp = null; if (KJV && s.cards >= 25){ const books = KJV.map(([n, chs]) => [n, chs.reduce((a, c) => a + c.length, 0)]).filter(b => b[1] <= s.cards).sort((a, b) => b[1] - a[1]); comp = books[0] || null }
+  return { ...s, first, comp, pairs:ark ? ark.pairs.length : 0, xp:Math.floor(((prog.life || {}).xp || prog.total) + 1e-9) };
+}
+function wrappedRow(){
+  const y = wrappedYear(); if (!y || !Object.keys(prog.days).length) return '';
+  return `<button class="offer prow" id="openWrapped" style="border-color:#A9CDFF;box-shadow:0 4px 0 #A9CDFF"><div class="ico" style="background:#1F6FCF;font-size:13px">${y}</div><div class="tx"><div class="t">Selah Wrapped ${y}</div>
+    <div class="d">Your year with God's Word</div></div><span class="chev2">›</span></button>`;
+}
+let wr = null;
+function openWrapped(){
+  const y = wrappedYear() || new Date().getFullYear(), s = wrappedStats(), n = x => Number(x).toLocaleString('en-ZA').replace(/ /g, ' ');
+  const tile = (v, l) => `<div class="wrt"><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`;
+  const best4 = (list, k) => { const nz = list.filter(x => x[0] > 0), pick = [...nz, ...list.filter(x => !(x[0] > 0))].slice(0, k); return pick.map(([v, l]) => tile(n(v || 0), l)).join('') };
+  const slides = [
+    { bg:'#1F6FCF', html:`<div class="wrc"><span class="wrk">Selah Wrapped</span><span class="wry">${y}</span><h2>Your year with God's Word</h2><div class="wrpax">${dressed('party')}</div></div><p class="wrhint">Tap to see your year</p>` },
+    { bg:'#2F7A12', html:`<div class="wrc left"><span class="wrl">This year you read</span><span class="wrbig">${n(s.cards)}</span><span class="wrl2">verse${s.cards === 1 ? '' : 's'}</span>
+      <p>${s.comp ? `That's more than the whole book of ${esc(s.comp[0])}!` : 'Every verse counts. Keep scrolling the Word!'}</p>
+      <div class="wrgrid">${best4([[s.ch, 'chapters finished'], [s.goalDays, 'days you reached your goal'], [s.plans, 'reading plans done'], [s.mastered, 'verses learnt by heart'], [s.quiz, 'chapter quizzes'], [s.saved, 'verses saved'], [s.vids, 'videos watched'], [s.dc, 'daily challenges']], 4)}</div></div><p class="wrhint">Tap for more</p>` },
+    { bg:'#5A44C9', html:`<div class="wrc left"><span class="wrl">Your longest streak</span><span class="wrbig">${s.best} day${s.best === 1 ? '' : 's'}</span>
+      <p>${s.blocked ? `The devil tried to steal it, but your Shield of Faith stopped him ${s.blocked} time${s.blocked === 1 ? '' : 's'}!` : 'Keep a Shield of Faith ready: the devil hates a long streak.'}</p>
+      ${s.first ? `<div class="wrverse"><small>The first verse you saved</small><b>${esc(refStr(s.first.r))}</b><span id="wrV" class="wait">Loading…</span></div>` : ''}
+      <div class="wrgrid">${best4([[s.answered, 'prayers answered'], [s.prayed, 'days you prayed'], [s.pairs, 'pairs on your ark'], [s.friends, 'friends added']], 2)}</div></div><p class="wrhint">Tap for your share card</p>` },
+    { bg:'#1B2330', html:`<div class="wrc"><h2 style="font-size:24px">Share your year</h2>
+      <div class="wrcard"><div class="wrch"><div class="wrcp">${dressed('party')}</div><div><small>Selah Wrapped</small><b>My ${y} in God's Word</b></div></div>
+      <div class="wrgrid">${tile(n(s.cards), 'verses read')}${tile(s.best + ' days', 'best streak')}${tile(n(s.ch), 'chapters finished')}${tile(n(s.xp), 'XP earned')}</div>
+      <span class="wrlink">Scroll the Word with me · ${esc(location.host + location.pathname.replace(/index\.html$/, ''))}</span></div>
+      <button class="btn green wide" id="wrShare">Share image</button><button class="rwlink" id="wrAgain">Watch again</button></div>` }];
+  wr = { i:0, slides, s, y };
+  const W = $('#wrapped'); W.classList.add('show'); paintWrapped();
+  if (s.first) getVerse(s.first.r).then(g => g.text).catch(() => kjvText(s.first.r)).then(t => { wr.verse = t; const v = $('#wrV'); if (v){ v.textContent = t; v.classList.remove('wait') } });
+}
+function paintWrapped(){
+  const W = $('#wrapped'), sl = wr.slides[wr.i];
+  W.style.background = sl.bg;
+  $('#wrBars').innerHTML = wr.slides.map((_, k) => `<i class="${k <= wr.i ? 'on' : ''}"></i>`).join('');
+  $('#wrBody').innerHTML = sl.html;
+  if (wr.verse && $('#wrV')){ $('#wrV').textContent = wr.verse; $('#wrV').classList.remove('wait') }
+  if ($('#wrShare')) $('#wrShare').onclick = e => { e.stopPropagation(); shareWrapped() };
+  if ($('#wrAgain')) $('#wrAgain').onclick = e => { e.stopPropagation(); wr.i = 0; paintWrapped() };
+}
+function wrappedTap(e){
+  if (e.target.closest('button')) return;
+  const right = e.clientX > innerWidth / 3;
+  wr.i = Math.max(0, Math.min(wr.slides.length - 1, wr.i + (right ? 1 : -1))); paintWrapped();
+}
+async function shareWrapped(){
+  const s = wr.s, W = 1080, H = 1350, F = '"Nunito",ui-rounded,system-ui,sans-serif';
+  try { await document.fonts.load('900 60px Nunito') } catch {}
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  c.fillStyle = '#2E8BFF'; c.fillRect(0, 0, W, H);
+  c.fillStyle = '#ffffff1f'; c.beginPath(); c.arc(W + 40, 200, 340, 0, 7); c.fill(); c.beginPath(); c.arc(-60, H - 180, 260, 0, 7); c.fill();
+  const dv = await new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null);
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(dressed('party').replace('<svg viewBox="0 0 140 120" overflow="visible"', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -16 140 136" width="280" height="272"')) });
+  if (dv) c.drawImage(dv, 80, 70, 250, 243);
+  c.fillStyle = '#FFE7B0'; c.font = `900 40px ${F}`; c.fillText('SELAH WRAPPED', 360, 160);
+  c.fillStyle = '#fff'; c.font = `900 74px ${F}`; c.fillText(`My ${wr.y}`, 360, 250); c.fillText("in God's Word", 360, 330);
+  const n = x => Number(x).toLocaleString('en-ZA').replace(/ /g, ' ');
+  const tiles = [[n(s.cards), 'verses read', '#1B67C7'], [s.best + ' days', 'best streak', '#C26A00'], [n(s.ch), 'chapters finished', '#3F8F18'], [n(s.xp), 'XP earned', '#5A44C9']];
+  tiles.forEach(([v, l, col], k) => { const x = 80 + (k % 2) * 470, y = 420 + Math.floor(k / 2) * 330;
+    c.fillStyle = '#00000022'; rrect(c, x, y + 12, 450, 300, 44); c.fill(); c.fillStyle = '#fff'; rrect(c, x, y, 450, 300, 44); c.fill();
+    let fs = 110; c.font = `900 ${fs}px ${F}`; while (c.measureText(v).width > 380 && fs > 40){ fs -= 6; c.font = `900 ${fs}px ${F}` }
+    c.fillStyle = col; c.fillText(v, x + 40, y + 150); c.fillStyle = '#2B3445'; c.font = `800 40px ${F}`; c.fillText(l, x + 40, y + 230) });
+  c.fillStyle = '#fff'; c.font = `900 44px ${F}`; c.textAlign = 'center'; c.fillText('Scroll the Word with me on Selah', W / 2, 1180);
+  c.font = `800 36px ${F}`; c.fillStyle = '#ffffffd9'; c.fillText(location.host + location.pathname.replace(/index\.html$/, ''), W / 2, 1240);
+  const blob = await new Promise(r => cv.toBlob(r, 'image/png')), file = new File([blob], `selah-wrapped-${wr.y}.png`, { type:'image/png' });
+  try { if (navigator.canShare && navigator.canShare({ files:[file] })) return await navigator.share({ files:[file], title:`My ${wr.y} on Selah` }) } catch (e){ if (e.name === 'AbortError') return }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Image saved');
+}
+function funBoot(){
+  arkInit(); applyOutfit();
+  if (ark.arrive || ark.chest && ark.chest.day === today()) scheduleReward();
+  $('#wrX').onclick = e => { e.stopPropagation(); $('#wrapped').classList.remove('show') };
+  $('#wrapped').addEventListener('click', wrappedTap);
+  const y = wrappedYear();
+  if (y && Object.keys(prog.days).filter(goalMet).length >= 3 && store.get('selah.wrappedSeen', 0) !== y){ store.set('selah.wrappedSeen', y); setTimeout(() => toast(`Your Selah Wrapped ${y} is ready! Tap your XP number to see it.`), 4000) }
+  if (location.hash === '#wrapped'){ history.replaceState(null, '', location.pathname + location.search); setTimeout(openWrapped, 600) }
 }
 
 /* ---------- friends activity inbox: worked out on this phone from what friends share (see activity.js) ---------- */
@@ -3832,7 +4162,7 @@ const splashAt = Date.now();
 function hideSplash(ok){
   setTimeout(() => {
     $('#splash').classList.add('gone');
-    setTimeout(() => { $('#splash').remove(); if (ok) checkDevil(); window.badgeSoon = badgeSoon; checkBadges(); syncBoot(); actBoot() }, 450);
+    setTimeout(() => { $('#splash').remove(); if (ok) checkDevil(); window.badgeSoon = badgeSoon; checkBadges(); syncBoot(); actBoot(); funBoot() }, 450);
   }, Math.max(0, 1400 - (Date.now() - splashAt)));
 }
 addEventListener('hashchange', () => { if (/^#(devil|shield)$/.test(location.hash) && KJV) checkDevil() });

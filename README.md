@@ -200,6 +200,19 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - The facts are short summaries in plain words, not Bible quotes. The Bible text itself is always read in your Bible version.
 - XP: +5 per lesson and +15 for the final test, once a day. Progress is kept in `selah.people` (included in backups). New badge: **Cloud of Witnesses** (pass the final test).
 
+## Fun: Noah's Ark, treasure chests, Dress up Pax and Selah Wrapped
+- **Noah's Ark** (Your progress → Noah's Ark): every day the reader reaches the daily goal, a pair of animals walks aboard: 40 pairs for the 40 days of rain (Genesis 7:12), in a fixed order (`ARK` in index.html). A missed day never takes animals away. Readers who already had goal days start with that many pairs. Pair 40 (the doves) fills the ark.
+- **Treasure chest**: after the arrival screen, a chest opens with a random prize: XP (10–50), a Shield of Faith (if there is room), a chest-only Pax outfit, or one of 8 rare animals (`RARE`). The first chest always holds the party hat. An unopened chest waits on the Noah's Ark screen. The reward screens wait until nothing else is on screen (celebrations, the devil, lessons, open panels), and badge pop-ups wait for them.
+- **Dress up Pax** (Your progress): 8 outfits drawn over Pax wherever he appears, including share images. There are four ways to get them: bought with XP (sunglasses 150, staff 200, crown 300), found in chests (party hat, flower crown), earned (graduation cap for passing a Learn course test, Armour of God for a 30-day streak), or seasonal (Christmas hat, free every December). Buying needs a second tap to confirm.
+- **Animal pictures**: animals show as emoji until a drawn picture is added. Put `animals/<id>.webp` in the repository (ids are in `ARK`/`RARE`), add the id to `ANIMAL_ART` in index.html, and add the files to `FILES` in sw.js.
+- **Selah Wrapped** (Your progress, 1 December to 15 January): four swipeable story cards covering:
+  - verses read, with the biggest book of the Bible they've read more verses than
+  - chapters, goal days and other non-zero achievements
+  - the longest streak, how often the Shield of Faith stopped the devil, the first verse they saved (loaded in their Bible version), and prayers answered and ark pairs
+  - a share card, which saves or shares as a 1080×1350 PNG
+  A one-time toast announces it in December to readers with 3 or more goal days. The numbers are lifetime totals, which is the same as this year for a 2026 app.
+- New badges: **All Aboard**, **Ark Complete**, **Rare Find**. New saved data: `selah.ark` and `selah.pax`, both included in backups and sync.
+
 ## Fast start and updates
 - Selah opens straight from the copy saved on the phone (splash in about 0.1 s, even offline). The page and small settings files (index.html, config.js, votd.js, prayers.js, activity.js, manifest) are refreshed in the background on each open, so the next open is up to date. The Bible and fonts change only with a new `sw.js` version.
 - **Publishing an update:** upload the files and change `CACHE` in `sw.js` (for example `selah-v62` → `selah-v63`). Phones notice the new `sw.js` when Selah opens, download the new version, and reload into it ("Selah updated").
