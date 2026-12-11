@@ -200,6 +200,12 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - The facts are short summaries in plain words, not Bible quotes. The Bible text itself is always read in your Bible version.
 - XP: +5 per lesson and +15 for the final test, once a day. Progress is kept in `selah.people` (included in backups). New badge: **Cloud of Witnesses** (pass the final test).
 
+## Fast start and updates
+- Selah opens straight from the copy saved on the phone (splash in about 0.1 s, even offline). The page and small settings files (index.html, config.js, votd.js, prayers.js, activity.js, manifest) are refreshed in the background on each open, so the next open is up to date. The Bible and fonts change only with a new `sw.js` version.
+- **Publishing an update:** upload the files and change `CACHE` in `sw.js` (for example `selah-v62` → `selah-v63`). Phones notice the new `sw.js` when Selah opens, download the new version, and reload into it ("Selah updated").
+- **Which version is a phone running?** The version appears at the bottom of Your progress, under the privacy link (for example "Selah v62").
+- The Nunito font is in `fonts/` (latin, weights 600–900, from @fontsource/nunito, SIL Open Font License), so nothing loads from Google any more.
+
 ## Friends activity and friends alerts (needs sign-in)
 - **Friends activity** (Your progress, plus a red dot on the XP number) lists:
   - when a friend shares a prayer request

@@ -27,8 +27,13 @@
 <link rel="manifest" href="manifest.webmanifest?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/nunito-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Nunito;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/nunito-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Nunito;font-style:normal;font-weight:900;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}
+</style>
 <style>
 /* VOICE joyful, encouraging, game-like — never preachy
    IDEA a learning path: every chapter is a bubble you pop on the way
@@ -3343,7 +3348,7 @@ function openProgress(){
     <h4 class="pv">Restore from a code</h4>
     <div class="addp"><input id="bkIn" placeholder="PAX-XXXXX or a long code" autocapitalize="characters" autocomplete="off" aria-label="Backup code"><button class="btn small" id="bkLoad">Restore</button></div>
     <p class="rnote" id="bkMsg"></p>
-    <p class="rnote" style="text-align:center;margin-top:22px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
+    <p class="rnote" style="text-align:center;margin-top:22px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><br><span id="appVer"></span></p>`);
   const sb = $('#shBuy'), canBuy = () => (prog.shields || 0) < SHIELD_MAX && prog.total >= SHIELD_COST;
   const paintShop = () => { $('#shCount').textContent = prog.shields || 0; sb.disabled = !canBuy(); sb.style.opacity = canBuy() ? '' : '.5';
     sb.textContent = (prog.shields || 0) >= SHIELD_MAX ? 'Full' : SHIELD_COST + ' XP' };
@@ -3355,6 +3360,7 @@ function openProgress(){
   };
   if ($('#openFb')) $('#openFb').onclick = openFeedback;
   if ($('#openAct')) $('#openAct').onclick = openInbox;
+  appVersion().then(v => { if ($('#appVer') && v) $('#appVer').textContent = 'Selah ' + v });
   $('#bkSave').onclick = backupNow;
   $('#bkLoad').onclick = restoreNow;
   paintRepair($('#pRepair')); bindBadgeGrid(); paintChallenge(); paintAccount(); calOffset = 0; bindCalendar();
@@ -3368,6 +3374,12 @@ const FB_WA = String(CFG.feedbackWhatsApp || '').replace(/\D/g, ''), FB_MAIL = S
 const FB_KINDS = [['bug', 'Something’s wrong'], ['idea', 'An idea'], ['confusing', 'Confusing'], ['love', 'I love it']];
 const fbOn = () => !!(FB_WA || FB_MAIL);
 let fbDraft = { kind:'bug', text:'', info:true };
+async function appVersion(){
+  let v = '';
+  try { v = ((await caches.keys()).find(k => /^selah-v\d+$/.test(k)) || '').replace('selah-', '') } catch {}
+  if (!v) try { v = ((await (await fetch('sw.js', { cache:'no-cache' })).text()).match(/CACHE = '(?:selah-)?([^']+)'/) || [])[1] || '' } catch {}
+  return v;
+}
 async function deviceInfo(){
   const ua = navigator.userAgent, touchMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
   let dev;
@@ -3379,9 +3391,7 @@ async function deviceInfo(){
   else dev = /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'Mac' : /CrOS/.test(ua) ? 'Chromebook' : /Linux/.test(ua) ? 'Linux' : 'Other';
   const br = /SamsungBrowser\/([\d]+)/.test(ua) ? 'Samsung Internet ' + RegExp.$1 : /EdgA?\/([\d]+)/.test(ua) ? 'Edge ' + RegExp.$1 : /(?:FxiOS|Firefox)\/([\d]+)/.test(ua) ? 'Firefox ' + RegExp.$1
     : /(?:CriOS|Chrome)\/([\d]+)/.test(ua) ? 'Chrome ' + RegExp.$1 : /Version\/([\d.]+).*Safari/.test(ua) ? 'Safari ' + RegExp.$1 : 'Browser';
-  let appV = '';
-  try { appV = ((await caches.keys()).find(k => /^selah-v\d+$/.test(k)) || '').replace('selah-', '') } catch {}
-  if (!appV) try { appV = ((await (await fetch('sw.js', { cache:'no-cache' })).text()).match(/CACHE = '(?:selah-)?([^']+)'/) || [])[1] || '' } catch {}
+  const appV = await appVersion();
   const inst = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   return [`App: Selah ${appV || '(version unknown)'}, ${inst ? 'installed on home screen' : 'opened in the browser'}`, `Phone: ${dev}`, `Browser: ${br}`,
     `Screen: ${innerWidth}×${innerHeight}${document.documentElement.classList.contains('dark') || matchMedia('(prefers-color-scheme: dark)').matches ? ', dark' : ''}`,

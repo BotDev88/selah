@@ -5,13 +5,14 @@
 //   builds the Verse of the Day or the streak reminder on the phone.
 importScripts('config.js', 'votd.js', 'activity.js');
 
-const CACHE = 'selah-v61';
+const CACHE = 'selah-v62';
 const FILES = ['./', 'index.html', 'install.html', 'privacy.html', 'config.js', 'votd.js', 'prayers.js', 'kjv.json', 'manifest.webmanifest',
-  'activity.js', 'qrcode.js', 'hls.light.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+  'activity.js', 'fonts/nunito-latin-600-normal.woff2', 'fonts/nunito-latin-700-normal.woff2', 'fonts/nunito-latin-800-normal.woff2', 'fonts/nunito-latin-900-normal.woff2', 'qrcode.js', 'hls.light.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 const API = ((self.SELAH_CONFIG || {}).apiBase || '').replace(/\/$/, '');
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+  // cache: 'reload' skips the browser's own cache, so a new version never mixes in older files
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== 'selah-state').map(k => caches.delete(k))))
@@ -20,16 +21,21 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;   // leave the Bible API alone
-  // network first for the page and settings, so updates you upload reach phones; cache first for everything else
-  if (e.request.mode === 'navigate' || /\/(index\.html|config\.js|votd\.js|prayers\.js|manifest\.webmanifest)?$/.test(url.pathname)) {
-    // always ask GitHub for the newest copy
-    e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(res => { const c = res.clone(); caches.open(CACHE).then(x => x.put(e.request, c)); return res })
-      .catch(() => caches.match(e.request, { ignoreSearch: true })));
+  // Open instantly from this phone's copy. For the page and its small settings files, also fetch the newest copy in
+  // the background (a quick "not changed" answer most of the time) so the next open is up to date. Big files such as
+  // the Bible and fonts only change with a new version, and a new sw.js brings those (the page checks for it on open).
+  const nav = e.request.mode === 'navigate', key = nav ? './' : e.request;
+  const get = () => fetch(e.request, { cache: 'no-cache' }).then(res => {
+    if (res.ok && res.type === 'basic') { const c = res.clone(); caches.open(CACHE).then(x => x.put(key, c)) }
+    return res;
+  });
+  if (nav || /\/(index\.html|config\.js|votd\.js|prayers\.js|activity\.js|manifest\.webmanifest)?$/.test(url.pathname)) {
+    const net = get(); e.waitUntil(net.catch(() => {}));
+    e.respondWith(caches.match(key, { ignoreSearch: true }).then(hit => hit || (nav ? caches.match('index.html') : null)).then(hit => hit || net)
+      .catch(() => nav ? caches.match('index.html') : Response.error()));
     return;
   }
-  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || fetch(e.request).then(res => {
-    const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res;
-  }).catch(() => caches.match('index.html'))));
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(hit => hit || get()).catch(() => Response.error()));
 });
 
 /* ---------- notifications ---------- */
