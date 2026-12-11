@@ -318,6 +318,23 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .yvwrap,.yvwrap *{color:var(--ink)!important;background:transparent!important;font-family:var(--font)!important}
 .yvwrap{font-size:18px;line-height:1.7;padding-inline-start:2px}
 .yvwrap .hl,.yvwrap .hl *{background:#FFF1C9!important}
+.svtools{display:flex;gap:8px;align-items:center;margin:2px 0 14px;flex-wrap:wrap}
+.svtools input{flex:1 1 160px;min-width:0;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:#fff}
+.seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px}
+.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:900;color:var(--muted);padding:7px 10px;border-radius:9px}
+.seg button.on{background:#fff;color:var(--blue);box-shadow:0 2px 0 #0000001a}
+.svbook{font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px}
+.svc{border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line);padding:14px 14px 10px;margin-bottom:14px;background:#fff}
+.svc .tx{font-size:17px;line-height:1.55;font-weight:700;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+.svc.open .tx{-webkit-line-clamp:unset;display:block}
+.svc .tx.wait{color:var(--muted)}
+.svc .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+.svc .ref{display:block;font-size:14px;font-weight:900;color:var(--blue);margin:0 0 4px}
+.svc .ref small{display:inline;color:var(--muted);font-weight:800;margin-left:6px;font-size:13px}
+.svb{width:40px;height:40px;border:0;border-radius:12px;background:#F1F4F8;color:var(--ink);display:grid;place-items:center;flex:none}
+.svb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.svb.on{background:#EFEBFF;color:#6B57E8}
+.svb.del.sure{background:#FFE5E8;color:var(--red)}
 .saved-item{padding:14px 0;border-bottom:2px solid var(--line);font-weight:700}
 .saved-item .r{font-size:13px;font-weight:900;color:var(--blue);margin-top:6px;display:flex;justify-content:space-between;gap:10px}
 .saved-item .r button{color:var(--muted);font-size:12px;text-transform:uppercase}
@@ -1088,18 +1105,70 @@ function step(dir){
 $('#sheetPrev').onclick = () => step(-1); $('#sheetNext').onclick = () => step(1);
 
 /* ---------- saved ---------- */
+let svSort = 'new', svQuery = '';
+const TRASH = '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 function openSaved(){
   if (!saved.length) return openSheet('Saved verses', `<div class="empty"><div class="dove">${DOVE}</div>Double-tap a verse or tap the heart to save it here.</div>`);
-  openSheet(`Saved verses (${saved.length})`, saved.map((s, i) =>
-    `<div class="saved-item"><div class="tx" data-i="${i}">…</div><div class="r"><span>${esc(refStr(s.r))} · ${esc(s.abbr)}</span><button data-rm="${i}">Remove</button></div></div>`).join(''));
-  $('#sheetBody').querySelectorAll('[data-rm]').forEach(btn => btn.onclick = () => {
-    saved.splice(+btn.dataset.rm, 1); store.set('selah.saved', saved); openSaved();
-    document.querySelectorAll('.like.liked').forEach(l => l.classList.remove('liked'));
+  const tools = `<div class="svtools">${saved.length > 5 ? `<input id="svQ" type="search" placeholder="Search saved verses" aria-label="Search saved verses" autocomplete="off">` : ''}
+    <div class="seg" role="group" aria-label="Sort"><button data-sort="new">Newest</button><button data-sort="bible">Bible order</button></div></div><div id="svList"></div>`;
+  openSheet(`Saved verses (${saved.length})`, tools);
+  const q = $('#svQ'); if (q){ q.value = svQuery; q.oninput = () => { svQuery = q.value; paintSaved(); loadAllSaved() } }
+  $('#sheetBody').querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { svSort = b.dataset.sort; paintSaved() });
+  paintSaved();
+}
+function paintSaved(){
+  $('#sheetBody').querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === svSort));
+  const ql = svQuery.trim().toLowerCase();
+  let list = saved.map((sv, i) => ({ sv, i }));
+  if (ql) list = list.filter(({ sv }) => refStr(sv.r).toLowerCase().includes(ql) || (sv._t || '').toLowerCase().includes(ql));
+  if (svSort === 'bible') list.sort((a, b) => a.sv.r[0] - b.sv.r[0] || a.sv.r[1] - b.sv.r[1] || a.sv.r[2] - b.sv.r[2]);
+  const inLearn = r => mem.some(m => memKey(m.r) === memKey(r));
+  let html = '', lastBook = -1;
+  for (const { sv, i } of list){
+    if (svSort === 'bible' && sv.r[0] !== lastBook){ lastBook = sv.r[0]; html += `<div class="svbook">${esc(bookName(sv.r[0]))}</div>` }
+    const on = inLearn(sv.r);
+    html += `<div class="svc" data-i="${i}"><span class="ref">${esc(refStr(sv.r))}<small>${esc(sv.abbr)}</small></span><div class="tx${sv._t ? '' : ' wait'}">${sv._t ? esc(sv._t) : 'Loading…'}</div>
+      <div class="ft">
+      <button class="svb learn${on ? ' on' : ''}" aria-label="${on ? 'In your Learn list' : 'Learn this verse'}" title="${on ? 'In Learn' : 'Learn it'}">${ICON.brain}</button>
+      <button class="svb chap" aria-label="Open chapter">${ICON.book}</button>
+      <button class="svb shr" aria-label="Share">${ICON.share}</button>
+      <button class="svb del" aria-label="Remove">${TRASH}</button></div></div>`;
+  }
+  const box = $('#svList'); if (!box) return;
+  box.innerHTML = html || '<div class="empty" style="padding:30px 0">No saved verses match.</div>';
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); fillSaved(e.target) }), { root:$('#sheetBody'), rootMargin:'300px' });
+  box.querySelectorAll('.svc').forEach(card => {
+    const sv = saved[+card.dataset.i], verObj = sv.ver === 'kjv' ? KJV_VER : { id:sv.ver, abbr:sv.abbr };
+    if (!sv._t) io.observe(card);
+    card.querySelector('.tx').onclick = () => card.classList.toggle('open');
+    card.querySelector('.learn').onclick = e => {
+      if (inLearn(sv.r)) return toast('Already in your Learn list');
+      addMemory(sv.r, verObj); e.currentTarget.classList.add('on');
+    };
+    card.querySelector('.chap').onclick = () => openChapter(sv.r[0], sv.r[1], { v:sv.r[2], verId:sv.ver });
+    card.querySelector('.shr').onclick = () => share({ ref:refStr(sv.r), text:sv._t || kjvText(sv.r), ver:verObj });
+    const del = card.querySelector('.del');
+    del.onclick = () => {
+      if (!del.classList.contains('sure')){ del.classList.add('sure'); toast('Tap the bin again to remove'); setTimeout(() => del.classList.remove('sure'), 3000); return }
+      saved.splice(+card.dataset.i, 1); store.set('selah.saved', saved);
+      document.querySelectorAll('.like.liked').forEach(l => l.classList.remove('liked'));
+      if (!saved.length) return openSaved();
+      $('#sheetTitle').textContent = `Saved verses (${saved.length})`; paintSaved();
+    };
   });
-  $('#sheetBody').querySelectorAll('.tx').forEach(el => {
-    const s = saved[+el.dataset.i];
-    getVerse(s.r, s.ver).then(g => el.textContent = g.text).catch(() => { el.textContent = kjvText(s.r) + ' (KJV — version offline)' });
-  });
+}
+let svLoading = null;
+function setText(sv, t){ Object.defineProperty(sv, '_t', { value:t, writable:true, enumerable:false, configurable:true }) }   // kept in memory only, never stored
+function loadAllSaved(){
+  if (svLoading || saved.every(sv => sv._t)) return;
+  svLoading = Promise.all(saved.filter(sv => !sv._t).map(sv => getVerse(sv.r, sv.ver).then(g => setText(sv, g.text)).catch(() => setText(sv, kjvText(sv.r) + ' (KJV, version offline)'))))
+    .then(() => { svLoading = null; if ($('#svList') && svQuery.trim()) paintSaved() });
+}
+function fillSaved(card){
+  const sv = saved[+card.dataset.i]; if (!sv) return;
+  const tx = card.querySelector('.tx');
+  const done = t => { setText(sv, t); tx.textContent = t; tx.classList.remove('wait') };
+  getVerse(sv.r, sv.ver).then(g => done(g.text)).catch(() => done(kjvText(sv.r) + ' (KJV, version offline)'));
 }
 
 /* ---------- versions ---------- */
@@ -1373,11 +1442,8 @@ function renderLearn(){
     starters.forEach((r, i) => { const [c] = UNIT_COLS[i % UNIT_COLS.length];
       html.push(`<div class="offer"><div class="ico" style="background:${c}">${ICON.brain.replace('<svg', '<svg style="width:26px;height:26px;fill:none;stroke:#fff;stroke-width:2.2"')}</div><div class="tx"><div class="t">${esc(refStr(r))}</div><div class="d">${esc(kjvText(r).slice(0, 60))}…</div></div><button class="btn small" data-add="${memKey(r)}">Add</button></div>`) });
   }
-  const fromSaved = saved.filter(sv => !mem.some(m => memKey(m.r) === memKey(sv.r)));
-  if (fromSaved.length){
-    html.push('<h3 class="sec">From your saved verses</h3>');
-    fromSaved.slice(0, 12).forEach(sv => html.push(`<div class="offer"><div class="tx"><div class="t">${esc(refStr(sv.r))} <span style="color:var(--muted);font-size:13px">${esc(sv.abbr)}</span></div></div><button class="btn small" data-addsaved="${memKey(sv.r)}">Add</button></div>`));
-  }
+  const fromSaved = saved.filter(sv => !mem.some(m => memKey(m.r) === memKey(sv.r))).length;
+  if (fromSaved) html.push(`<div class="offer" style="margin-top:18px"><div class="ico" style="background:#E85DA0">${ICON.heart.replace('<svg', '<svg style="width:26px;height:26px;fill:#fff"')}</div><div class="tx"><div class="t">Your saved verses</div><div class="d">Tap the brain on any of your ${fromSaved} saved verse${fromSaved === 1 ? '' : 's'}.</div></div><button class="btn small white" id="goSaved">Saved</button></div>`);
   html.push('<p class="note" style="margin-top:18px">Tip: tap <b>Learn</b> on any verse in the feed to add it here. Verses come back after 1, 2, 4, 7 and 14 days, which is how they stick for good.</p>');
   const lb = $('#learnBody'); lb.innerHTML = html.join('');
   const pa = $('#practiseAll'); if (pa) pa.onclick = () => startLessons(dueList());
@@ -1388,7 +1454,7 @@ function renderLearn(){
     else { b.dataset.sure = 1; b.textContent = '?'; b.style.color = 'var(--red)'; toast('Tap × again to remove') }
   });
   lb.querySelectorAll('[data-add]').forEach(b => b.onclick = () => addMemory(b.dataset.add.split('.').map(Number)));
-  lb.querySelectorAll('[data-addsaved]').forEach(b => b.onclick = () => { const sv = saved.find(x => memKey(x.r) === b.dataset.addsaved); addMemory(sv.r, sv.ver === 'kjv' ? KJV_VER : { id:sv.ver, abbr:sv.abbr }) });
+  const gs = $('#goSaved'); if (gs) gs.onclick = openSaved;
 }
 
 /* --- lesson engine --- */

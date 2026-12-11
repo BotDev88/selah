@@ -153,3 +153,9 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - Badges: streaks (3, 7, 30, 100, 365 days), verse cards (100, 1,000), chapters (1, 10, 50), finishing a plan, saving a verse, mastering verses (1, 10), the Books of the Bible test, praying on 7 days, an answered prayer, videos (1, 10), blocking the devil with a shield, restoring a streak, and lifetime XP (1,000, 5,000).
 - Existing users get any badges they have already earned quietly on first open, with one message.
 - Lifetime counts are kept in `selah.xp` (`life`, `badges`), so they are included in backups.
+
+## Saved verses
+- Each saved verse is a card: reference and version at the top, the verse (3 lines; tap to read it all), and buttons to **Learn it**, open the **chapter**, **share**, or **remove** (tap the bin twice).
+- **Newest** or **Bible order** (grouped by book). With more than 5 saved verses, a search box finds verses by reference or words.
+- Verse text loads only as cards scroll into view, so a long list stays quick. Bible text is never stored; only references are saved.
+- Learn no longer lists saved verses. It shows one card that opens Saved, where the brain button adds a verse to Learn.
