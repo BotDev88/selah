@@ -157,6 +157,100 @@ Bless the work of my hands. Give me favour, creativity and diligence.
 Open doors of opportunity, and help me to be honest and generous with what You give.
 I seek Your kingdom first, and I trust You to add everything else.
 In Jesus' name, Amen.`,
-    refs:['PHP.4.19', 'MAT.6.33', 'COL.3.23', 'DEU.8.18'] }
+    refs:['PHP.4.19', 'MAT.6.33', 'COL.3.23', 'DEU.8.18'] },
+
+  { id:'house', cat:'Protection', title:'House cleansing prayer',
+    intro:'A prayer to cover your home, family and everything precious to you. Translated from Afrikaans. YHWH is the Hebrew name of Almighty God, and Yeshua Ha-Mashiach means Jesus the Messiah. Where it says [names], speak the names of the people you are praying for.',
+    text:`YHWH, we come to You in the Name of Yeshua Ha-Mashiach. We thank You that You are YHWH Almighty, the great I AM. Thank You, YHWH, that You have given us all authority over the enemy, and that nothing can harm us (Luke 10:19).
+We bind every evil spirit and demon that wants to steal or stop this prayer, in the Name of Yeshua Ha-Mashiach. We send them under the feet of Yeshua Ha-Mashiach as a footstool and make their works powerless.
+YHWH, we ask You to station Your warring angels on this property, and to arrest any unwelcome human spirit, spirit of the dead, spirit guide or familiar spirit, and remove them to beneath the footstool of Yeshua Ha-Mashiach, our Redeemer.
+We forbid any interference with the work of the Holy Spirit, with our prayer, or as we place the Blood of Yeshua Ha-Mashiach on the house and the yard, in the Name of Yeshua Ha-Mashiach.
+We stand against every line of communication (according to Ephesians 6:12) between the powers, world rulers, authorities, spiritual forces and demonic powers in the air, on the earth, in the heavenly realms and under the earth, in the waters on the earth and under the earth.
+We now cut all ley lines over this property in the Name of Yeshua Ha-Mashiach, and we pray, YHWH, that You will destroy them.
+YHWH, we ask You to fill our spiritual hands with the blood of Yeshua, and Holy Spirit, we ask You to help us apply it where we can see and where we cannot see. YHWH, in the Name of Yeshua Ha-Mashiach, we now close every physical and spiritual entrance and exit of this property; cover them and seal them with the Blood of the Lamb. This includes doors, door frames, the borehole, swimming pool, drainpipes, gates, windows, the water, gas and electricity supply, mirrors, telephone, computer, internet, fireplace, TV or satellite dish, pentagrams in books, or any other legal doorway for the enemy to come in, in the Name of Yeshua Ha-Mashiach. We pray, YHWH, that You will send angels to keep watch at these entrances and exits.
+With our spiritual hands we place the blood of Yeshua on every water, gas and electrical appliance on this property, in the Name of Yeshua.
+We stand against any witches, witchdoctors, sorcerers and magicians working against our family and property, in the Name of Yeshua Ha-Mashiach. We now cut off all communication with satan himself and close the doors, in the Name of Yeshua Ha-Mashiach.
+We forbid any spirit from outside to enter this place for any reason whatsoever, and we forbid any evil spirit to be sent to any other place or person because of what happens here.
+We now forbid any reinforcements coming from satan, in the Name of Yeshua Ha-Mashiach. YHWH, we ask You to bring confusion into the enemy's camp.
+We refuse any meditation circles, and we isolate every demonic power from one another, in the Name of Yeshua Ha-Mashiach.
+We stand against any curses, rituals, invocations, spells, offerings, altars, negative words spoken, judgments and condemnations raised or spoken against anyone in our family, in the holy Name of Yeshua Ha-Mashiach. Holy Spirit, we pray that You will make them powerless, destroy them with Your fire, burn them up and blow them away.
+Thank You that You now blow out every candle lit in rituals against our family and loved ones, in the Name of Yeshua Ha-Mashiach. Thank You that You turn every curse into a blessing.
+Holy Spirit, we ask You to help us seal off and close this property with the precious Blood of Yeshua, and to hide our family and property in the Spirit. We declare this house and yard Holy Ground.
+YHWH, we pray that You will send a host of angels to stand around this property as protection, so that none of the enemy can come in, pass over it or move under it.
+YHWH, we ask You to send ministering angels to serve and protect us in and around the house today and tonight, in the Name of Yeshua Ha-Mashiach.
+We pray that You will now place us and all our circumstances under Your control and protection, and cover everything with the precious Blood of Yeshua. Yeshua Ha-Mashiach, this includes:
+• [names of our family]
+• (other family we want to include)
+• Our house or flat
+• Our finances
+• Our pet(s)
+• Our vehicle(s)
+• [names]'s work
+• Everything else that is precious to us
+Thank You for Your Word in Revelation 12:11, which says that we have overcome the enemy by the Blood of the Lamb and by the word of our testimony.
+In the Name of Yeshua Ha-Mashiach and the powerful working of the Holy Spirit.
+Amen.`,
+    refs:['LUK.10.19', 'EPH.6.12', 'REV.12.11', 'PSA.91.11', 'PSA.34.7', 'ISA.54.17'] },
+
+  { id:'jabez', cat:'Prayers from Scripture', title:'The prayer of Jabez', scripture:'1CH.4.9-10',
+    intro:'A short prayer hidden in a list of names in 1 Chronicles. Shown straight from the Bible, with a guide below on how to pray it today.',
+    guide:[
+      ['Who was Jabez?', 'We know very little about him: two verses in a long family list. His mother named him Jabez because she bore him in pain, and his name sounds like the Hebrew word for pain or sorrow. Yet the Bible says he was more honourable than his brothers. He did not let a painful start decide his story. He took it to God.'],
+      ['What he asked for', 'Read the verse above and notice four requests:\n1. Blessing: he asked God Himself to bless him, richly and truly, not just for good luck.\n2. More room: he asked for his border to grow, which means more opportunity and more responsibility for God\u2019s purposes.\n3. God\u2019s hand: he wanted God\u2019s presence and power with him in the bigger life he asked for.\n4. Protection: he asked to be kept from harm, so that it would not bring him pain.\nAnd the Bible simply says that God gave him what he asked.'],
+      ['Why pray it today', 'God invites us to ask Him for good things, like a father who loves to give to his children. Jabez shows that your past or your name does not limit what God can do. It is also a prayer of dependence: asking for more of God’s blessing and presence, not for more of our own strength.'],
+      ['How to pray it', '• Make it personal. Turn each line into your own words: what would blessing, more territory, God’s hand and protection look like in your family, work and ministry this week?\n• Pray it daily for 30 days, and write down the doors God opens (add them to Glory to God in the Pray tab).\n• Ask for territory for God’s purposes: more people to love, serve and tell about Jesus.\n• Seek His kingdom first. It is not a magic formula or a promise of riches; it is asking a good Father to bless, lead and keep you.\n• Pray it for others too: your children, your church, your business.'],
+    ],
+    refs:['MAT.7.11', 'JAS.1.17', 'MAT.6.33', 'PSA.121.7'] },
+
+  { id:'jabez-today', cat:'Prayers from Scripture', title:'Praying like Jabez today',
+    intro:'A personal prayer that follows the four requests of Jabez. Pray it in your own words as you grow familiar with it.',
+    text:`Father, I come to You as Jabez did, with a full heart and empty hands.
+Bless me indeed, Lord. Not with what the world calls blessing, but with Your favour, Your goodness and Your peace.
+Enlarge my territory. Give me more room to serve You: more people to love, more opportunities to do good, and a bigger heart for the work You have for me.
+Let Your hand be with me. I don't want a bigger life without You in it. Guide me, strengthen me and go before me.
+Keep me from evil, Lord. Protect me and my family from harm, and keep me from causing pain to others.
+I trust You to answer as a good Father, in Your way and Your time. Everything You give, I give back to You for Your glory.
+In Jesus' name, Amen.`,
+    refs:['1CH.4.10', 'MAT.6.33', '2CO.9.8', 'PSA.121.7', 'JHN.15.5'] },
+
+  { id:'praise', cat:'Glory to God', title:'A prayer of praise',
+    intro:'Sometimes we only need to give Him glory: not asking for anything, just praising Him for who He is.',
+    text:`Glory to You, Father, Son and Holy Spirit.
+You are holy, You are good, and Your love endures forever.
+You made the heavens and the earth, and You hold all things together.
+You saw me when no one else did. You saved me, You carry me, and You never let me go.
+I praise You for every answered prayer, every open door, and every closed one that protected me.
+Not to us, Lord, not to us, but to Your name be the glory.
+I give You my day, my family and my life. Be lifted high in all of it.
+In the name of Jesus, Amen.`,
+    refs:['PSA.115.1', 'PSA.103.1', 'PSA.103.2', 'REV.4.11', '1CH.29.11', 'PSA.150.6'] }
 ];
-self.SELAH_PRAYER_CATS = ['Jesus taught us', 'Salvation', 'Family', 'Protection', 'Daily', 'Heart'];
+self.SELAH_PRAYER_CATS = ['Jesus taught us', 'Prayers from Scripture', 'Glory to God', 'Salvation', 'Family', 'Protection', 'Daily', 'Heart'];
+
+// Names of God: [name, Hebrew, meaning, when to call on this name, where it appears (reference only; the verse text comes from the Bible data)]
+self.SELAH_NAMES = [
+  ['YHWH (Yahweh)', 'יהוה', 'I AM WHO I AM. God’s personal, covenant name: the One who always is, and never changes.', 'When you need to know God is truly with you, faithful to His promises, and the same yesterday, today and forever.', 'EXO.3.14'],
+  ['Elohim', 'אלהים', 'God, the mighty Creator.', 'When life feels like chaos and you need Him to bring order, a new beginning, or to create something out of nothing.', 'GEN.1.1'],
+  ['Adonai', 'אדני', 'Lord and Master.', 'When you surrender your plans, ask for direction, and say: not my will but Yours.', 'PSA.8.1'],
+  ['El Shaddai', 'אל שדי', 'God Almighty, the All-Sufficient One.', 'When you face the impossible and know you are not enough on your own.', 'GEN.17.1'],
+  ['El Elyon', 'אל עליון', 'God Most High.', 'When things feel out of control. He is above every power, ruler and situation.', 'PSA.91.1'],
+  ['El Roi', 'אל ראי', 'The God who sees me.', 'When you feel overlooked, alone or misunderstood. He sees you and knows your name.', 'GEN.16.13'],
+  ['El Olam', 'אל עולם', 'The Everlasting God.', 'In long seasons of waiting or grief. He does not grow tired, and His plans outlast every trouble.', 'ISA.40.28'],
+  ['El Gibbor', 'אל גבור', 'Mighty God, the warrior God.', 'When you need strength and courage for a battle in front of you.', 'ISA.9.6'],
+  ['YHWH Yireh (Jehovah Jireh)', 'יהוה יראה', 'The LORD will provide.', 'When you have a need: money, work, a way through. He sees ahead and provides.', 'GEN.22.14'],
+  ['YHWH Rapha', 'יהוה רפאך', 'The LORD who heals.', 'When you or someone you love is sick, or carrying wounds of the heart.', 'EXO.15.26'],
+  ['YHWH Nissi', 'יהוה נסי', 'The LORD is my banner.', 'When you are in a fight, spiritual or practical. Victory comes under His banner.', 'EXO.17.15'],
+  ['YHWH Shalom', 'יהוה שלום', 'The LORD is peace.', 'When anxiety, fear or conflict fills your heart or your home.', 'JDG.6.24'],
+  ['YHWH Raah (Rohi)', 'יהוה רעי', 'The LORD is my shepherd.', 'When you need guidance, care and someone to lead you to rest.', 'PSA.23.1'],
+  ['YHWH Tsidkenu', 'יהוה צדקנו', 'The LORD our righteousness.', 'When guilt or shame says you are not good enough. In Him you are made right with God.', 'JER.23.6'],
+  ['YHWH Mekoddishkem', 'יהוה מקדשכם', 'The LORD who makes you holy.', 'When you want to grow, break a habit, or be set apart for Him.', 'EXO.31.13'],
+  ['YHWH Shammah', 'יהוה שמה', 'The LORD is there.', 'When you feel lonely, or move into a new place or season. He is already there.', 'EZK.48.35'],
+  ['YHWH Tsevaot (Sabaoth)', 'יהוה צבאות', 'The LORD of Hosts, commander of heaven’s armies.', 'In spiritual warfare and when you need protection for your home and family.', 'PSA.46.7'],
+  ['Abba', 'אבא', 'Father, the close and loving word a child uses.', 'When you need comfort, closeness, and to remember you are His child.', 'ROM.8.15'],
+  ['Yeshua', 'ישוע', 'Jesus: YHWH saves.', 'When you need forgiveness, rescue and salvation, for yourself or someone you love.', 'MAT.1.21'],
+  ['Yeshua Ha-Mashiach', 'ישוע המשיח', 'Jesus the Messiah, the Anointed One (the Christ).', 'When you pray with His authority, and when you crown Him King over your life.', 'JHN.1.41'],
+  ['Immanuel', 'עמנואל', 'God with us.', 'When you need to know you are never alone, in any place or any trouble.', 'MAT.1.23'],
+  ['Ruach HaKodesh', 'רוח הקדש', 'The Holy Spirit.', 'When you need help, comfort, wisdom, or power to live for Him.', 'JHN.14.26'],
+];
+// Glory to God: verses of praise (references only)
+self.SELAH_PRAISE = ['PSA.150.6', 'PSA.103.1', 'PSA.103.2', 'PSA.115.1', 'PSA.34.1', 'PSA.34.3', '1CH.29.11', 'PSA.96.8', 'REV.4.11', 'ROM.11.36', 'EPH.3.20', 'EPH.3.21', 'JUD.1.24', 'JUD.1.25', '1TI.1.17', 'PSA.145.3'];

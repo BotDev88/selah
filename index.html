@@ -163,6 +163,17 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .linkbtn{border:0;background:none;font:inherit;font-size:14px;font-weight:900;color:var(--blue)}
 .lgcode{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px dashed var(--line);border-radius:16px;padding:10px 12px}
 .lgcode b{font-size:26px;letter-spacing:.12em;font-weight:900}
+.pguide{white-space:pre-line;font-size:16px;line-height:1.6;margin:0 0 6px}
+.names{display:grid;gap:10px}
+.gname{border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);background:var(--card);overflow:hidden}
+.gname summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}.gname summary::-webkit-details-marker{display:none}
+.gname .nh{flex:none;min-width:64px;max-width:96px;text-align:center;font-size:20px;font-weight:800;color:#6450DB;font-family:"SBL Hebrew","Times New Roman",serif;line-height:1.2}
+.gname .nn{flex:1;min-width:0}.gname .nn b{display:block;font-size:17px;font-weight:900}.gname .nn small{display:block;font-size:14px;font-weight:700;color:var(--muted);line-height:1.35}
+.gname .nb{padding:0 14px 14px}.gname .nwhen{font-size:15px;font-weight:700;margin:0 0 10px}.gname .nwhen b{color:#6450DB}
+.gname[open]{border-color:#C9C0FF}
+.glory{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-left:6px solid #FFB21A;border-radius:14px;padding:10px 10px 10px 12px;margin-bottom:8px;background:var(--card)}
+.glory.ans{border-left-color:var(--green)}.glory .gtx{flex:1;min-width:0}.glory b{display:block;font-weight:800;white-space:pre-wrap}.glory small{font-size:12px;font-weight:800;color:var(--muted)}
+.pverse .wait{color:var(--muted)}
 .acct{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 var(--line);margin-bottom:12px;background:var(--card)}
 .acct .aimg{width:48px;height:48px;border-radius:50%;flex:none;overflow:hidden;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px}
 .acct .aimg img{width:100%;height:100%;object-fit:cover}.acct .aicon svg{width:30px;height:30px}
@@ -2167,11 +2178,14 @@ function renderPray(){
     ${open.length ? open.map(p => `<div class="preq"><span class="tx"></span><button class="btn small green" data-ans="${p.id}">Answered</button><button class="memx" data-del="${p.id}" aria-label="Remove">×</button></div>`).join('') : '<p class="rnote">Add the people and needs on your heart, and tick them off when God answers.</p>'}
     ${answered.length ? `<details class="answered"><summary>${answered.length} answered prayer${answered.length === 1 ? '' : 's'}</summary>${answered.map(p => `<div class="preq done"><span class="tx"></span><small>${esc(p.answered)}</small><button class="memx" data-del="${p.id}" aria-label="Remove">×</button></div>`).join('')}</details>` : ''}
   </section>`);
+  const praiseN = store.get('selah.praise', []).length + answered.length;
+  html.push(`<button class="offer prow" id="openGlory" style="margin-top:14px"><div class="ico" style="background:#FFB21A"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.sun}</svg></div><div class="tx"><div class="t">Glory to God</div><div class="d">${praiseN ? praiseN + ' thing' + (praiseN === 1 ? '' : 's') + ' to praise Him for' : 'Praise Him for what He has done'}</div></div><span class="chev2">›</span></button>
+    <button class="offer prow" id="openNames"><div class="ico" style="background:#8E7CFF"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.crown}</svg></div><div class="tx"><div class="t">Names of God</div><div class="d">${NAMES.length} names, what they mean and when to call on them</div></div><span class="chev2">›</span></button>`);
   PCATS.forEach(cat => {
     const list = PRAYERS.filter(p => p.cat === cat); if (!list.length) return;
     html.push(`<h3 class="sec">${esc(cat)}</h3>`);
     list.forEach((p, i) => { const [c] = UNIT_COLS[(PCATS.indexOf(cat) + i) % UNIT_COLS.length];
-      html.push(`<button class="offer prow" data-pray="${p.id}"><div class="ico" style="background:${c}">${ICON.hands}</div><div class="tx"><div class="t">${esc(p.title)}</div><div class="d">${p.scripture ? 'Scripture · Matthew 6' : 'Written prayer · ' + p.refs.length + ' verses'}</div></div><span class="chev2">›</span></button>`) });
+      html.push(`<button class="offer prow" data-pray="${p.id}"><div class="ico" style="background:${c}">${ICON.hands}</div><div class="tx"><div class="t">${esc(p.title)}</div><div class="d">${p.scripture ? 'Scripture · ' + (() => { const [b, c] = p.scripture.split('.'); return bookName(USFM.indexOf(b)) + ' ' + c })() + (p.guide ? ' · with a guide' : '') : 'Written prayer · ' + p.refs.length + ' verses'}</div></div><span class="chev2">›</span></button>`) });
   });
   const pb = $('#prayBody'); pb.innerHTML = html.join('');
   // fill request text safely
@@ -2181,11 +2195,66 @@ function renderPray(){
   pb.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { const p = myPrayers.find(x => x.id === b.dataset.ans); p.answered = today(); savePrayers(); renderPray(); toast('Praise God! Prayer answered') });
   pb.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (b.dataset.sure){ myPrayers = myPrayers.filter(x => x.id !== b.dataset.del); savePrayers(); renderPray() } else { b.dataset.sure = 1; b.textContent = '?'; b.style.color = 'var(--red)' } });
   pb.querySelectorAll('[data-pray]').forEach(b => b.onclick = () => openPrayer(b.dataset.pray));
+  $('#openGlory').onclick = openGlory; $('#openNames').onclick = openNames;
+}
+/* ---------- Names of God (meanings in plain words; the verse for each comes from the Bible data) ---------- */
+const NAMES = self.SELAH_NAMES || [];
+function openNames(){
+  openSheet('Names of God', `<p class="note" style="margin-bottom:14px">God reveals who He is through His names. Each one is a promise you can stand on. Tap a name to read where it comes from.</p>
+    <div class="names">${NAMES.map(([n, h, m, w, r], i) => `<details class="gname" data-i="${i}"><summary><span class="nh" lang="he" dir="rtl">${esc(h)}</span><span class="nn"><b>${esc(n)}</b><small>${esc(m)}</small></span></summary>
+      <div class="nb"><p class="nwhen"><b>Call on this name</b> ${esc(w.charAt(0).toLowerCase() + w.slice(1))}</p><div class="pverse"><p class="wait">Loading…</p><small></small></div>
+      <button class="btn white small" data-nchap="${esc(r)}">Read the chapter</button></div></details>`).join('')}</div>
+    <p class="attr">The meanings are short summaries to help you pray. The verses are Scripture.</p>`);
+  $('#sheetBody').querySelectorAll('.gname').forEach(d => d.addEventListener('toggle', () => {
+    if (!d.open || d._done) return; d._done = 1;
+    const r = refIdx(NAMES[+d.dataset.i][4]), row = d.querySelector('.pverse');
+    getVerse(r).then(g => { row.querySelector('p').textContent = g.text; row.querySelector('small').textContent = `${g.ref} · ${ver.abbr}` })
+      .catch(() => { row.querySelector('p').textContent = kjvText(r); row.querySelector('small').textContent = refStr(r) + ' · KJV' })
+      .finally(() => row.querySelector('p').classList.remove('wait'));
+  }));
+  $('#sheetBody').querySelectorAll('[data-nchap]').forEach(b => b.onclick = () => { const r = refIdx(b.dataset.nchap); openChapter(r[0], r[1], { v:r[2] }) });
+}
+
+/* ---------- Glory to God: your praise list, answered prayers, and verses of praise ---------- */
+let praise = store.get('selah.praise', []);
+const savePraise = () => store.set('selah.praise', praise);
+function openGlory(){
+  const answered = myPrayers.filter(p => p.answered).map(p => ({ id:'a' + p.id, text:p.text, date:p.answered, ans:true }));
+  const list = [...praise, ...answered].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  openSheet('Glory to God', `<p class="note" style="margin-bottom:14px">Give Him the glory for what He has done. Remembering His goodness builds your faith for what comes next.</p>
+    <div class="addp"><input id="glNew" maxlength="300" placeholder="Glory to God for…" aria-label="What are you praising God for?"><button class="btn small" id="glAdd">Add</button></div>
+    <div id="glList" style="margin:12px 0 6px">${list.length ? list.map(x => `<div class="glory${x.ans ? ' ans' : ''}" data-id="${x.id}"><div class="gtx"><b></b><small>${x.ans ? 'Answered prayer · ' : ''}${esc(x.date || '')}</small></div>
+      <button class="svb gsh" aria-label="Share">${ICON.share}</button>${x.ans ? '' : `<button class="svb del" aria-label="Remove">${TRASH}</button>`}</div>`).join('') : '<p class="rnote">Nothing yet. What has God done for you lately? Answered prayers from your prayer list show here too.</p>'}</div>
+    <button class="btn wide" id="glPray" style="margin:8px 0 4px">Pray a prayer of praise</button>
+    <h4 class="pv" style="margin-top:22px">Praise from Scripture</h4><div id="glVerses"></div>`);
+  const all = new Map(list.map(x => [x.id, x]));
+  $('#glList').querySelectorAll('.glory').forEach(row => {
+    const x = all.get(row.dataset.id); row.querySelector('b').textContent = x.text;
+    row.querySelector('.gsh').onclick = async () => {
+      const text = `Glory to God! ${x.ans ? 'He answered my prayer: ' : ''}${x.text}`;
+      try { if (navigator.share) return await navigator.share({ title:'Glory to God', text }) } catch (e){ if (e.name === 'AbortError') return }
+      try { await navigator.clipboard.writeText(text); toast('Copied') } catch { toast('Copy not available here') }
+    };
+    const del = row.querySelector('.del'); if (del) del.onclick = () => {
+      if (!del.classList.contains('sure')){ del.classList.add('sure'); toast('Tap the bin again to remove'); setTimeout(() => del.classList.remove('sure'), 3000); return }
+      praise = praise.filter(p => p.id !== x.id); savePraise(); openGlory();
+    };
+  });
+  const add = () => { const v = $('#glNew').value.trim(); if (!v) return; praise.unshift({ id:Date.now().toString(36), text:v, date:today() }); savePraise(); openGlory(); toast('Glory to God!'); confetti() };
+  $('#glAdd').onclick = add; $('#glNew').onkeydown = e => { if (e.key === 'Enter') add() };
+  $('#glPray').onclick = () => openPrayer('praise');
+  const vb = $('#glVerses');
+  for (const code of (self.SELAH_PRAISE || [])){
+    const r = refIdx(code), row = document.createElement('div'); row.className = 'pverse'; row.innerHTML = '<p></p><small></small>'; vb.appendChild(row);
+    getVerse(r).then(g => { row.querySelector('p').textContent = g.text; row.querySelector('small').textContent = `${g.ref} · ${ver.abbr}` })
+      .catch(() => { row.querySelector('p').textContent = kjvText(r); row.querySelector('small').textContent = refStr(r) + ' · KJV' });
+  }
 }
 async function openPrayer(id){
   const p = PRAYERS.find(x => x.id === id); if (!p) return;
   const foot = `<button class="btn white small" id="pShare">Share</button><button class="btn green" id="pAmen">Amen</button>`;
-  openSheet(p.title, `<div class="prayer"><p class="pintro"></p><div class="ptext" id="pText"></div>${p.refs ? '<h4 class="pv">Scripture to stand on</h4><div id="pRefs"></div>' : ''}${p.scripture ? '' : '<p class="attr">A written prayer to help you pray. It is not Scripture; the verses are.</p>'}</div>`, { foot });
+  openSheet(p.title, `<div class="prayer"><p class="pintro"></p><div class="ptext" id="pText"></div><div id="pGuide"></div>${p.refs ? '<h4 class="pv">Scripture to stand on</h4><div id="pRefs"></div>' : ''}${p.scripture ? (p.guide ? '<p class="attr">The guide is written to help you pray. It is not Scripture; the verses are.</p>' : '') : '<p class="attr">A written prayer to help you pray. It is not Scripture; the verses are.</p>'}</div>`, { foot });
+  if (p.guide){ const g = $('#pGuide'); p.guide.forEach(([h, t]) => { const hh = document.createElement('h4'); hh.className = 'pv'; hh.textContent = h; const pp = document.createElement('p'); pp.className = 'pguide'; pp.textContent = t; g.append(hh, pp) }) }
   $('#sheetBody .pintro').textContent = p.intro || '';
   const box = $('#pText');
   let shareText = '';
@@ -2198,6 +2267,8 @@ async function openPrayer(id){
     shareText = `${parts.join(' ')}\n— ${bookName(bi)} ${c}:${a}-${z} (${ver.abbr})`;
   } else {
     box.textContent = p.text; shareText = `${p.title}\n\n${p.text}`;
+  }
+  if (p.refs){
     const rb = $('#pRefs');
     for (const code of p.refs){
       const r = refIdx(code), row = document.createElement('div'); row.className = 'pverse';
@@ -2754,7 +2825,7 @@ function bindBadgeGrid(){
 }
 
 /* ---------- Your progress + backup / restore ---------- */
-const BACKUP_KEYS = ['selah.theme', 'selah.hl', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
+const BACKUP_KEYS = ['selah.theme', 'selah.praise', 'selah.hl', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
 // streak calendar: orange = goal reached, blue = saved by a Shield of Faith, pale = read but goal not reached
 let calOffset = 0;
 function calendarHTML(){

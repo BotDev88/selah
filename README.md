@@ -245,3 +245,10 @@ Readers can sign in with their YouVersion account to keep their progress safe an
 - Friends see only first name, picture, streak and this week's XP. Weekly XP is sent with sync. New badge: **Fellowship** (add a friend).
 - Worker routes: `GET /friends`, `POST /friends/add`, `POST /friends/remove`. KV keys: `p:` (league profile) and `fc:` (friend code → user). **Delete my synced data** also removes the league profile and takes you out of your friends' lists.
 - Storage writes: a reader who uses the league adds about one write per sync. On Cloudflare's free plan (1,000 writes a day), plan on roughly 100–200 active daily readers before moving to Workers Paid.
+
+## Pray tab additions
+- **House cleansing prayer** (Protection): an English translation of an Afrikaans prayer, with its verses (Luke 10:19, Ephesians 6:12, Revelation 12:11, Psalm 91:11, Psalm 34:7, Isaiah 54:17). [names] marks where to speak names.
+- **Names of God:** 22 names with the Hebrew, the meaning, when to call on that name, and the verse it comes from (from the Bible data), plus **Read the chapter**. Edit them in `prayers.js` (`SELAH_NAMES`).
+- **The prayer of Jabez** (Prayers from Scripture): 1 Chronicles 4:9–10 from the Bible data, plus a written guide (Who was Jabez, What he asked for, Why pray it today, How to pray it). **Praying like Jabez today** is a personal written prayer based on it.
+- **Glory to God:** your own "Glory to God for…" list (`selah.praise`, in backups and sync), where answered prayers show up automatically, with share buttons, a **prayer of praise**, and **Praise from Scripture** verses (`SELAH_PRAISE`).
+- Written prayers, guides and name meanings are labelled as not Scripture; every verse comes from the Bible data.
