@@ -177,3 +177,8 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - **XP:** +2 for each right answer and +5 for a perfect score, once per chapter per day. Retakes are just for fun.
 - Very short chapters (fewer than 4 verses of 6+ words) don't get a quiz.
 - New badges: **Quiz Whiz** (finish a quiz) and **Scholar** (10 perfect scores), so there are now 26 badges.
+
+## Listen mode
+- Every chapter has a **Listen** bar at the top. Your phone's own voice reads the chapter aloud, verse by verse, in the version you're reading. It works offline with the built-in KJV and costs nothing.
+- It starts from the verse you opened the chapter from (or verse 1), highlights the verse being read and scrolls along. Use **Pause/Resume**, **previous/next verse**, and **speed** (0.8×, 1×, 1.2×, 1.5×, remembered in `selah.speed`).
+- Reading stops when you close the chapter or open another sheet. On iPhone, speech may stop when the screen locks.
