@@ -503,3 +503,72 @@ Bless this food, and help me to always hunger for You more than anything else.
 In Jesus' name, Amen.`,
     refs:['PSA.34.8', 'MAT.5.6', 'PHP.4.6', '1TH.5.18'] },
 );
+
+/* ---------- Feasts of the Lord (Leviticus 23). Plain-word summaries; every verse is loaded from the Bible, never typed here.
+   Dates are worked out in the app from the Hebrew calendar on the phone. kind: how to find the date. ---------- */
+self.SELAH_FEASTS = {
+  intro: [
+    'God gave Israel set times to stop, gather and remember what He had done. Leviticus 23 calls them the feasts of the Lord.',
+    'The New Testament does not add a separate list of holidays. Jesus and the first believers kept these feasts, and they show their full meaning in His life, death and resurrection and in the pouring out of the Holy Spirit.',
+    'The Bible’s calendar follows the moon and the sun. Each day begins at sundown, and each month begins with the new moon, so the dates move on our calendar every year. A feast starts at sundown the evening before its first full day.',
+    'Keeping these days is a choice, not a rule for salvation. Paul says no one should judge you about festivals: they are a shadow, and Christ is the reality (Colossians 2:16–17). Many believers find them a rich way to remember what Jesus has done.'
+  ],
+  introRefs: ['LEV.23.2', 'COL.2.16', 'COL.2.17'],
+  sabbath: {
+    name: 'The weekly Sabbath', he: 'שבת', heName: 'Shabbat', col: '#5C6B82',
+    when: 'Every week, from Friday sundown to Saturday sundown',
+    ot: 'A day of rest, remembering that God rested after creation and that He set His people free from slavery in Egypt.',
+    nt: 'Jesus went to the synagogue on the Sabbath as His custom and taught there. He called Himself Lord over the Sabbath, and He healed people on it.',
+    today: ['Put aside your normal work and shopping from Friday sundown to Saturday sundown.', 'Share a Friday evening meal with family or friends, read Scripture and pray together.', 'Rest, enjoy God’s creation, and gather with other believers to worship.'],
+    refs: ['GEN.2.2', 'EXO.20.8', 'DEU.5.15', 'LUK.4.16', 'MRK.2.28']
+  },
+  feasts: [
+    { id:'passover', short:'Passover', name:'Passover', he:'פסח', heName:'Pesach', col:'#E5484D', hdate:'14 Nisan', kind:{ m:'Nisan', d:14, evening:true },
+      ot: 'In Egypt, the blood of a lamb on the doorposts meant the Lord passed over that house and spared the firstborn. That night God set Israel free.',
+      nt: 'Jesus ate the Last Supper with His disciples at Passover and gave the bread and cup a new meaning. Paul calls Christ our Passover lamb, sacrificed for us.',
+      today: ['Hold a Passover meal (a Seder) at sundown with unleavened bread (matzah), bitter herbs, and wine or grape juice.', 'Read the Exodus story in Exodus 12 side by side with the Last Supper in Luke 22 and 1 Corinthians 11.', 'Take time to thank Jesus, the Lamb of God, for His blood that sets you free.'],
+      refs: ['EXO.12.13', 'LEV.23.5', 'LUK.22.15', '1CO.5.7', 'JHN.1.29'] },
+    { id:'unleavened', short:'Unleavened Bread', name:'Feast of Unleavened Bread', he:'חג המצות', heName:'Chag HaMatzot', col:'#FF9F1A', hdate:'15–21 Nisan (7 days)', kind:{ m:'Nisan', d:15, days:7 },
+      ot: 'For seven days Israel ate bread made without yeast, remembering how they left Egypt in a hurry, with no time for the dough to rise.',
+      nt: 'Paul uses yeast as a picture of sin. He urges believers to keep the feast with sincerity and truth, not with malice and wickedness.',
+      today: ['Before the feast, clear yeast and leavened bread out of your home (Exodus 12:19).', 'Eat unleavened bread for the seven days.', 'Use the week to ask God to show you sin to put away, and live in sincerity and truth.'],
+      refs: ['LEV.23.6', 'EXO.12.19', '1CO.5.8'] },
+    { id:'firstfruits', short:'Firstfruits', name:'Feast of Firstfruits', he:'יום הבכורים', heName:'Yom HaBikkurim', col:'#5DBB2E', hdate:'The day after the Sabbath during Unleavened Bread (a Sunday)', kind:{ firstfruits:true },
+      ot: 'The first sheaf of the spring barley harvest was waved before the Lord, thanking Him and trusting Him for the rest of the harvest.',
+      nt: 'Jesus rose from the dead on the Sunday of Passover week. Paul calls Him the firstfruits of those who have died: His resurrection is the promise of ours.',
+      today: ['Gather with other believers to celebrate that Jesus is risen.', 'Read 1 Corinthians 15 together.', 'Give God the first and best of something: your time, your money or your day.'],
+      refs: ['LEV.23.10', 'LEV.23.11', '1CO.15.20', '1CO.15.23'],
+      extra: 'easter' },
+    { id:'pentecost', short:'Pentecost', name:'Feast of Weeks (Pentecost)', he:'שבועות', heName:'Shavuot', col:'#2E8BFF', hdate:'6 Sivan, 50 days after Firstfruits', kind:{ m:'Sivan', d:6 },
+      ot: 'Seven weeks after Firstfruits, two loaves of bread from the wheat harvest were offered to God. Jewish tradition also links this day to God giving the Law at Mount Sinai.',
+      nt: 'On this very feast the Holy Spirit was poured out on the believers in Jerusalem. Later Paul hurried to be in Jerusalem for it.',
+      today: ['Read Acts 2 and thank God for the gift of the Holy Spirit.', 'Pray to be filled with the Spirit and led by Him.', 'Share a meal of thanks for all God provides, spiritually and physically.'],
+      refs: ['LEV.23.16', 'LEV.23.17', 'ACT.2.1', 'ACT.2.4', 'ACT.20.16'],
+      extra: 'pentecost' },
+    { id:'trumpets', short:'Trumpets', name:'Feast of Trumpets', he:'יום תרועה', heName:'Yom Teruah', col:'#8E7CFF', hdate:'1 Tishri', kind:{ m:'Tishri', d:1 },
+      ot: 'A day of rest and a holy gathering, announced with loud trumpet blasts.',
+      nt: 'Many believers connect it with the trumpet call that will announce Christ’s return and the resurrection of the dead.',
+      today: ['Pause your normal work for a day of prayer and reading Scripture.', 'Blow a shofar (ram’s horn) if you have one.', 'Ask God to keep you ready and watching for Jesus’ return.'],
+      refs: ['LEV.23.24', '1TH.4.16', '1CO.15.52'] },
+    { id:'atonement', short:'Day of Atonement', name:'Day of Atonement', he:'יום הכפורים', heName:'Yom Kippur', col:'#6450DB', hdate:'10 Tishri', kind:{ m:'Tishri', d:10 },
+      ot: 'The most solemn day of the year: a day of fasting and repentance, when the high priest entered the Most Holy Place to make atonement for the people.',
+      nt: 'Hebrews explains that Jesus entered heaven itself once for all, with His own blood, and won eternal redemption. Acts mentions the Fast as a time of year.',
+      today: ['Fast from sundown to sundown, as your health allows. You can track it under Fasting in the Pray tab.', 'Spend the day in prayer, honest self-examination and repentance.', 'Read Hebrews 9 and 10 and thank Jesus that He paid for your sin once for all.'],
+      refs: ['LEV.23.27', 'LEV.16.30', 'HEB.9.12', 'HEB.10.10', 'ACT.27.9'],
+      fastNote: true },
+    { id:'tabernacles', short:'Tabernacles', name:'Feast of Tabernacles', he:'סוכות', heName:'Sukkot', col:'#3CCB9A', hdate:'15–21 Tishri, then the Eighth Day on 22 Tishri', kind:{ m:'Tishri', d:15, days:8 },
+      ot: 'For seven days Israel lived in shelters made of branches, remembering how God sheltered them in the wilderness. A holy gathering followed on the eighth day. It is a feast of great joy.',
+      nt: 'Jesus went up to Jerusalem for this feast and taught in the temple. On the last, great day He invited anyone who is thirsty to come to Him and drink.',
+      today: ['Build a simple shelter (a sukkah) in your garden or on a patio and decorate it with branches and fruit.', 'Eat your meals in it during the week, remembering God’s protection and provision.', 'Gather with family or believers to worship with joy, especially on the first and eighth days.'],
+      refs: ['LEV.23.42', 'LEV.23.36', 'JHN.7.2', 'JHN.7.37'] }
+  ],
+  extras: [
+    { id:'purim', short:'Purim', name:'Purim', he:'פורים', heName:'Purim', col:'#E85DA0', hdate:'14 Adar', kind:{ m:'Adar', d:14 },
+      ot: 'Remembers how God saved the Jewish people from Haman’s plot through Queen Esther and Mordecai. Days of feasting, joy, and gifts to friends and the poor.',
+      refs: ['EST.9.22'] },
+    { id:'hanukkah', short:'Hanukkah', name:'Feast of Dedication (Hanukkah)', he:'חנוכה', heName:'Hanukkah', col:'#1F78D6', hdate:'25 Kislev (8 days)', kind:{ m:'Kislev', d:25, days:8 },
+      ot: 'Remembers when the temple in Jerusalem was cleansed and dedicated again, after it was defiled, about 160 years before Jesus was born.',
+      nt: 'Jesus was in the temple courts in Jerusalem at the Feast of Dedication, in winter.',
+      refs: ['JHN.10.22', 'JHN.10.23'] }
+  ]
+};

@@ -200,6 +200,13 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - The facts are short summaries in plain words, not Bible quotes. The Bible text itself is always read in your Bible version.
 - XP: +5 per lesson and +15 for the final test, once a day. Progress is kept in `selah.people` (included in backups). New badge: **Cloud of Witnesses** (pass the final test).
 
+## Feasts of the Lord (Learn → Courses)
+- An introduction (Leviticus 23, days starting at sundown, and the freedom in Colossians 2:16–17), the weekly Sabbath, the seven feasts (Passover, Unleavened Bread, Firstfruits, Weeks/Pentecost, Trumpets, Day of Atonement, Tabernacles), plus Purim and the Feast of Dedication (Hanukkah).
+- Each card shows the Hebrew name, the Bible date and this year's dates, followed by "In the Old Testament", "Fulfilled in Jesus" and "Celebrate it today" sections. Verse chips load the verse in the reader's Bible version, with a button to read the chapter. Firstfruits also shows the Easter date, and Pentecost shows Pentecost Sunday. The Day of Atonement links to Fasting.
+- **Dates are never typed in.** They're worked out on the phone from the Hebrew calendar built into the browser (`Intl`, `en-u-ca-hebrew`), so they stay right every year. Firstfruits is the Sunday during Unleavened Bread; Easter uses the standard Western formula. If a phone can't do Hebrew dates, the screen shows only the Bible dates.
+- The Learn row and Pax show the feast that's on now or coming next, for example "Hanukkah is on now, day 7 of 8" or "Next: Passover, in 131 days".
+- Content lives in `SELAH_FEASTS` in `prayers.js`. The explanations are plain-word summaries; all 40 verse references were checked against the KJV. No new saved data and no XP.
+
 ## Sign in with YouVersion (optional) and sync
 Readers can sign in with their YouVersion account to keep their progress safe and the same on all their devices. It's optional: the app opens straight into the feed, and the button sits on **Your progress**.
 
