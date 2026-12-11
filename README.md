@@ -125,6 +125,18 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - On the **All** feed, roughly every 6th card is a short Bible video from the YouVersion Platform (the "Extra-Biblical content" licence). If the licence isn't active, the API sends back no videos and the feed simply shows verses.
 - A video plays silently when it's mostly on screen and pauses when you scroll away. Tap the speaker for sound.
 - **Read the passage** opens the linked chapter, and **YouVersion ↗** opens the video on bible.com.
-- Watching for 20 seconds (or most of a short video) counts like reading one verse, using the same sliding scale.
+- XP: **+2** for watching 20 seconds (or most of a short video), and **+10** for finishing it. Each pays once per video per day.
 - iPhones play the streams natively. Other phones use `hls.light.min.js` (hls.js, Apache-2.0 licence), which only loads when needed. If a video can't play, the card shows a "Watch on YouVersion" button.
 - The Worker must allow video requests: use the latest `worker.js` (it allows `/v1/videos`).
+
+## Your progress, backup and restore
+- Tap the **⚡ XP number** at the top to see your progress: XP, streak, best streak, goal days, verses mastered and prayers answered.
+- **Back up now** gives a short code like `PAX-7K3QM`, kept for 30 days on your Cloudflare Worker (in the same `selah-subs` storage). With no internet, it gives a long code you can copy instead. The long code never expires.
+- **Restore** (on a new phone or after reinstalling): type the code. It replaces that phone's XP, streak, plans, saved verses, Learn verses, Books course, prayer list and version choice. Reminder times aren't included, so set them again on the new phone.
+- The Worker needs the latest `worker.js` for short codes. Long codes work without it.
+
+## Shield of Faith
+- On **Your progress** (tap the ⚡ XP number), buy a shield for **50 XP**. You can hold 2.
+- When you miss days, each shield covers one missed day. If you have enough, the devil is blocked: a blue screen shows Ephesians 6:16, your streak survives, and no XP is taken.
+- Not enough shields to cover every missed day? The devil steals as usual, and you keep your shields.
+- A small shield next to the streak flame shows how many you have. To preview the blocked screen, add `#shield` to the end of the app's address.

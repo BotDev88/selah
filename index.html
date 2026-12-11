@@ -79,7 +79,7 @@ svg{display:block}
 </style>
 <header class="stats">
   <button class="verchip" id="verChip" aria-label="Bible version">KJV</button>
-  <button class="stat fire" id="statFire" aria-label="Day streak"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 3.5 5.5 6 5.5 11.2A5.5 5.5 0 0 1 12 18.7a5.5 5.5 0 0 1-5.5-5.5c0-2.2 1-3.6 2.2-4.8.3 1.6 1 2.6 2 3.1C10.300 8.400 10.800 5.200 12 2z"/><path fill="#fff" opacity=".55" d="M12 11.5c.6 1.6 2.3 2.4 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1 .5-1.6 1-2.1.1.6.4 1 .8 1.2-.2-1.2.1-2.3.5-3.3z"/></svg><span id="streakN">0</span></button>
+  <button class="stat fire" id="statFire" aria-label="Day streak"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 3.5 5.5 6 5.5 11.2A5.5 5.5 0 0 1 12 18.7a5.5 5.5 0 0 1-5.5-5.5c0-2.2 1-3.6 2.2-4.8.3 1.6 1 2.6 2 3.1C10.300 8.400 10.800 5.200 12 2z"/><path fill="#fff" opacity=".55" d="M12 11.5c.6 1.6 2.3 2.4 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1 .5-1.6 1-2.1.1.6.4 1 .8 1.2-.2-1.2.1-2.3.5-3.3z"/></svg><span id="streakN">0</span><span class="shd" id="shieldN" hidden></span></button>
   <button class="stat xp" id="statXp" aria-label="Total XP"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg><span id="xpN">0</span></button>
   <button class="goal" id="goalRing" aria-label="Daily goal"><svg viewBox="0 0 38 38"><circle cx="19" cy="19" r="15" fill="none" stroke="#E4E9F1" stroke-width="5"/><circle id="goalArc" cx="19" cy="19" r="15" fill="none" stroke="var(--green)" stroke-width="5" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25"/></svg><span id="goalPct">0%</span></button>
 </header>
@@ -253,6 +253,18 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .pv{font-size:16px;font-weight:900;margin:22px 0 8px}
 .pverse{border-left:4px solid var(--gold);padding:4px 0 4px 12px;margin-bottom:12px}
 .pverse p{font-size:16px;line-height:1.55;font-weight:700;margin:0}.pverse small{color:var(--blue);font-weight:900;font-size:12px}
+.shd{display:inline-flex;align-items:center;margin-left:2px}.shd svg{width:18px;height:20px}.shd i{font-style:normal;font-size:11px;color:var(--blue);margin-left:1px}
+.shop{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid #A9CDFF;background:#EAF3FF;border-radius:18px;box-shadow:0 4px 0 #A9CDFF}
+.shop .shico svg{width:46px;height:52px;display:block}.shop .tx{flex:1}.shop .t{font-size:17px;font-weight:900}.shop .d{font-size:13px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.4}
+.devil.blocked{background:radial-gradient(120% 80% at 50% 30%,#1F4E8C,#0B1E3A)}
+.devil.blocked h2{color:#8FD0FF}
+.devil.blocked .imp svg:first-child{animation:bonk 1.4s ease-in-out 1.1s both}
+.shieldfx{position:absolute;left:-14%;top:22%;width:58%;animation:raise .6s cubic-bezier(.2,1.4,.4,1) .9s both;filter:drop-shadow(0 6px 0 #0006)}
+.shieldfx svg{width:100%;height:auto}
+@keyframes raise{from{transform:scale(0) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes bonk{30%{transform:translateX(24px) rotate(10deg)}100%{transform:translateX(130px) rotate(25deg);opacity:.25}}
+.bkcode{font-size:34px;font-weight:900;letter-spacing:.08em;text-align:center;color:var(--blue);background:#EAF3FF;border:2px dashed #A9CDFF;border-radius:18px;padding:16px;margin:14px 0 6px;user-select:all}
+.bklong{width:100%;min-height:90px;font:12px/1.4 ui-monospace,monospace;border:2px solid var(--line);border-radius:12px;padding:8px;margin:10px 0;word-break:break-all}
 .back{color:var(--blue);font-weight:900;font-size:16px;padding:6px 0;margin-bottom:6px}
 .booklist{padding-left:2.2em;font-size:19px;font-weight:800;line-height:1.8}
 .booklist li::marker{color:var(--muted);font-weight:900}
@@ -326,7 +338,7 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .celebrate h2{font-size:32px;font-weight:900;color:var(--gold);line-height:1.1}
 .celebrate p{color:var(--muted);font-size:17px;max-width:340px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:400px;margin:8px 0 14px}
-.tile{border:2px solid var(--t);border-radius:16px;overflow:hidden}
+.tile{border:2px solid var(--t);border-radius:16px;overflow:hidden;text-align:center}
 .tile b{display:block;background:var(--t);color:#fff;font-size:11px;font-weight:900;padding:5px;letter-spacing:.06em;text-transform:uppercase}
 .tile span{display:block;padding:10px 4px;font-size:22px;font-weight:900;color:var(--t)}
 .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
@@ -438,6 +450,8 @@ const DEVIL_SVG = `<svg viewBox="0 0 170 160" aria-hidden="true"><ellipse cx="82
   <path d="M62 66c10 12 28 12 38-2" fill="#5C1420" stroke="#5C1420" stroke-width="3" stroke-linejoin="round"/>
   <path d="M68 68l4 6 4-5 4 5 4-5 4 5 4-7" fill="#fff"/>
   <circle cx="56" cy="62" r="4" fill="#FF8C9A"/><circle cx="104" cy="62" r="4" fill="#FF8C9A"/></svg>`;
+const SHIELD_SVG = '<svg viewBox="0 0 64 72" aria-hidden="true"><path d="M32 2 6 12v20c0 17 11 31 26 38 15-7 26-21 26-38V12z" fill="#2E8BFF" stroke="#1B67C7" stroke-width="4" stroke-linejoin="round"/><path d="M32 9 12 16.5V32c0 13.5 8.4 24.7 20 30.6 11.6-5.9 20-17.1 20-30.6V16.5z" fill="#5BB3FF"/><path d="M32 18v36M20 31h24" stroke="#FFD24D" stroke-width="7" stroke-linecap="round"/></svg>';
+const SHIELD_COST = 50, SHIELD_MAX = 2;
 const ICON = {
   play:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.9l10-6.5a1 1 0 0 0 0-1.7l-10-6.5A1 1 0 0 0 8 5.5z"/></svg>',
   mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>',
@@ -480,7 +494,7 @@ const memo = new Map();   // in-session only; Bible text is never stored permane
 const FRAC = { 2:'½', 4:'¼', 8:'⅛' };
 const cardXP = x => x >= 1 ? fmtXP(x) : (FRAC[Math.round(1 / x)] || '1/' + Math.round(1 / x));   // one card's XP, shown as a fraction
 const fmtXP = n => { const r = Math.round(n * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1) };
-const goalMet = d => (prog.days[d] || 0) >= DAILY_GOAL;   // a streak day = daily goal reached
+const goalMet = d => (prog.days[d] || 0) >= DAILY_GOAL || (prog.shielded || []).includes(d);   // a streak day = goal reached, or protected by a Shield of Faith
 function streak(){
   let d = today(), n = 0;
   if (!goalMet(d)) d = addDays(d, -1);
@@ -490,6 +504,7 @@ function streak(){
 function paintStats(){
   const s = streak(), t = prog.days[today()] || 0, pct = Math.min(1, t / DAILY_GOAL);
   $('#streakN').textContent = s; $('#statFire').classList.toggle('cold', !goalMet(today()));
+  const sh = prog.shields || 0, se = $('#shieldN'); se.hidden = !sh; se.innerHTML = sh ? SHIELD_SVG + (sh > 1 ? '<i>' + sh + '</i>' : '') : '';
   $('#xpN').textContent = fmtXP(prog.total);
   $('#goalArc').style.strokeDashoffset = (94.25 * (1 - pct)).toFixed(2);
   $('#goalPct').textContent = pct >= 1 ? '✓' : Math.round(pct * 100) + '%';
@@ -509,9 +524,16 @@ function addXP(n){
 function lastActive(){ return Object.keys(prog.days).filter(d => d < today() && goalMet(d)).sort().pop() }
 function checkDevil(){
   if (location.hash === '#devil') return showDevil({ streak:7, xp:20, missed:2, demo:true });
+  if (location.hash === '#shield') return showBlocked({ streak:7, used:1, left:1, demo:true });
   if (prog.stolen && prog.stolen.day !== today()) { prog.stolen = null; store.set('selah.xp', prog) }   // not won back in time
   const la = lastActive(); if (!la || goalMet(today()) || prog.devilDay === today()) return;
   const missed = dayDiff(la, today()) - 1; if (missed < 1) return;
+  if ((prog.shields || 0) >= missed){                       // enough shields: the devil is blocked, the streak survives
+    const dates = Array.from({ length:missed }, (_, i) => addDays(la, i + 1));
+    prog.shields -= missed; prog.shielded = [...(prog.shielded || []), ...dates].slice(-120); prog.devilDay = today();
+    store.set('selah.xp', prog); paintStats();
+    return showBlocked({ streak:streak(), used:missed, left:prog.shields });
+  }
   let lost = 0, d = la; while (goalMet(d)){ lost++; d = addDays(d, -1) }
   const take = Math.min(prog.total, 10 * missed, 50);
   prog.total -= take; prog.devilDay = today(); prog.stolen = take ? { xp:take, day:today() } : null;
@@ -519,6 +541,7 @@ function checkDevil(){
   showDevil({ streak:lost, xp:take, missed });
 }
 function showDevil(o){
+  $('#devil').classList.remove('blocked'); $('#devGo').textContent = 'Resist him — win it back';
   $('#devImp').innerHTML = DEVIL_SVG;
   $('#devLoot').innerHTML = `<span style="color:#FFB21A">${$('#statFire svg').outerHTML}${o.streak}</span><span style="color:#7DB8FF">${$('#statXp svg').outerHTML}${o.xp}</span>`;
   $('#devTitle').textContent = o.streak ? `The devil stole your ${o.streak}-day streak!` : 'The devil came sneaking in!';
@@ -529,11 +552,27 @@ function showDevil(o){
   $('#devRef').textContent = 'James 4:7 · KJV';
   $('#devDemo').hidden = !o.demo;
   $('#devil').classList.add('show'); $('#devGo').focus();
+  if (!o.demo && !(prog.shields > 0)) setTimeout(() => toast('Tip: a Shield of Faith blocks him next time'), 2500);
+}
+function showBlocked(o){
+  $('#devil').classList.add('blocked');
+  $('#devImp').innerHTML = DEVIL_SVG + `<div class="shieldfx">${SHIELD_SVG}</div>`;
+  $('#devLoot').innerHTML = '';
+  $('#devTitle').textContent = 'Your Shield of Faith blocked the devil!';
+  $('#devMsg').textContent = `You missed ${o.used} day${o.used === 1 ? '' : 's'}, but your shield stopped him. Your ${o.streak}-day streak is safe.`;
+  $('#devTiles').innerHTML = [['Streak', o.streak + 'd', '#FF9F1A'], ['Shields used', o.used, '#2E8BFF'], ['Shields left', o.left, 'var(--green)']]
+    .map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('');
+  $('#devVerse').textContent = kjvText([48, 5, 15]);         // Ephesians 6:16, straight from the Bible text
+  $('#devRef').textContent = 'Ephesians 6:16 · KJV';
+  $('#devDemo').hidden = !o.demo;
+  $('#devGo').textContent = 'Praise God!';
+  $('#devil').classList.add('show'); $('#devGo').focus();
 }
 $('#devGo').onclick = () => {
+  const blocked = $('#devil').classList.contains('blocked');
   $('#devil').classList.remove('show');
-  if (location.hash === '#devil') history.replaceState(null, '', location.pathname + location.search);
-  tab('feed'); toast(`Earn ${DAILY_GOAL} XP today to win it back`);
+  if (/^#(devil|shield)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+  tab('feed'); toast(blocked ? 'Keep it going today!' : `Earn ${DAILY_GOAL} XP today to win it back`);
 };
 function winBack(){
   const xp = prog.stolen.xp; prog.total += xp; prog.stolen = null; store.set('selah.xp', prog); paintStats();
@@ -545,7 +584,7 @@ function winBack(){
   confetti(); $('#celebrate').classList.add('show');
 }
 $('#statFire').onclick = () => toast(`${streak()}-day streak. Reach ${DAILY_GOAL} XP a day to keep it.`);
-$('#statXp').onclick = () => toast(`${prog.total} XP total`);
+$('#statXp').onclick = () => openProgress();
 $('#goalRing').onclick = showGoal;
 
 /* ---------- data ---------- */
@@ -741,6 +780,14 @@ async function loadVideos(){
   })();
   return vids.loading;
 }
+const XP_VIDEO_WATCH = 2, XP_VIDEO_FINISH = 10;
+function videoXP(el, key, kind, xp){
+  const d = today(); prog.vdx = prog.vdx && prog.vdx.day === d ? prog.vdx : { day:d, watched:[], finished:[] };
+  if (prog.vdx[kind].includes(key)) return;
+  prog.vdx[kind].push(key); addXP(xp);
+  const f = document.createElement('div'); f.className = 'xpfly'; f.textContent = `+${xp} XP`; el.appendChild(f); setTimeout(() => f.remove(), 1000);
+  if (kind === 'finished') toast(`Video finished +${xp} XP`);
+}
 function nextVideo(){ if (vids.queue.length < 3) loadVideos(); return vids.queue.shift() }
 
 // choose something this phone can play: mp4/webm first, then HLS (native on iPhone, hls.js elsewhere)
@@ -788,8 +835,10 @@ function videoCard(v){
   el.querySelector('.vplay').onclick = () => { video.paused ? el._play() : el._pause() };
   video.onclick = () => { video.paused ? el._play() : el._pause() };
   el.querySelector('.vsound').onclick = () => { video.muted = !video.muted; el.querySelector('.vsound').innerHTML = video.muted ? ICON.mute : ICON.sound; if (video.paused) el._play() };
-  // XP: counts like one verse once watched for 20 seconds (or most of a short video)
-  video.ontimeupdate = () => { if (!el._counted && video.currentTime >= Math.min(20, (v.runtime || 40) * .6)) verseXP(el) };
+  // XP: +2 for watching 20 seconds (or most of a short video), +10 for finishing it; each once per video per day
+  const vkey = (v.share_url || v.title || v.id || '').slice(0, 120);
+  video.ontimeupdate = () => { if (!el._watched && video.currentTime >= Math.min(20, (v.runtime || 40) * .6)){ el._watched = true; videoXP(el, vkey, 'watched', XP_VIDEO_WATCH) } };
+  video.onended = () => { el.classList.remove('playing'); videoXP(el, vkey, 'finished', XP_VIDEO_FINISH) };
   video.onerror = () => { if (!el.classList.contains('noplay')) fail() };
   vidSeen.observe(el);
   return el;
@@ -1587,6 +1636,96 @@ function bookFinish(){
   if (BK.unit === 'final' && BK.right >= 8) confetti();
 }
 
+/* ---------- Your progress + backup / restore ---------- */
+const BACKUP_KEYS = ['selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
+function bestStreak(){
+  const ds = Object.keys(prog.days).filter(goalMet).sort(); let best = 0, run = 0, prev = null;
+  for (const d of ds){ run = prev && dayDiff(prev, d) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d }
+  return best;
+}
+function openProgress(){
+  const daysRead = Object.keys(prog.days).filter(goalMet).length;
+  const tiles = [['XP', fmtXP(prog.total), 'var(--blue)'], ['Streak', streak() + 'd', '#FF9F1A'], ['Best', bestStreak() + 'd', 'var(--gold)'],
+    ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
+  openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
+    <div class="shop"><div class="shico">${SHIELD_SVG}</div><div class="tx"><div class="t">Shield of Faith</div>
+      <div class="d">Blocks the devil for one missed day, so your streak survives. You have <b id="shCount">${prog.shields || 0}</b> of ${SHIELD_MAX}.</div></div>
+      <button class="btn small" id="shBuy">${SHIELD_COST} XP</button></div>
+    <h4 class="pv" style="margin-top:22px">Back up your progress</h4>
+    <p class="rnote" style="margin:0 0 10px">Get a code that brings your streak, XP, plans, saved verses, Learn verses and prayer list back on a new phone or after reinstalling.</p>
+    <button class="btn wide" id="bkSave">Back up now</button><div id="bkOut"></div>
+    <h4 class="pv">Restore from a code</h4>
+    <div class="addp"><input id="bkIn" placeholder="PAX-XXXXX or a long code" autocapitalize="characters" autocomplete="off" aria-label="Backup code"><button class="btn small" id="bkLoad">Restore</button></div>
+    <p class="rnote" id="bkMsg"></p>`);
+  const sb = $('#shBuy'), canBuy = () => (prog.shields || 0) < SHIELD_MAX && prog.total >= SHIELD_COST;
+  const paintShop = () => { $('#shCount').textContent = prog.shields || 0; sb.disabled = !canBuy(); sb.style.opacity = canBuy() ? '' : '.5';
+    sb.textContent = (prog.shields || 0) >= SHIELD_MAX ? 'Full' : SHIELD_COST + ' XP' };
+  paintShop();
+  sb.onclick = () => {
+    if (!canBuy()) return toast((prog.shields || 0) >= SHIELD_MAX ? `You can hold ${SHIELD_MAX} shields` : `You need ${SHIELD_COST} XP`);
+    prog.total -= SHIELD_COST; prog.shields = (prog.shields || 0) + 1; store.set('selah.xp', prog); paintStats(); openProgress();
+    toast('Shield of Faith ready! The devil can\'t touch your next missed day');
+  };
+  $('#bkSave').onclick = backupNow;
+  $('#bkLoad').onclick = restoreNow;
+}
+// long code that works without internet: compressed + base64
+async function packLocal(json){
+  const bytes = new TextEncoder().encode(json);
+  let out = bytes, tag = 'SELAH0:';
+  if ('CompressionStream' in window){ out = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()); tag = 'SELAH1:' }
+  let bin = ''; out.forEach(b => bin += String.fromCharCode(b));
+  return tag + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+async function unpackLocal(code){
+  const m = /^SELAH([01]):(.+)$/s.exec(code.trim()); if (!m) throw new Error('That code doesn\'t look right');
+  const b64 = m[2].replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/'), bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+  let bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  if (m[1] === '1') bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer());
+  return new TextDecoder().decode(bytes);
+}
+function collectBackup(){
+  const items = {}; BACKUP_KEYS.forEach(k => { try { const v = localStorage.getItem(k); if (v != null) items[k] = v } catch {} });
+  return JSON.stringify({ app:'selah', v:1, at:new Date().toISOString(), items });
+}
+async function backupNow(){
+  const btn = $('#bkSave'), out = $('#bkOut'), data = collectBackup();
+  btn.disabled = true; btn.textContent = 'Backing up…';
+  let html;
+  try {
+    if (!API) throw new Error('offline');
+    const r = await fetch(API + '/backup/save', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ data }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || r.status);
+    html = `<div class="bkcode" id="bkCode"></div><p class="rnote">Write it down or screenshot it. It works for ${j.days} days.</p><button class="btn white small" id="bkCopy">Copy code</button>`;
+    out.innerHTML = html; $('#bkCode').textContent = j.code; out.dataset.code = j.code;
+  } catch {
+    const long = await packLocal(data);
+    out.innerHTML = `<p class="rnote">No internet, so here's a long code instead. Copy it somewhere safe, like a note or a WhatsApp message to yourself.</p><textarea class="bklong" readonly></textarea><button class="btn white small" id="bkCopy">Copy code</button>`;
+    out.querySelector('textarea').value = long; out.dataset.code = long;
+  }
+  btn.disabled = false; btn.textContent = 'Back up again';
+  $('#bkCopy').onclick = async () => { try { await navigator.clipboard.writeText(out.dataset.code); toast('Code copied') } catch { toast('Select the code and copy it') } };
+}
+async function restoreNow(){
+  const raw = $('#bkIn').value.trim(), msg = $('#bkMsg'); if (!raw) return;
+  const btn = $('#bkLoad');
+  if (!btn.dataset.sure){ btn.dataset.sure = 1; btn.textContent = 'Sure?'; msg.textContent = 'This replaces the progress on this phone with the backup. Tap again to continue.'; return }
+  btn.disabled = true; msg.textContent = 'Restoring…';
+  try {
+    let data;
+    if (/^SELAH[01]:/i.test(raw)) data = await unpackLocal(raw);
+    else {
+      if (!API) throw new Error('Short codes need internet');
+      const r = await fetch(API + '/backup/load', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ code:raw }) });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Could not restore'); data = j.data;
+    }
+    const b = JSON.parse(data); if (b.app !== 'selah' || !b.items) throw new Error('That isn\'t a Selah backup');
+    BACKUP_KEYS.forEach(k => { try { localStorage.removeItem(k) } catch {} });
+    Object.entries(b.items).forEach(([k, v]) => { if (BACKUP_KEYS.includes(k)) try { localStorage.setItem(k, v) } catch {} });
+    msg.textContent = 'Restored! Reopening Selah…'; setTimeout(() => location.reload(), 900);
+  } catch (e){ msg.textContent = e.message || 'Could not restore'; btn.disabled = false; btn.textContent = 'Restore'; delete btn.dataset.sure }
+}
+
 /* ---------- tabs ---------- */
 function tab(name){
   if (name === 'saved') return openSaved();
@@ -1651,7 +1790,7 @@ function hideSplash(ok){
     setTimeout(() => { $('#splash').remove(); if (ok) checkDevil() }, 450);
   }, Math.max(0, 1400 - (Date.now() - splashAt)));
 }
-addEventListener('hashchange', () => { if (location.hash === '#devil' && KJV) checkDevil() });
+addEventListener('hashchange', () => { if (/^#(devil|shield)$/.test(location.hash) && KJV) checkDevil() });
 load().then(() => hideSplash(true))
   .catch(() => { feed.innerHTML = '<div class="loading">Could not load the Bible text. Check your connection.</div>'; hideSplash(false) });
 }
