@@ -992,19 +992,23 @@ const closeSheet = () => { wrap.classList.remove('open'); reading = null; clearI
 $('#sheetBg').onclick = closeSheet; $('#sheetX').onclick = closeSheet;
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet() });
 
-// poetry lines use a hanging indent (first line pulled left); make sure no line starts left of the page margin
+// poetry lines can hang left (negative indents or margins); measure where the text really lands and pull any overhang back inside the margin
 function fixHang(wrap){
   if (!wrap) return;
   const run = () => {
-    const left = wrap.getBoundingClientRect().left;
+    if (!wrap.isConnected) return;
+    const left = wrap.getBoundingClientRect().left, r = document.createRange();
     wrap.querySelectorAll('*').forEach(el => {
-      const cs = getComputedStyle(el), ti = parseFloat(cs.textIndent) || 0;
-      if (ti >= 0 || cs.display === 'inline') return;
-      const start = el.getBoundingClientRect().left + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.paddingLeft) || 0) + ti;
-      if (start < left - 0.5) el.style.paddingLeft = ((parseFloat(cs.paddingLeft) || 0) + (left - start)) + 'px';
+      const cs = getComputedStyle(el); if (cs.display === 'inline' || cs.display === 'none') return;
+      r.selectNodeContents(el);
+      let min = Infinity; for (const q of r.getClientRects()) if (q.width > 0) min = Math.min(min, q.left);
+      if (min < left - 0.5) el.style.paddingLeft = ((parseFloat(cs.paddingLeft) || 0) + (left - min)) + 'px';
     });
   };
-  run(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  run(); setTimeout(run, 300);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+  const css = document.querySelector('link[href*="youversion.com/platform"]');
+  if (css && !css.sheet) css.addEventListener('load', run, { once:true });
 }
 function cleanHTML(html){
   const doc = new DOMParser().parseFromString(html, 'text/html');
