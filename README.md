@@ -56,9 +56,10 @@ apiBase: "https://selah-bible.yourname.workers.dev",
 
 ## XP, daily goal and streaks
 - **Daily goal: 20 XP.** Your streak only grows on days you reach it.
-- **Verses:** the card must stay on screen long enough to read: 3 to 8 seconds, depending on length. Fast swiping earns nothing. The first 10 verses a day give 1 XP each, the next 20 give ½, the next 40 give ¼, and so on. Scrolling never stops paying, but each stretch takes twice as long. 30 verses reach the daily goal on their own.
+- **Verses:** the card must stay on screen long enough to read: 3 to 8 seconds, depending on length. Fast swiping earns nothing. The first 20 verses a day give 1 XP each, the next 40 give ½, the next 80 give ¼, and so on.
 - **Chapters:** +10 XP. The button unlocks only after you scroll to the end and spend a fair reading time (20 to 90 seconds, depending on length). Each chapter pays once a day. Your plan chapter always counts, plus up to 3 other chapters a day. Undo and re-marking never pays twice.
-- In practice: 10 verses plus one chapter, or two chapters, or about 30 verses reaches the goal.
+- **Daily goal bonus:** +10 XP each time you reach the 20 XP goal.
+- In practice, 20 verses, two chapters, or any mix reaches the goal.
 - Tap the green ring at the top to see today's progress and the rules.
 
 ### The devil
@@ -141,3 +142,7 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - When you miss days, each shield covers one missed day. If you have enough, the devil is blocked: a blue screen shows Ephesians 6:16, your streak survives, and no XP is taken.
 - Not enough shields to cover every missed day? The devil steals as usual, and you keep your shields.
 - A small shield next to the streak flame shows how many you have. To preview the blocked screen, add `#shield` to the end of the app's address.
+
+## Streak milestones and Streak Repair
+- **Free Shield of Faith** at 7, 30, 100 and 365-day streaks, with a celebration. If you already hold 2 shields, you get +50 XP instead.
+- **Restore your streak:** if the devil steals your streak, you can buy it back on the **same day** for **100 XP**. Use the button on the devil screen, or on Your progress. The celebration shows Joel 2:25 from the Bible text.

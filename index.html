@@ -398,6 +398,7 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
   <div class="tiles" id="devTiles"></div>
   <div class="resist"><q id="devVerse"></q><small id="devRef"></small></div>
   <button class="btn gold wide" id="devGo" style="max-width:400px;margin-top:6px">Resist him — win it back</button>
+  <button class="btn white wide" id="devRepair" style="max-width:400px" hidden></button>
   <span class="demo" id="devDemo" hidden>Demo only: nothing was taken.</span>
 </div>
 <div class="install" id="install"><span id="installMsg">Add Selah to your home screen</span><button class="btn small" id="installGo">Install</button><button class="no" id="installNo" aria-label="Dismiss">✕</button></div>
@@ -413,7 +414,8 @@ const API = (CFG.apiBase || '').replace(/\/$/, '');
 const DEFAULT_ID = CFG.defaultBibleId || 316;          // 316 = TS2009 on YouVersion
 const PREFER = (CFG.preferredVersions || ['TS2009', 'WMB']).map(a => String(a).toUpperCase());   // first one your App Key has wins
 const DAILY_GOAL = 20, XP_VERSE = 1, XP_CHAPTER = 10;
-const VERSE_CAP = 10;        // cards per day at full XP; after that each stretch is twice as long and pays half (10 @1, 20 @0.5, 40 @0.25 …)
+const VERSE_CAP = 20;        // cards per day at full XP; after that each stretch is twice as long and pays half (20 @1, 40 @0.5, 80 @0.25 …)
+const GOAL_BONUS = 10, REPAIR_COST = 100, MILESTONES = [7, 30, 100, 365];
 const MIN_VERSE_XP = 1 / 64; // never smaller than this
 const FREE_CHAPTER_CAP = 3;  // max chapters outside plans that earn XP per day
 const USFM = 'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV'.split(' ');
@@ -524,9 +526,29 @@ function addXP(n){
   prog.total += n; prog.days[d] = before + n;
   const keep = Object.keys(prog.days).sort().slice(-400); prog.days = Object.fromEntries(keep.map(k => [k, prog.days[k]]));
   store.set('selah.xp', prog); paintStats();
-  if (before < DAILY_GOAL && before + n >= DAILY_GOAL) reportGoalDone();
-  if (prog.stolen && prog.stolen.day === d && before + n >= DAILY_GOAL) return winBack();
-  if (before < DAILY_GOAL && before + n >= DAILY_GOAL) toast(`Daily goal reached! ${streak()}-day streak`);
+  if (before < DAILY_GOAL && before + n >= DAILY_GOAL){
+    reportGoalDone();
+    prog.total += GOAL_BONUS; prog.days[d] += GOAL_BONUS; store.set('selah.xp', prog); paintStats();   // daily goal bonus
+    if (prog.stolen && prog.stolen.day === d) return winBack();
+    if (streakMilestone()) return;
+    toast(`Daily goal reached! +${GOAL_BONUS} bonus XP · ${streak()}-day streak`);
+  }
+}
+/* ---------- streak milestones: a free Shield of Faith at 7, 30, 100 and 365 days ---------- */
+function streakMilestone(){
+  const s = streak(); if (!MILESTONES.includes(s)) return false;
+  prog.ms = prog.ms || {}; if (prog.ms[s] === today()) return false;
+  prog.ms[s] = today();
+  const full = (prog.shields || 0) >= SHIELD_MAX;
+  if (full) prog.total += 50; else prog.shields = (prog.shields || 0) + 1;
+  store.set('selah.xp', prog); paintStats();
+  $('#celDove').innerHTML = `<div style="position:relative">${DOVE}<div style="position:absolute;right:-8%;bottom:4%;width:42%">${SHIELD_SVG}</div></div>`;
+  $('#celTitle').textContent = `${s}-day streak!`;
+  $('#celMsg').textContent = full ? `Amazing faithfulness! Your shields are full, so here's +50 XP instead.` : 'Amazing faithfulness! Here\'s a free Shield of Faith to protect your streak.';
+  $('#celTiles').innerHTML = [['Streak', s + 'd', '#FF9F1A'], ['Bonus', '+' + GOAL_BONUS + (full ? '+50' : ''), 'var(--gold)'], ['Shields', (prog.shields || 0) + '/' + SHIELD_MAX, 'var(--blue)']]
+    .map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('');
+  confetti(); $('#celebrate').classList.add('show');
+  return true;
 }
 /* ---------- the devil: steals your streak and XP when you skip days ---------- */
 function lastActive(){ return Object.keys(prog.days).filter(d => d < today() && goalMet(d)).sort().pop() }
@@ -545,6 +567,7 @@ function checkDevil(){
   let lost = 0, d = la; while (goalMet(d)){ lost++; d = addDays(d, -1) }
   const take = Math.min(prog.total, 10 * missed, 50);
   prog.total -= take; prog.devilDay = today(); prog.stolen = take ? { xp:take, day:today() } : null;
+  prog.repair = lost ? { day:today(), streak:lost, dates:Array.from({ length:missed }, (_, i) => addDays(la, i + 1)) } : null;
   store.set('selah.xp', prog); paintStats();
   showDevil({ streak:lost, xp:take, missed });
 }
@@ -559,11 +582,35 @@ function showDevil(o){
   $('#devVerse').textContent = kjvText([58, 3, 6]);          // James 4:7, straight from the Bible text
   $('#devRef').textContent = 'James 4:7 · KJV';
   $('#devDemo').hidden = !o.demo;
+  paintRepair($('#devRepair'), o.demo);
   $('#devil').classList.add('show'); $('#devGo').focus();
   if (!o.demo && !(prog.shields > 0)) setTimeout(() => toast('Tip: a Shield of Faith blocks him next time'), 2500);
 }
+function repairOpen(){ return !!(prog.repair && prog.repair.day === today()) }
+function paintRepair(btn, demo){
+  if (!btn) return;
+  if (demo){ btn.hidden = false; btn.textContent = `Restore my streak · ${REPAIR_COST} XP`; btn.disabled = true; return }
+  btn.hidden = !repairOpen(); if (btn.hidden) return;
+  const ok = prog.total >= REPAIR_COST;
+  btn.disabled = !ok; btn.style.opacity = ok ? '' : '.6';
+  btn.textContent = ok ? `Restore my streak · ${REPAIR_COST} XP` : `Restore needs ${REPAIR_COST} XP (you have ${fmtXP(prog.total)})`;
+  btn.onclick = () => repairStreak();
+}
+function repairStreak(){
+  if (!repairOpen() || prog.total < REPAIR_COST) return;
+  const r = prog.repair;
+  prog.total -= REPAIR_COST; prog.shielded = [...(prog.shielded || []), ...r.dates].slice(-120); prog.repair = null;
+  store.set('selah.xp', prog); paintStats();
+  $('#devil').classList.remove('show'); closeSheet();
+  $('#celDove').innerHTML = DOVE;
+  $('#celTitle').textContent = 'Streak restored!';
+  $('#celMsg').textContent = kjvText([28, 1, 24]) + ' (Joel 2:25, KJV)';     // straight from the Bible text
+  $('#celTiles').innerHTML = [['Streak', streak() + 'd', '#FF9F1A'], ['Cost', '−' + REPAIR_COST, 'var(--gold)'], ['XP left', fmtXP(prog.total), 'var(--blue)']]
+    .map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('');
+  confetti(); $('#celebrate').classList.add('show');
+}
 function showBlocked(o){
-  $('#devil').classList.add('blocked');
+  $('#devil').classList.add('blocked'); $('#devRepair').hidden = true;
   $('#devImp').innerHTML = DEVIL_SVG + `<div class="shieldfx">${SHIELD_SVG}</div>`;
   $('#devLoot').innerHTML = '';
   $('#devTitle').textContent = 'Your Shield of Faith blocked the devil!';
@@ -762,7 +809,7 @@ function goalNudge(after){
       ${plan ? `<button class="btn green wide" data-n="plan">Read today: ${esc(bookName(plan.s.def.b))} ${plan.s.def.from + plan.s.dayNum - 1} · +10</button>` : ''}
       ${st.r ? `<button class="btn ${plan ? 'white' : 'green'} wide" data-n="chap">Read ${esc(bookName(st.r[0]))} ${st.r[1] + 1} · +10</button>` : ''}
       <button class="btn white wide" data-n="learn">Practise a verse · +5</button>
-    </div><p style="color:var(--muted);margin-top:14px;font-size:13px">Or keep scrolling: about 20 more verses also reaches the goal.</p></div>`;
+    </div><p style="color:var(--muted);margin-top:14px;font-size:13px">Or keep scrolling: verses still count, just at ½ XP.</p></div>`;
   el.querySelector('[data-n=plan]')?.addEventListener('click', () => openChapter(plan.s.def.b, plan.s.def.from + plan.s.dayNum - 2, { plan:plan.id, day:plan.s.dayNum }));
   el.querySelector('[data-n=chap]')?.addEventListener('click', () => openChapter(st.r[0], st.r[1], { v:st.r[2], verId:st.ver.id }));
   el.querySelector('[data-n=learn]').addEventListener('click', () => tab('learn'));
@@ -929,7 +976,7 @@ function creditChapter(b, c, isPlan){
 function showGoal(){
   const t = prog.days[today()] || 0, vx = prog.vx && prog.vx.day === today() ? prog.vx.n : 0, nextXp = verseValue(vx);
   openSheet('Daily goal', `<div class="note" style="font-size:16px;color:var(--ink)"><b>${fmtXP(t)} of ${DAILY_GOAL} XP today.</b> Reach ${DAILY_GOAL} XP to keep your streak, or the devil comes for it.</div>
-    <p>Verses you actually read: the first ${VERSE_CAP} give 1 XP each, the next 20 give ½, the next 40 give ¼, and so on. You've read ${vx} today, so the next one gives ${cardXP(nextXp)} XP.</p>
+    <p>Verses you actually read: the first ${VERSE_CAP} give 1 XP each, the next ${VERSE_CAP * 2} give ½, the next ${VERSE_CAP * 4} give ¼, and so on. Reaching your goal adds a +${GOAL_BONUS} XP bonus. You've read ${vx} today, so the next one gives ${cardXP(nextXp)} XP.</p>
     <p>+${XP_CHAPTER} XP for reading a chapter to the end: your plan chapter, plus up to ${FREE_CHAPTER_CAP} others a day.</p>`);
 }
 let reading = null, readTimer = null;
@@ -1668,8 +1715,9 @@ function openProgress(){
   const tiles = [['XP', fmtXP(prog.total), 'var(--blue)'], ['Streak', streak() + 'd', '#FF9F1A'], ['Best', bestStreak() + 'd', 'var(--gold)'],
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
   openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
+    ${repairOpen() ? `<div class="shop" style="border-color:#FFB3BD;background:#FFF1F3;box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
     <div class="shop"><div class="shico">${SHIELD_SVG}</div><div class="tx"><div class="t">Shield of Faith</div>
-      <div class="d">Blocks the devil for one missed day, so your streak survives. You have <b id="shCount">${prog.shields || 0}</b> of ${SHIELD_MAX}.</div></div>
+      <div class="d">Blocks the devil for one missed day, so your streak survives. You have <b id="shCount">${prog.shields || 0}</b> of ${SHIELD_MAX}. Free at 7, 30, 100 and 365-day streaks.</div></div>
       <button class="btn small" id="shBuy">${SHIELD_COST} XP</button></div>
     <h4 class="pv" style="margin-top:22px">Back up your progress</h4>
     <p class="rnote" style="margin:0 0 10px">Get a code that brings your streak, XP, plans, saved verses, Learn verses and prayer list back on a new phone or after reinstalling.</p>
@@ -1688,6 +1736,7 @@ function openProgress(){
   };
   $('#bkSave').onclick = backupNow;
   $('#bkLoad').onclick = restoreNow;
+  paintRepair($('#pRepair'));
 }
 // long code that works without internet: compressed + base64
 async function packLocal(json){
