@@ -269,6 +269,15 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .lfeedback{border-radius:16px;padding:12px 14px;font-weight:900;font-size:16px}
 .lfeedback.good{background:var(--goodbg);color:var(--green-d)}.lfeedback.bad{background:var(--badbg);color:var(--red-d)}
 .lres{text-align:center}.lres .dove{width:150px;margin:10px auto}
+.qkind{font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.qtext{font-size:20px;line-height:1.55;font-weight:800;background:var(--soft);border:2px solid var(--line);border-radius:18px;padding:14px 16px}
+.qtext .gap{display:inline-block;min-width:70px;border-bottom:3px solid var(--blue);color:var(--blue)}
+.qopts{display:grid;gap:10px;margin-top:18px}
+.qopt{text-align:left;border:2px solid var(--line);border-radius:16px;padding:12px 14px;font-size:17px;font-weight:800;line-height:1.4;box-shadow:0 4px 0 var(--line);background:var(--card);color:var(--ink)}
+.qopt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.qopt.good{border-color:var(--green);background:var(--goodbg);box-shadow:0 4px 0 var(--green);color:var(--green-d)}
+.qopt.bad{border-color:var(--red);background:var(--badbg);box-shadow:0 4px 0 var(--red);color:var(--red-d)}
+.qopt[disabled]{cursor:default}
 </style>
 <section class="view" id="learnView" aria-label="Memorize verses"><div class="wrap" id="learnBody"></div></section>
 <section class="view" id="prayView" aria-label="Prayers"><div class="wrap" id="prayBody"></div></section>
@@ -304,6 +313,11 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .booklist{padding-left:2.2em;font-size:19px;font-weight:800;line-height:1.8}
 .booklist li::marker{color:var(--muted);font-weight:900}
 </style>
+<div class="lesson" id="quiz" role="dialog" aria-modal="true" aria-label="Chapter quiz">
+  <div class="lhead"><button id="qClose" aria-label="Close quiz">×</button><div class="lbar"><i id="qBar" style="width:0"></i></div></div>
+  <div class="lbody" id="qBody"></div>
+  <div class="lfoot" id="qFoot"></div>
+</div>
 <div class="lesson" id="lesson" role="dialog" aria-modal="true" aria-label="Memory lesson">
   <div class="lhead"><button id="lClose" aria-label="Close lesson">×</button><div class="lbar"><i id="lBar" style="width:0"></i></div></div>
   <div class="lbody" id="lBody"></div>
@@ -1159,9 +1173,10 @@ async function openChapter(b, c, o = {}){
   if (mb) mb.onclick = () => {
     if (mb.disabled) return;
     if (planDone){ toggleDone(o.plan, o.day); return openChapter(b, c, o) }
+    const verses = chapterVerses(b, c), title = $('#sheetTitle').textContent;
     const got = creditChapter(b, c, !!o.plan);
-    if (o.plan){ toggleDone(o.plan, o.day); closeSheet(); celebrate(o.plan, o.day, got) }
-    else { toast(got ? `Chapter read +${got} XP` : 'Chapter read'); openChapter(b, c, { verId:vid }) }
+    if (o.plan){ toggleDone(o.plan, o.day); closeSheet(); pendingQuiz = { b, c, verses, title }; celebrate(o.plan, o.day, got) }
+    else { toast(got ? `Chapter read +${got} XP` : 'Chapter read'); closeSheet(); offerQuiz({ b, c, verses, title }) }
   };
   const body = $('#sheetBody');
   if (vid === 'kjv'){
@@ -1207,6 +1222,108 @@ async function openChapter(b, c, o = {}){
     tick(); readTimer = setInterval(tick, 1000);
   }
 }
+
+/* ---------- chapter quiz: 5 questions built from the chapter's own text ---------- */
+const XP_QUIZ_EACH = 2, XP_QUIZ_PERFECT = 5;
+let pendingQuiz = null, Q = null;
+// the verses as shown in the reader (YouVersion text or the built-in KJV); nothing is written by us
+function chapterVerses(b, c){
+  const wrap = $('#sheetBody .yvwrap');
+  if (!wrap) return KJV[b][1][c].map((t, i) => ({ n:i + 1, t }));
+  const by = new Map();
+  wrap.querySelectorAll('[v]').forEach(el => {
+    const n = +el.getAttribute('v'); if (!n) return;
+    const cl = el.cloneNode(true); cl.querySelectorAll('.yv-vlbl,.vlbl,.label,.yv-n,.note,.f,.x,sup').forEach(x => x.remove());
+    by.set(n, ((by.get(n) || '') + ' ' + cl.textContent).replace(/\s+/g, ' ').trim());
+  });
+  return [...by].sort((a, b) => a[0] - b[0]).map(([n, t]) => ({ n, t })).filter(v => v.t);
+}
+const STOP = new Set('the and that unto with which shall have from they them their there this were when what will your thee thou thy hath said also into upon unto then than been being because before after should would could about over them those these whom whose shalt even every other said says saying come came went made make like only very each such ever unto among against through'.split(' '));
+const bare = w => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
+const anyOf = a => a[Math.floor(Math.random() * a.length)];
+function buildQuiz(verses){
+  const vs = verses.filter(v => v.t.split(' ').length >= 6);
+  if (vs.length < 4) return null;
+  const allWords = [...new Set(vs.flatMap(v => v.t.split(' ').map(bare)).filter(w => w.length >= 4 && !STOP.has(w.toLowerCase())))];
+  const qs = [], used = new Set();
+  const take = list => { const free = list.filter(v => !used.has(v.n)); const v = anyOf(free.length ? free : list); used.add(v.n); return v };
+  const missing = () => {
+    const v = take(vs), words = v.t.split(' ');
+    const idx = words.map((w, i) => i).filter(i => { const w = bare(words[i]); return w.length >= 4 && !STOP.has(w.toLowerCase()) });
+    if (!idx.length) return null;
+    const i = idx.reduce((a, b) => bare(words[b]).length > bare(words[a]).length ? b : a, anyOf(idx)), ans = bare(words[i]);
+    const others = shuffle(allWords.filter(w => w.toLowerCase() !== ans.toLowerCase())).sort((a, b) => Math.abs(a.length - ans.length) - Math.abs(b.length - ans.length)).slice(0, 3);
+    if (others.length < 3) return null;
+    const pre = words.slice(0, i).join(' '), post = words.slice(i + 1).join(' '), w = words[i];
+    const lead = w.slice(0, w.indexOf(ans)), tail = w.slice(w.indexOf(ans) + ans.length);
+    return { kind:'Missing word', ask:`Which word fills the gap in verse ${v.n}?`, html:`${esc(pre)} ${esc(lead)}<span class="gap">&nbsp;</span>${esc(tail)} ${esc(post)}`, opts:shuffle([ans, ...others]), ans };
+  };
+  const finish = () => {
+    const long = vs.filter(v => v.t.split(' ').length >= 8); if (long.length < 4) return null;
+    const v = take(long), words = v.t.split(' '), cut = Math.ceil(words.length / 2);
+    const end = t => { const w = t.split(' '); return w.slice(Math.ceil(w.length / 2)).join(' ') };
+    const ans = words.slice(cut).join(' ');
+    const others = shuffle(long.filter(x => x.n !== v.n).map(x => end(x.t)).filter(e => e !== ans)).slice(0, 3);
+    if (others.length < 3) return null;
+    return { kind:'Finish the verse', ask:`How does verse ${v.n} end?`, html:esc(words.slice(0, cut).join(' ')) + ' …', opts:shuffle([ans, ...others]), ans };
+  };
+  const first = () => {
+    const a = take(vs), bb = take(vs.filter(x => x.n !== a.n)), [e, l] = a.n < bb.n ? [a, bb] : [bb, a];
+    const short = t => { const w = t.split(' '); return w.length > 16 ? w.slice(0, 16).join(' ') + ' …' : t };
+    return { kind:'Which came first?', ask:'Which of these comes first in the chapter?', html:'', opts:shuffle([short(e.t), short(l.t)]), ans:short(e.t) };
+  };
+  for (const make of [missing, finish, missing, first, finish]){ let q = null; for (let t = 0; t < 4 && !q; t++) q = make(); if (q) qs.push(q) }
+  while (qs.length < 5){ const q = missing() || first(); if (!q) break; qs.push(q) }
+  return qs.length >= 3 ? qs.slice(0, 5) : null;
+}
+function quizDone(b, c){ const d = today(); return !!(prog.qx && prog.qx.day === d && prog.qx.keys.includes(`${b}.${c}`)) }
+function offerQuiz(o){
+  const qs = buildQuiz(o.verses || []); if (!qs) return;
+  const again = quizDone(o.b, o.c);
+  openSheet('Quiz time!', `<div style="text-align:center"><div class="dove" style="width:130px;margin:0 auto 8px">${DOVE}</div>
+    <p style="font-size:18px;margin-bottom:6px">${qs.length} quick questions from <b>${esc(o.title)}</b>.</p>
+    <p class="note" style="margin-bottom:18px">${again ? 'You already took this quiz today, so no XP this time. Just for fun!' : `+${XP_QUIZ_EACH} XP for each right answer, +${XP_QUIZ_PERFECT} bonus for a perfect score.`}</p>
+    <button class="btn green wide" id="qStart">Start quiz</button><button class="btn white wide" id="qSkip" style="margin-top:12px">Not now</button></div>`);
+  $('#qStart').onclick = () => { closeSheet(); startQuiz(o, qs) };
+  $('#qSkip').onclick = () => { closeSheet(); setTimeout(showNextBadge, 300) };
+}
+function startQuiz(o, qs){ Q = { o, qs, i:0, right:0 }; $('#quiz').classList.add('show'); quizStep() }
+function quizStep(){
+  const q = Q.qs[Q.i]; $('#qBar').style.width = (Q.i / Q.qs.length * 100) + '%';
+  $('#qBody').innerHTML = `<div class="qkind">${esc(q.kind)} · ${Q.i + 1} of ${Q.qs.length}</div><h2>${esc(q.ask)}</h2>${q.html ? `<div class="qtext">${q.html}</div>` : ''}
+    <div class="qopts">${q.opts.map((t, i) => `<button class="qopt" data-i="${i}"></button>`).join('')}</div>`;
+  $('#qBody').querySelectorAll('.qopt').forEach((b, i) => { b.textContent = q.opts[i]; b.onclick = () => answer(b, q) });
+  $('#qFoot').innerHTML = ''; $('#qBody').scrollTop = 0;
+}
+function answer(btn, q){
+  const ok = btn.textContent === q.ans;
+  $('#qBody').querySelectorAll('.qopt').forEach(b => { b.disabled = true; if (b.textContent === q.ans) b.classList.add('good') });
+  if (!ok){ btn.classList.add('bad', 'shake') } else Q.right++;
+  if (navigator.vibrate) try { navigator.vibrate(ok ? 15 : [30, 40, 30]) } catch {}
+  $('#qFoot').innerHTML = `<div class="lfeedback ${ok ? 'good' : 'bad'}">${ok ? anyOf(['Well done!', 'Correct!', 'Nice one!', 'You got it!']) : 'Not quite. The right answer is shown in green.'}</div>
+    <button class="btn ${ok ? 'green' : ''} wide" id="qNext">${Q.i + 1 < Q.qs.length ? 'Continue' : 'See results'}</button>`;
+  $('#qNext').onclick = () => { Q.i++; Q.i < Q.qs.length ? quizStep() : quizEnd() };
+  $('#qNext').focus();
+}
+function quizEnd(){
+  $('#qBar').style.width = '100%';
+  const { o, qs, right } = Q, perfect = right === qs.length, d = today(), first = !quizDone(o.b, o.c);
+  let xp = 0;
+  if (first){
+    prog.qx = prog.qx && prog.qx.day === d ? prog.qx : { day:d, keys:[] }; prog.qx.keys.push(`${o.b}.${o.c}`);
+    life('quiz'); if (perfect) life('quizPerfect');
+    xp = right * XP_QUIZ_EACH + (perfect ? XP_QUIZ_PERFECT : 0); if (xp) addXP(xp); else store.set('selah.xp', prog);
+  }
+  $('#qBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${perfect ? 'Perfect score!' : right >= qs.length - 1 ? 'Great job!' : 'Good effort!'}</h2>
+    <p class="note">${right} of ${qs.length} right in ${esc(o.title)}.${perfect ? '' : ' Read it again any time.'}</p>
+    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:var(--green)"><b>Right</b><span>${right}/${qs.length}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${fmtXP(prog.days[d] || 0)}/${DAILY_GOAL}</span></div></div></div>`;
+  $('#qFoot').innerHTML = '<button class="btn green wide" id="qDone">Continue</button>';
+  if (perfect) confetti();
+  $('#qDone').onclick = closeQuiz;
+}
+function closeQuiz(){ $('#quiz').classList.remove('show'); Q = null; setTimeout(showNextBadge, 300) }
+$('#qClose').onclick = closeQuiz;
+
 function step(dir){
   if (!reading) return;
   let { b, c } = reading; c += dir;
@@ -1435,7 +1552,7 @@ function confetti(){
     cf.appendChild(p);
   }
 }
-$('#celGo').onclick = () => { $('#celebrate').classList.remove('show'); setTimeout(showNextBadge, 400) };
+$('#celGo').onclick = () => { $('#celebrate').classList.remove('show'); if (pendingQuiz){ const q = pendingQuiz; pendingQuiz = null; offerQuiz(q) } else setTimeout(showNextBadge, 400) };
 
 /* ---------- daily reminders (web push) ---------- */
 const VAPID = CFG.vapidPublic || '';
@@ -1954,6 +2071,8 @@ const BADGES = [
   ['ans1',    'Answered!',          'Mark a prayer as answered',       '#FF5B6E', 'check', s => [s.answered, 1]],
   ['vid1',    'Watcher',            'Finish a video',                  '#FF4B4B', 'play',  s => [s.vids, 1]],
   ['vid10',   'Seen and Heard',     'Finish 10 videos',                '#D93636', 'play',  s => [s.vids, 10]],
+  ['quiz1',   'Quiz Whiz',          'Finish a chapter quiz',           '#4CC3DC', 'star',  s => [s.quiz, 1]],
+  ['quiz10',  'Scholar',            'Get 10 perfect quiz scores',      '#2391AA', 'star',  s => [s.quizPerfect, 10]],
   ['shield1', 'Shielded',           'Block the devil with a shield',   '#2E8BFF', 'shield',s => [s.blocked, 1]],
   ['repair1', 'Restored',           'Restore a stolen streak',         '#16A085', 'undo',  s => [s.repaired, 1]],
   ['xp1k',    'Shining Light',      'Earn 1,000 XP in total',          '#FFB21A', 'bolt',  s => [s.xp, 1000]],
@@ -1971,7 +2090,7 @@ function badgeStats(){
   const L = prog.life || {}, plansDone = Object.keys(plans).filter(id => { try { const s = stats(id); return s.count >= s.len } catch { return false } }).length;
   return { goalDays:Object.keys(prog.days).filter(goalMet).length, best:Math.max(bestStreak(), streak()), cards:L.cards || 0, ch:L.ch || 0, plans:plansDone,
     saved:saved.length, mastered:mem.filter(m => m.level >= 5).length, books:books.final ? 1 : 0, prayed:Object.keys(store.get('selah.prayed', {})).length,
-    answered:myPrayers.filter(p => p.answered).length, vids:L.vf || 0, blocked:L.blocked || 0, repaired:L.repaired || 0, xp:L.xp || 0 };
+    answered:myPrayers.filter(p => p.answered).length, vids:L.vf || 0, quiz:L.quiz || 0, quizPerfect:L.quizPerfect || 0, blocked:L.blocked || 0, repaired:L.repaired || 0, xp:L.xp || 0 };
 }
 let badgeQ = [], badgeTimer = 0, badgeBusy = false;
 function badgeSoon(){ clearTimeout(badgeTimer); badgeTimer = setTimeout(checkBadges, 700) }
@@ -1989,7 +2108,7 @@ function checkBadges(){
 }
 function showNextBadge(){
   if (badgeBusy || !badgeQ.length) return;
-  if ($('#celebrate').classList.contains('show') || $('#devil').classList.contains('show') || $('#splash')) return setTimeout(showNextBadge, 800);
+  if ($('#celebrate').classList.contains('show') || $('#devil').classList.contains('show') || $('#quiz').classList.contains('show') || $('#sheetWrap').classList.contains('open') || $('#splash')) return setTimeout(showNextBadge, 800);
   badgeBusy = true;
   const b = badgeQ.shift(), pop = $('#bdPop');
   pop.innerHTML = `${medal(b, true)}<div><b>Badge earned!</b><strong></strong><span></span></div>`;

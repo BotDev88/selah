@@ -170,3 +170,10 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - **Share** on a feed card or a saved verse opens a preview: **Post** (1080×1350, for Instagram or WhatsApp) or **Story** (1080×1920), with 6 colours (a feed card starts in its own colour).
 - **Share image** opens the phone's share sheet with the picture (on iPhone, "Save Image" is there too). Where image sharing isn't supported, the picture downloads instead. **Share as text** works as before.
 - The picture is drawn in the app: the verse text from the Bible data, the reference and version, and Pax with "Selah · Scroll the Word". Long verses shrink to fit.
+
+## Chapter quiz
+- After you finish a chapter (from the feed or a plan), Selah offers a 5-question quiz on it. You can skip it.
+- Questions are built from the chapter's own text in the version you read (YouVersion or the built-in KJV), never written by hand: **Missing word** (one word blanked out), **Finish the verse** (pick the right ending from other verses' endings), and **Which came first?** (two verses from the chapter).
+- **XP:** +2 for each right answer and +5 for a perfect score, once per chapter per day. Retakes are just for fun.
+- Very short chapters (fewer than 4 verses of 6+ words) don't get a quiz.
+- New badges: **Quiz Whiz** (finish a quiz) and **Scholar** (10 perfect scores), so there are now 26 badges.
