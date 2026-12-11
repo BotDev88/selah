@@ -199,3 +199,31 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - Each lesson starts with a study list (name, who they were, one fact, and the chapter to read; tap a name to open it on bible.com/YouVersion). Then come "Who is this?" and "Who was …?" questions, and in the disciples and minor prophets lessons "Tap all 12" from a mixed list.
 - The facts are short summaries in plain words, not Bible quotes. The Bible text itself is always read in your Bible version.
 - XP: +5 per lesson and +15 for the final test, once a day. Progress is kept in `selah.people` (included in backups). New badge: **Cloud of Witnesses** (pass the final test).
+
+## Sign in with YouVersion (optional) and sync
+Readers can sign in with their YouVersion account to keep their progress safe and the same on all their devices. It's optional: the app opens straight into the feed, and the button sits on **Your progress**.
+
+**How it works**
+- **Sign in with YouVersion** opens YouVersion's own sign-in page. Afterwards YouVersion sends the reader back to `auth.html`, and the Worker swaps the sign-in code for a Selah session. The app never sees YouVersion tokens or passwords. The Worker keeps only the YouVersion user ID, first name and profile picture link (scope `openid profile`, no email).
+- **iPhone home-screen app:** iOS opens the sign-in page in a separate browser. When it's done, that page says "Go back to Selah", and the app picks up the sign-in by itself.
+- **First sign-in:** if the account is empty, this phone's progress is uploaded. If this phone is empty, the account's progress comes down. If both have progress, the reader chooses which to keep.
+- **Sync:** changes upload at most every 10 minutes, plus once when the app is closed. When the app opens, it downloads newer progress from another device. If both changed, the one with more XP wins.
+- **Account controls** (Your progress): Sync, Sign out (progress stays on the phone), Download my data (JSON), and Delete my synced data (removes it from the server and signs out every device).
+- **Kept on the server:** synced progress for 2 years after the last sync; sessions for 400 days.
+
+**Setting it up (about 5 minutes)**
+1. **GitHub:** upload `index.html`, `sw.js`, `auth.html`, `privacy.html` and `config.js`.
+2. **Cloudflare:** Workers & Pages → `selah-api` → **Edit code** → paste the new `worker.js` → **Deploy**. No new settings are needed: it uses the `YVP_APP_KEY` secret, `ALLOWED_ORIGINS` and the `SUBS` KV binding you already have.
+3. **YouVersion Platform dashboard:** sign in where you got your App Key, open your app, and find the sign-in settings (called **Redirect URI** or **Callback URL**). Add this address **exactly**, then save:
+   `https://botdev88.github.io/selah/auth.html`
+4. **config.js:** put a contact email in `privacyEmail` (shown on the privacy policy).
+5. **Test:** open Selah → tap your XP → **Sign in with YouVersion**.
+
+**Running your own copy?** Your redirect address is `https://YOUR-GITHUB-NAME.github.io/YOUR-REPO/auth.html`, and your site (`https://YOUR-GITHUB-NAME.github.io`) must be in the Worker's `ALLOWED_ORIGINS`. The app works out the address by itself, so only the YouVersion dashboard needs it.
+
+**Worker routes:** `POST /auth/start`, `GET /auth/where`, `POST /auth/finish`, `POST /auth/poll`, `POST /auth/signout`, `GET|PUT /sync`, `DELETE /account`. KV keys: `a:` (sign-in in progress, 15 min), `d:` (finished sign-in for the iPhone hand-off, 10 min), `s:` (sessions), `us:` (a user's sessions), `u:` (synced progress).
+
+**Limits:** Cloudflare's free plan allows 1,000 KV writes a day. Each active reader uses about 3–6 a day, so the free plan suits roughly 150–300 daily readers. Beyond that, Workers Paid ($5/month) raises the limit to millions.
+
+## Privacy policy
+`privacy.html` is written for readers worldwide (GDPR and UK GDPR, POPIA, US state laws including California, LGPD, PIPEDA and others). It explains what stays on the device, what is sent and why, how long it's kept, and how to download or delete it. It reads `owner`, `ownerCountry` and `privacyEmail` from `config.js`, and it's linked from the sign-in card and the bottom of Your progress. Update its date if you change what the app collects.

@@ -11,5 +11,9 @@ self.SELAH_CONFIG = {
   // Versions to use when the reader has not picked one: the first one your App Key can use wins.
   preferredVersions: ["TS2009", "WMB"],
   // Public key for daily notifications (safe to share). Its private partner lives only in Cloudflare.
+  // Shown on the privacy policy page (privacy.html). Fill these in before you share the app.
+  owner: "Botha Media Group",
+  ownerCountry: "South Africa",
+  privacyEmail: "",
   vapidPublic: "BGKVGszi-QMqyrWP1yKOZ5bqI4axWW3C3AhwXoSYnUH2B5GQ98QkEw0azJNaH0alwXBWygvpM9vW7pgNX4dWL0k"
 };

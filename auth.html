@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Signing in · Selah</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<style>
+  :root{--ink:#2B3445;--muted:#8792A6;--line:#E4E9F1;--blue:#2E8BFF;--blue-d:#1B67C7;--green:#5DBB2E;--red:#FF5B6E}
+  @media (prefers-color-scheme:dark){:root{--ink:#E6ECF5;--muted:#8D99AE;--line:#2A3546}body{background:#0F151E}}
+  *{box-sizing:border-box;margin:0}
+  body{font:600 17px/1.5 "Nunito",ui-rounded,system-ui,-apple-system,sans-serif;color:var(--ink);min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center}
+  main{max-width:380px}
+  .dot{width:72px;height:72px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:36px;font-weight:900}
+  .ok .dot{background:var(--green)}.bad .dot{background:var(--red)}
+  h1{font-size:24px;font-weight:900;margin-bottom:8px}
+  p{color:var(--muted)}
+  a.btn{display:inline-block;margin-top:22px;padding:14px 26px;border-radius:16px;background:var(--blue);color:#fff;text-decoration:none;font-weight:900;box-shadow:0 4px 0 var(--blue-d)}
+  .spin{width:28px;height:28px;border:4px solid #ffffff66;border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<main id="m"><div class="dot"><div class="spin"></div></div><h1>Signing you in…</h1><p>Just a moment.</p></main>
+<script src="config.js"></script>
+<script>
+// YouVersion sends people back here after they sign in.
+// Step 1 (no code yet): pass the answer on to YouVersion's callback, which returns here with a code.
+// Step 2 (code): the Worker swaps the code for a Selah session. If this page is open in the same app
+// that started the sign-in, go straight back; otherwise (iPhone opens sign-in in Safari) say "return to Selah".
+(async function(){
+  const show = (cls, icon, title, text, link) => {
+    const m = document.getElementById('m'); m.className = cls;
+    m.innerHTML = '<div class="dot"></div><h1></h1><p></p>' + (link ? '<a class="btn" href="./">Open Selah</a>' : '');
+    m.querySelector('.dot').textContent = icon; m.querySelector('h1').textContent = title; m.querySelector('p').textContent = text;
+  };
+  const q = new URLSearchParams(location.search), state = q.get('state'), code = q.get('code');
+  const api = ((self.SELAH_CONFIG || {}).apiBase || '').replace(/\/$/, '');
+  if (q.get('error')) return show('bad', '!', 'Sign-in was cancelled', q.get('error_description') || 'Nothing was changed. You can try again from Your progress.', true);
+  if (!state || !api) return show('bad', '!', 'Nothing to do here', 'Open Selah and sign in from Your progress.', true);
+  let mine = null; try { mine = JSON.parse(localStorage.getItem('selah.authPending') || 'null') } catch {}
+  if (!code){
+    if (sessionStorage.getItem('selah.cbHop') === state) return show('bad', '!', 'Sign-in didn\u2019t finish', 'YouVersion didn\u2019t send a sign-in code back. Please try again from Your progress.', true);
+    sessionStorage.setItem('selah.cbHop', state);
+    let where = mine && mine.callback;
+    if (!where) try { where = (await (await fetch(api + '/auth/where')).json()).callback } catch {}
+    const cb = new URL(where || 'https://api.youversion.com/auth/callback');
+    q.forEach((v, k) => cb.searchParams.set(k, v));
+    location.replace(cb.toString());
+    return;
+  }
+  try {
+    const r = await fetch(api + '/auth/finish', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ state, code }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Sign-in failed (' + r.status + ')');
+    history.replaceState(null, '', location.pathname);           // keep the code out of the address bar and history
+    if (mine && mine.state === state){
+      localStorage.setItem('selah.account', JSON.stringify({ session:d.session, name:d.name, pic:d.pic, at:Date.now() }));
+      localStorage.removeItem('selah.authPending');
+      localStorage.setItem('selah.justSignedIn', '1');
+      location.replace('./');
+    } else {
+      show('ok', '✓', 'You’re signed in' + (d.name ? ', ' + d.name : '') + '!', 'Go back to Selah on your home screen. It will finish syncing by itself.', false);
+    }
+  } catch (e){
+    show('bad', '!', 'Sign-in didn’t work', e.message + '. Please try again from Your progress.', true);
+  }
+})();
+</script>
+</body>
+</html>

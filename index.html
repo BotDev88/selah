@@ -116,6 +116,15 @@ svg{display:block}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;padding:7px 14px;border-radius:14px;font-size:14px;font-weight:800;background:#ffffffd9;color:var(--ink);border:2px solid #ffffff;box-shadow:0 3px 0 #0000001f}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.acct{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 var(--line);margin-bottom:12px;background:var(--card)}
+.acct .aimg{width:48px;height:48px;border-radius:50%;flex:none;overflow:hidden;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px}
+.acct .aimg img{width:100%;height:100%;object-fit:cover}.acct .aicon svg{width:30px;height:30px}
+.acct .atx{flex:1;min-width:0}.acct b{display:block;font-size:17px;font-weight:900}.acct small{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35}
+.yvbtn{--c:#1D1D1F;--d:#000}html.dark .yvbtn{--c:#F2F2F2;--d:#B9B9B9;color:#111}
+.rnote a{color:var(--blue);font-weight:800;text-decoration:none}
+.alinks{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:0 0 18px}
+.alinks button{border:0;background:none;font:inherit;font-size:14px;font-weight:800;color:var(--blue);padding:4px 0}
+.alinks #acDel{color:var(--red)}
 .dch{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 var(--line);background:var(--card);text-align:left}
 .dch .dico{width:46px;height:46px;border-radius:14px;background:#FF9F1A;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 #D9771F}
 .dch.done .dico{background:var(--green);box-shadow:0 3px 0 var(--green-d)}
@@ -586,7 +595,7 @@ const $ = s => document.querySelector(s);
 const feed = $('#feed');
 const store = {
   get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d } catch { return d } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} if (k !== 'selah.verPick' && window.badgeSoon) badgeSoon() }
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} if (k !== 'selah.verPick' && window.badgeSoon) badgeSoon(); if (window.syncDirty) syncDirty(k) }
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -2615,6 +2624,7 @@ function openProgress(){
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
   openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
     ${repairOpen() ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
+    <div id="acctBox"></div>
     <div class="dcslot" style="margin-bottom:18px"></div>
     <h4 class="pv" style="margin-top:0">Appearance</h4>
     <div class="seg" id="themeSeg" role="group" aria-label="Appearance" style="margin-bottom:18px"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Night</button></div>
@@ -2627,7 +2637,8 @@ function openProgress(){
     <button class="btn wide" id="bkSave">Back up now</button><div id="bkOut"></div>
     <h4 class="pv">Restore from a code</h4>
     <div class="addp"><input id="bkIn" placeholder="PAX-XXXXX or a long code" autocapitalize="characters" autocomplete="off" aria-label="Backup code"><button class="btn small" id="bkLoad">Restore</button></div>
-    <p class="rnote" id="bkMsg"></p>`);
+    <p class="rnote" id="bkMsg"></p>
+    <p class="rnote" style="text-align:center;margin-top:22px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`);
   const sb = $('#shBuy'), canBuy = () => (prog.shields || 0) < SHIELD_MAX && prog.total >= SHIELD_COST;
   const paintShop = () => { $('#shCount').textContent = prog.shields || 0; sb.disabled = !canBuy(); sb.style.opacity = canBuy() ? '' : '.5';
     sb.textContent = (prog.shields || 0) >= SHIELD_MAX ? 'Full' : SHIELD_COST + ' XP' };
@@ -2639,11 +2650,153 @@ function openProgress(){
   };
   $('#bkSave').onclick = backupNow;
   $('#bkLoad').onclick = restoreNow;
-  paintRepair($('#pRepair')); bindBadgeGrid(); paintChallenge();
+  paintRepair($('#pRepair')); bindBadgeGrid(); paintChallenge(); paintAccount();
   const paintTh = () => $('#themeSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.th === store.get('selah.theme', 'auto')));
   $('#themeSeg').querySelectorAll('button').forEach(b => b.onclick = () => { store.set('selah.theme', b.dataset.th); applyTheme(); paintTh() });
   paintTh();
 }
+/* ---------- sign in with YouVersion (optional) + sync between devices ---------- */
+// The Worker does the sign-in exchange; the app only keeps a Selah session id, a first name and a picture link.
+const SYNC_EVERY = 10 * 60 * 1000;         // at most one upload every 10 minutes while the app is open, plus one when it's closed
+const acct = () => store.get('selah.account', null);
+const syncState = () => store.get('selah.sync', { at:0, dirty:false, pushedAt:0 });
+const setSync = o => { try { localStorage.setItem('selah.sync', JSON.stringify({ ...syncState(), ...o })) } catch {} };
+let syncTimer = 0;
+function syncDirty(k){
+  if (!acct() || !BACKUP_KEYS.includes(k)) return;
+  setSync({ dirty:true });
+  clearTimeout(syncTimer);
+  const wait = Math.max(15000, syncState().pushedAt + SYNC_EVERY - Date.now());
+  syncTimer = setTimeout(() => pushSync(), wait);
+}
+async function syncFetch(path, opts = {}){
+  const a = acct(); if (!a || !API) throw new Error('signed out');
+  const r = await fetch(API + path, { ...opts, headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer ' + a.session, ...(opts.headers || {}) } });
+  if (r.status === 401){ signedOutHere(); throw new Error('Your sign-in has expired. Please sign in again.') }
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Sync failed (' + r.status + ')');
+  return j;
+}
+function signedOutHere(){ try { localStorage.removeItem('selah.account'); localStorage.removeItem('selah.sync') } catch {} paintAccount() }
+async function pushSync(keepalive = false){
+  if (!acct()) return;
+  clearTimeout(syncTimer);
+  const body = JSON.stringify({ data:collectBackup(), meta:{ xp:Math.floor(prog.total), streak:streak() } });
+  try {
+    const j = await syncFetch('/sync', { method:'PUT', body, keepalive:keepalive && body.length < 60000 });
+    setSync({ at:j.updated, dirty:false, pushedAt:Date.now() }); paintAccount();
+  } catch {}
+}
+function applyCloud(rec, msg){
+  const b = JSON.parse(rec.data); if (b.app !== 'selah' || !b.items) return;
+  BACKUP_KEYS.forEach(k => { try { localStorage.removeItem(k) } catch {} });
+  Object.entries(b.items).forEach(([k, v]) => { if (BACKUP_KEYS.includes(k)) try { localStorage.setItem(k, v) } catch {} });
+  setSync({ at:rec.updated, dirty:false, pushedAt:Date.now() });
+  try { localStorage.setItem('selah.syncMsg', msg) } catch {}
+  location.reload();
+}
+const localIsEmpty = () => !prog.total && !saved.length && !mem.length && !Object.keys(plans).length && !myPrayers.length;
+// on app open: bring in changes from another device, or send ours
+async function syncOnOpen(){
+  if (!acct() || !API) return;
+  try {
+    const rec = await syncFetch('/sync'), st = syncState();
+    if (!rec.data){ return pushSync() }
+    if (rec.updated > st.at){
+      if (!st.dirty || (rec.meta && rec.meta.xp > Math.floor(prog.total))) return applyCloud(rec, 'Synced from your other device');
+      return pushSync();                                      // both changed: keep the one with more XP (this one)
+    }
+    if (st.dirty) pushSync();
+  } catch {}
+}
+async function startSignIn(){
+  if (!API) return toast('Sign-in needs the Selah Worker (see README)');
+  const btn = $('#acIn'); if (btn){ btn.disabled = true; btn.textContent = 'Opening YouVersion…' }
+  try {
+    const r = await fetch(API + '/auth/start', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ redirect:new URL('auth.html', location.href).href }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Could not start sign-in');
+    localStorage.setItem('selah.authPending', JSON.stringify({ state:j.state, callback:j.callback, t:Date.now() }));
+    location.href = j.url;
+  } catch (e){ toast(e.message || 'Could not start sign-in'); if (btn){ btn.disabled = false; btn.textContent = 'Sign in with YouVersion' } }
+}
+// iPhone home-screen apps open sign-in in a separate browser: ask the Worker whether it finished
+async function pollSignIn(){
+  const p = store.get('selah.authPending', null);
+  if (!p || acct() || !API) return;
+  if (Date.now() - p.t > 15 * 60 * 1000){ localStorage.removeItem('selah.authPending'); return }
+  try {
+    const r = await fetch(API + '/auth/poll', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ state:p.state }) });
+    const j = await r.json(); if (!j.session) return;
+    localStorage.setItem('selah.account', JSON.stringify({ session:j.session, name:j.name, pic:j.pic, at:Date.now() }));
+    localStorage.removeItem('selah.authPending');
+    afterSignIn();
+  } catch {}
+}
+async function afterSignIn(){
+  const a = acct(); if (!a) return;
+  toast(a.name ? `Signed in as ${a.name}` : 'Signed in'); paintAccount();
+  try {
+    const rec = await syncFetch('/sync');
+    if (!rec.data) return pushSync();
+    if (localIsEmpty()) return applyCloud(rec, `Welcome back${a.name ? ', ' + a.name : ''}! Your progress is here.`);
+    const cloud = rec.meta || {};
+    if (Math.floor(prog.total) === cloud.xp && streak() === cloud.streak){ setSync({ at:rec.updated, dirty:false }); return }
+    openSheet('Which progress?', `<p class="note" style="margin-bottom:16px">Your account already has progress saved. Which one do you want to keep? The other one will be replaced.</p>
+      <button class="btn wide" id="keepCloud">My account: ${cloud.xp} XP, ${cloud.streak}-day streak</button>
+      <button class="btn white wide" id="keepHere" style="margin-top:12px">This phone: ${fmtXP(prog.total)} XP, ${streak()}-day streak</button>`);
+    $('#keepCloud').onclick = () => applyCloud(rec, 'Your account progress is on this phone now');
+    $('#keepHere').onclick = () => { closeSheet(); pushSync(); toast('This phone’s progress is saved to your account') };
+  } catch (e){ toast(e.message) }
+}
+async function signOutNow(){
+  try { await syncFetch('/auth/signout', { method:'POST', body:'{}' }) } catch {}
+  signedOutHere(); toast('Signed out. Your progress stays on this phone.');
+}
+async function deleteAccountData(btn){
+  if (!btn.dataset.sure){ btn.dataset.sure = 1; btn.textContent = 'Tap again to delete'; toast('This deletes your synced progress from our server'); return }
+  try { await syncFetch('/account', { method:'DELETE' }); signedOutHere(); toast('Deleted. Your progress on this phone stays.') }
+  catch (e){ toast(e.message) }
+}
+function downloadMyData(){
+  const a = acct(), data = JSON.parse(collectBackup());
+  data.account = a ? { name:a.name, picture:a.pic, signedIn:new Date(a.at).toISOString() } : null;
+  const blob = new Blob([JSON.stringify(data, (k, v) => typeof v === 'string' && /^[[{]/.test(v) ? (() => { try { return JSON.parse(v) } catch { return v } })() : v, 2)], { type:'application/json' });
+  const el = document.createElement('a'); el.href = URL.createObjectURL(blob); el.download = 'selah-my-data.json'; document.body.appendChild(el); el.click(); el.remove();
+  setTimeout(() => URL.revokeObjectURL(el.href), 4000); toast('Your data was downloaded');
+}
+function ago(t){ const m = Math.round((Date.now() - t) / 60000); return !t ? 'not yet' : m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) + ' days ago' }
+function accountHTML(){
+  if (!API) return '';
+  const a = acct();
+  if (!a) return `<div class="acct"><div class="aimg aicon"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.6-4.6 4-7.2 8.5-7.2s7.9 2.6 8.5 7.2z"/></svg></div>
+      <div class="atx"><b>Keep your progress safe</b><small>Sign in to sync your streak, XP, plans and lists on all your devices. It's optional.</small></div></div>
+    <button class="btn wide yvbtn" id="acIn">Sign in with YouVersion</button>
+    <p class="rnote" style="margin:8px 0 18px;text-align:center">We only get your first name and profile picture. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`;
+  const st = syncState(), pic = (a.pic || '').replace(/\{width\}|\{height\}/g, '96');
+  return `<div class="acct"><div class="aimg">${pic ? `<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer">` : esc((a.name || '?')[0])}</div>
+      <div class="atx"><b>${esc(a.name || 'Signed in')}</b><small id="acSt">${st.dirty ? 'Changes waiting to sync' : 'Synced ' + ago(st.pushedAt || st.at)}</small></div>
+      <button class="btn small white" id="acSync">Sync</button></div>
+    <div class="alinks"><button id="acOut">Sign out</button><button id="acDl">Download my data</button><button id="acDel">Delete my synced data</button></div>`;
+}
+function paintAccount(){
+  const box = $('#acctBox'); if (!box) return;
+  box.innerHTML = accountHTML();
+  const on = (id, f) => { const b = $('#' + id); if (b) b.onclick = () => f(b) };
+  on('acIn', startSignIn);
+  on('acSync', async b => { b.disabled = true; b.textContent = 'Syncing…'; await pushSync(); b.disabled = false; b.textContent = 'Sync'; toast('Synced') });
+  on('acOut', signOutNow); on('acDl', downloadMyData); on('acDel', deleteAccountData);
+}
+function syncBoot(){
+  window.syncDirty = syncDirty;
+  const msg = localStorage.getItem('selah.syncMsg'); if (msg){ localStorage.removeItem('selah.syncMsg'); setTimeout(() => toast(msg), 600) }
+  if (localStorage.getItem('selah.justSignedIn')){ localStorage.removeItem('selah.justSignedIn'); afterSignIn() }
+  else syncOnOpen();
+  pollSignIn();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden){ if (acct() && syncState().dirty) pushSync(true) }
+    else { pollSignIn(); if (acct()) syncOnOpen() }
+  });
+}
+
 // long code that works without internet: compressed + base64
 async function packLocal(json){
   const bytes = new TextEncoder().encode(json);
@@ -2760,7 +2913,7 @@ const splashAt = Date.now();
 function hideSplash(ok){
   setTimeout(() => {
     $('#splash').classList.add('gone');
-    setTimeout(() => { $('#splash').remove(); if (ok) checkDevil(); window.badgeSoon = badgeSoon; checkBadges() }, 450);
+    setTimeout(() => { $('#splash').remove(); if (ok) checkDevil(); window.badgeSoon = badgeSoon; checkBadges(); syncBoot() }, 450);
   }, Math.max(0, 1400 - (Date.now() - splashAt)));
 }
 addEventListener('hashchange', () => { if (/^#(devil|shield)$/.test(location.hash) && KJV) checkDevil() });
