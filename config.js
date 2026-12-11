@@ -14,11 +14,11 @@ self.SELAH_CONFIG = {
   // Shown on the privacy policy page (privacy.html). Fill these in before you share the app.
   owner: "Botha Media Group",
   ownerCountry: "South Africa",
-  privacyEmail: "",
+  privacyEmail: "bothamediagroup@gmail.com",
   // Send feedback (on Your progress). Fill in one or both; the button stays hidden until you do.
   // feedbackWhatsApp: your number in international format, digits only, e.g. "27821234567" (27 = South Africa, no leading 0).
   // feedbackEmail: where feedback emails go. Leave empty to use privacyEmail.
-  feedbackWhatsApp: "",
-  feedbackEmail: "",
+  feedbackWhatsApp: "27715638503",
+  feedbackEmail: "bothamediagroup@gmail.com",
   vapidPublic: "BGKVGszi-QMqyrWP1yKOZ5bqI4axWW3C3AhwXoSYnUH2B5GQ98QkEw0azJNaH0alwXBWygvpM9vW7pgNX4dWL0k"
 };
