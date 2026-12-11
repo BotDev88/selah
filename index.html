@@ -345,6 +345,10 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .yvwrap,.yvwrap *{color:var(--ink)!important;background:transparent!important;font-family:var(--font)!important}
 .yvwrap{font-size:18px;line-height:1.7;padding-inline-start:2px}
 .yvwrap .hl,.yvwrap .hl *{background:var(--hl)!important}
+.shprev{display:block;width:100%;max-width:300px;margin:4px auto 14px;border-radius:16px;box-shadow:0 6px 0 var(--line);background:var(--soft)}
+.shcols{display:flex;gap:10px;justify-content:center;margin:0 0 14px}
+.shcols button{width:34px;height:34px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 2px var(--line)}
+.shcols button.on{box-shadow:0 0 0 3px var(--ink)}
 .svtools{display:flex;gap:8px;align-items:center;margin:2px 0 14px;flex-wrap:wrap}
 .svtools input{flex:1 1 160px;min-width:0;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--card)}
 .seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px}
@@ -820,7 +824,7 @@ function card(fixed){
   const like = el.querySelector('.like');
   like.onclick = () => st.text && toggleSave(st, like);
   el.querySelector('.chap').onclick = () => st.r && openChapter(st.r[0], st.r[1], { v:st.r[2], verId:st.ver.id });
-  el.querySelector('.share').onclick = () => st.text && share(st);
+  el.querySelector('.share').onclick = () => st.text && openShare({ ...st, c1, c2 });
   el.querySelector('.copy').onclick = () => st.text && copy(st);
   el.querySelector('.learn').onclick = () => st.r && addMemory(st.r, st.ver);
   el.querySelector('.vb').onclick = openVersions;
@@ -998,6 +1002,83 @@ function burst(el, e){
   const b = document.createElement('div'); b.className = 'burst'; b.innerHTML = ICON.heart;
   const rc = el.getBoundingClientRect(); b.style.left = (e.clientX - rc.left) + 'px'; b.style.top = (e.clientY - rc.top) + 'px';
   el.appendChild(b); setTimeout(() => b.remove(), 800);
+}
+/* ---------- share a verse as an image (the verse text comes straight from the Bible data) ---------- */
+let shareImg = { fmt:'post', col:0 };
+function wrapLines(ctx, text, maxW){
+  const words = text.split(/\s+/), lines = []; let line = '';
+  for (const w of words){ const t = line ? line + ' ' + w : w; if (ctx.measureText(t).width > maxW && line){ lines.push(line); line = w } else line = t }
+  if (line) lines.push(line); return lines;
+}
+function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath() }
+let doveImg = null;
+function loadDove(){
+  if (doveImg) return doveImg;
+  return doveImg = new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null);
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(DOVE.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="280" height="240" ')) });
+}
+async function drawShare(st, fmt, c1, c2){
+  const W = 1080, H = fmt === 'story' ? 1920 : 1350, F = '"Nunito",ui-rounded,system-ui,sans-serif';
+  try { await Promise.all([document.fonts.load(`900 60px Nunito`), document.fonts.load(`800 40px Nunito`)]) } catch {}
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  const g = ctx.createLinearGradient(0, 0, W * .4, H); g.addColorStop(0, c1); g.addColorStop(1, c2); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#ffffff1f'; ctx.beginPath(); ctx.arc(W + 60, H * .18, 360, 0, 7); ctx.fill(); ctx.beginPath(); ctx.arc(-80, H * .82, 260, 0, 7); ctx.fill();
+  // verse: shrink the type until it fits the card
+  const cx = 80, cw = W - 160, pad = 70, tw = cw - pad * 2, maxTextH = H - (fmt === 'story' ? 860 : 640);
+  let size = fmt === 'story' ? 86 : 66, lines, lh;
+  for (; size >= 28; size -= 2){ ctx.font = `800 ${size}px ${F}`; lh = size * 1.34; lines = wrapLines(ctx, st.text, tw); if (lines.length * lh <= maxTextH) break }
+  const refSize = 42, ch = pad + 70 + lines.length * lh + 34 + refSize + pad;
+  const footH = 180, top = Math.max(70, (H - ch - footH) / 2 - (fmt === 'story' ? 40 : 10));
+  ctx.save(); ctx.fillStyle = '#00000026'; rrect(ctx, cx, top + 14, cw, ch, 54); ctx.fill(); ctx.restore();
+  ctx.fillStyle = '#fff'; rrect(ctx, cx, top, cw, ch, 54); ctx.fill();
+  ctx.fillStyle = c1; ctx.font = `900 150px Georgia,serif`; ctx.fillText('“', cx + pad - 8, top + pad + 96);
+  ctx.fillStyle = '#2B3445'; ctx.font = `800 ${size}px ${F}`; ctx.textBaseline = 'alphabetic';
+  let y = top + pad + 70 + size * .95;
+  for (const l of lines){ ctx.fillText(l, cx + pad, y); y += lh }
+  y += 34 - lh + size * .3 + refSize;
+  ctx.font = `900 ${refSize}px ${F}`; ctx.fillStyle = c2; const ref = st.ref; ctx.fillText(ref, cx + pad, y);
+  const rw = ctx.measureText(ref).width; ctx.font = `800 ${refSize * .72}px ${F}`; ctx.fillStyle = '#8792A6'; ctx.fillText(st.ver.abbr, cx + pad + rw + 18, y);
+  // footer: Pax + name
+  const fy = top + ch + 50, dove = await loadDove();
+  ctx.font = `900 66px ${F}`; const nameW = ctx.measureText('Selah').width, dw = 150, total = dw + 22 + Math.max(nameW, 300);
+  const fx = (W - total) / 2;
+  if (dove) ctx.drawImage(dove, fx, fy, dw, dw * 120 / 140);
+  ctx.fillStyle = '#fff'; ctx.fillText('Selah', fx + dw + 22, fy + 72);
+  ctx.font = `800 30px ${F}`; ctx.fillStyle = '#ffffffd9'; ctx.fillText('Scroll the Word', fx + dw + 24, fy + 114);
+  return cv;
+}
+const SHARE_COLS = [['#4AA8FF','#1F78D6'],['#8E7CFF','#6450DB'],['#3CCB9A','#1E9C72'],['#FF8A7A','#DB5E4D'],['#FFA24D','#D9771F'],['#2B3445','#121822']];
+async function openShare(st){
+  const start = st.c1 ? SHARE_COLS.findIndex(c => c[0] === st.c1) : -1;
+  if (start >= 0) shareImg.col = start; else if (st.c1){ SHARE_COLS.push([st.c1, st.c2]); shareImg.col = SHARE_COLS.length - 1 }
+  openSheet('Share verse', `<div class="seg" style="margin:0 auto 12px;width:max-content" role="group" aria-label="Size"><button data-fmt="post">Post</button><button data-fmt="story">Story</button></div>
+    <img class="shprev" id="shPrev" alt="Preview of the verse image">
+    <div class="shcols">${SHARE_COLS.map((c, i) => `<button data-col="${i}" style="background:linear-gradient(135deg,${c[0]},${c[1]})" aria-label="Colour ${i + 1}"></button>`).join('')}</div>
+    <button class="btn wide" id="shImg">Share image</button>
+    <button class="btn white wide" id="shTxt" style="margin-top:12px">Share as text</button>`);
+  let cv = null, n = 0;
+  const paint = async () => {
+    const my = ++n, [c1, c2] = SHARE_COLS[shareImg.col];
+    $('#sheetBody').querySelectorAll('[data-fmt]').forEach(b => b.classList.toggle('on', b.dataset.fmt === shareImg.fmt));
+    $('#sheetBody').querySelectorAll('[data-col]').forEach(b => b.classList.toggle('on', +b.dataset.col === shareImg.col));
+    const c = await drawShare(st, shareImg.fmt, c1, c2); if (my !== n || !$('#shPrev')) return;
+    cv = c; $('#shPrev').src = c.toDataURL('image/jpeg', .8);
+  };
+  $('#sheetBody').querySelectorAll('[data-fmt]').forEach(b => b.onclick = () => { shareImg.fmt = b.dataset.fmt; paint() });
+  $('#sheetBody').querySelectorAll('[data-col]').forEach(b => b.onclick = () => { shareImg.col = +b.dataset.col; paint() });
+  $('#shTxt').onclick = () => share(st);
+  $('#shImg').onclick = async () => {
+    if (!cv) return;
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
+    const name = 'selah-' + st.ref.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png';
+    const file = new File([blob], name, { type:'image/png' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files:[file] })) return await navigator.share({ files:[file], title:st.ref, text:`${st.ref} (${st.ver.abbr})` });
+    } catch (e){ if (e.name === 'AbortError') return }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Image saved');
+  };
+  paint();
 }
 const plain = st => `"${st.text}"\n— ${st.ref} (${st.ver.abbr})`;
 async function share(st){
@@ -1177,7 +1258,7 @@ function paintSaved(){
       addMemory(sv.r, verObj); e.currentTarget.classList.add('on');
     };
     card.querySelector('.chap').onclick = () => openChapter(sv.r[0], sv.r[1], { v:sv.r[2], verId:sv.ver });
-    card.querySelector('.shr').onclick = () => share({ ref:refStr(sv.r), text:sv._t || kjvText(sv.r), ver:verObj });
+    card.querySelector('.shr').onclick = () => openShare({ ref:refStr(sv.r), text:sv._t || kjvText(sv.r), ver:verObj });
     const del = card.querySelector('.del');
     del.onclick = () => {
       if (!del.classList.contains('sure')){ del.classList.add('sure'); toast('Tap the bin again to remove'); setTimeout(() => del.classList.remove('sure'), 3000); return }

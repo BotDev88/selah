@@ -165,3 +165,8 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - It switches before the first paint, so there's no white flash, and the phone's top bar colour changes with it.
 - The feed keeps each card's colour but deepens it; sheets, Learn, Pray, Plans, lessons and the chapter reader all go dark.
 - The choice is kept in `selah.theme` and included in backups.
+
+## Share a verse as an image
+- **Share** on a feed card or a saved verse opens a preview: **Post** (1080×1350, for Instagram or WhatsApp) or **Story** (1080×1920), with 6 colours (a feed card starts in its own colour).
+- **Share image** opens the phone's share sheet with the picture (on iPhone, "Save Image" is there too). Where image sharing isn't supported, the picture downloads instead. **Share as text** works as before.
+- The picture is drawn in the app: the verse text from the Bible data, the reference and version, and Pax with "Selah · Scroll the Word". Long verses shrink to fit.
