@@ -461,3 +461,45 @@ self.SELAH_SWORD = [
   ['Healing', ['ISA.53.5', 'EXO.15.26', 'PSA.103.3', 'JER.17.14', 'MAT.8.17']],
   ['Freedom', ['JHN.8.36', 'GAL.5.1', 'COL.1.13', '2CO.3.17', 'LUK.4.18']],
 ];
+
+// ---------- Fasting (Pray tab → Fasting). Types, a guide, safety, and prayers; verses are references only. ----------
+self.SELAH_FAST = {
+  types: [
+    ['Partial (Daniel) fast', 'Simple food only: vegetables, fruit, grains and water. No meat, sweets or rich food.', 'DAN.10.3', 'daniel'],
+    ['One meal', 'Skip one meal a day and spend that time with God instead.', 'MAT.6.17', 'meal'],
+    ['Sunrise to sunset', 'No food during the day; eat a simple meal in the evening.', 'JDG.20.26', 'sunset'],
+    ['Normal fast', 'No food, only water, for a set time. Start short.', 'MAT.4.2', 'normal'],
+    ['Media or habit fast', 'Give up your phone, social media, TV or another habit for a season, and give that time to God. A good choice if you can’t fast from food.', '', 'media'],
+  ],
+  guide: [
+    ['Why fast?', 'Jesus said when you fast, not if. Fasting is not a way to earn anything from God. It is a way of saying: I want You more than food, comfort or distraction. People in the Bible fasted to seek God’s face, to repent and return to Him, to ask for guidance and protection, to grieve, and to pray for breakthrough and freedom.'],
+    ['How to fast', '1. Decide why: write down what you are seeking God for.\n2. Choose the type and how long. If you are new to fasting, start small: one meal or one day.\n3. Begin with prayer (there’s one below).\n4. When you feel hungry, turn it into a reminder to pray, and fill meal times with the Word and worship.\n5. Keep it between you and God. Jesus said not to look miserable or announce it.\n6. End with thanks, write down what God showed you, and ease back into eating gently.'],
+    ['Stay safe', '• Don’t fast from food if you are pregnant or breastfeeding, are under 18, have diabetes or another medical condition, take medicine that must be taken with food, or have ever struggled with eating. Choose a media or habit fast instead, and talk to your doctor before any food fast.\n• Keep drinking water.\n• Stop and eat if you feel faint, dizzy, confused or unwell.\n• Never fast to lose weight or to punish yourself. That is not what fasting is for.\n• Going without water as well is only for very short times and is not safe for most people.'],
+  ],
+  refs: ['MAT.6.16', 'MAT.6.17', 'MAT.6.18', 'ISA.58.6', 'JOL.2.12', 'EZR.8.23', 'ACT.13.2', 'NEH.1.4'],
+};
+self.SELAH_PRAYERS.push(
+  { id:'f-start', cat:'Fasting', title:'Beginning a fast',
+    text:`Father, I set this time apart for You. I'm not fasting to earn anything, but because I want You more than anything.
+I'm seeking You for [what you are fasting for]. I lay it before You.
+When I feel hungry, remind me to pray. Fill me with Your Word, Your presence and Your peace.
+Keep me humble and keep this between You and me. Give me strength, and keep my body safe.
+Speak to me, Lord. Break every chain, open my eyes, and lead me in Your way.
+In Jesus' name, Amen.`,
+    refs:['MAT.6.17', 'MAT.6.18', 'JOL.2.12', 'ISA.58.6'] },
+  { id:'f-during', cat:'Fasting', title:'When the fast gets hard',
+    text:`Lord, I'm hungry, tired and weak. But You are my strength.
+Jesus, You fasted in the wilderness and You overcame every temptation with the Word of God. Help me to do the same.
+I don't live by bread alone, but by every word that comes from You. Feed me with Your Word now.
+Keep my eyes on why I'm doing this, and keep my heart soft and joyful.
+I trust You with what I'm asking for. Thank You that You hear me.
+In Jesus' name, Amen.`,
+    refs:['MAT.4.4', 'ISA.40.31', 'PSA.73.26', '2CO.12.9'] },
+  { id:'f-break', cat:'Fasting', title:'Breaking the fast',
+    text:`Father, thank You for carrying me through this fast.
+Thank You for every moment with You, everything You showed me, and every prayer You heard.
+I trust You to answer in Your way and Your time. Let what You did in me during this fast stay with me.
+Bless this food, and help me to always hunger for You more than anything else.
+In Jesus' name, Amen.`,
+    refs:['PSA.34.8', 'MAT.5.6', 'PHP.4.6', '1TH.5.18'] },
+);

@@ -268,3 +268,20 @@ Readers can sign in with their YouVersion account to keep their progress safe an
 - **Before every battle** (first section of Spiritual warfare): "Covered by the blood, dressed in armour", a prayer to confess and forgive, plead the blood of Jesus over yourself, your family, home and everyone praying, put on the whole armour of God, and be filled with the Spirit. It has a guide (Why the blood of Jesus? Why the armour?) and its verses (Ephesians 1:7, 1 John 1:7, Hebrews 10:19, Exodus 12:13, Revelation 12:11, Ephesians 6:11, 6:13).
 - Battle prayers (Resist the devil, Deliverance, Healing, house cleansing and protection) start with a **Before you engage** reminder and a **Pray it first** button.
 - **Armoured Pax** (`PAX_ARMOR`: helmet with crest, breastplate, belt of truth, shield of faith, sword and boots) appears in the Spiritual warfare tab and the reminder.
+
+## Fasting (Pray tab → Pray more → Fasting; also in Spiritual warfare)
+- Five kinds of fast (Daniel/partial, one meal, sunrise to sunset, normal, media or habit), each with its verse. A guide covers why to fast, how to fast and staying safe. The safety part says who should not fast from food and to talk to a doctor, and says not to fast to lose weight.
+- **Tracker:** choose a kind, a length (next meal, until sunset, 24 hours, 3 days, 7 days, no set end) and an optional private purpose, then **Begin with prayer**. A "Fasting now" card shows time and progress, with a prayer for hard moments. **End fast** saves it to your history and opens the prayer for breaking the fast.
+- Fasting earns **no XP** on purpose. Stored in `selah.fast` (in backups and sync).
+
+## Pray with friends (needs sign-in)
+- Share up to 10 open requests with friends in the Friends league. Friends tap **I prayed**; you see who prayed ("Anna and 2 more prayed"), and can mark a request **Answered** (it's added to Glory to God) or remove it.
+- Praying for a friend counts as a prayer day. Worker routes: `GET /prayers`, `POST /prayers/add|pray|answer|remove`; KV key `pr:`. Deleted with Delete my synced data.
+
+## Prayer timer (Pray tab → Pray more)
+- 3, 5, 10, 15 or 30 minutes, guided by **ACTS** (Adoration, Confession, Thanksgiving, Supplication), each step with a verse from the Bible data and a gentle chime between steps. There's an optional soft rain sound made on the phone (Web Audio, nothing downloaded), and the screen stays awake while it runs.
+- Finishing counts as a prayer day and gives +5 XP once a day.
+
+## App review (11 Dec 2026)
+- Every screen was checked in light and night mode on 390px and 320px phones: no content runs off the screen and there are no errors.
+- Fixed: reminder rows on small phones, the Shield of Faith card on small phones, verse cards on 320px phones, bigger tap areas (version pill, YouVersion link, switches, privacy link), and vibration only after the first tap. Your progress was regrouped: challenge, calendar, shield, badges, Friends and sync, appearance, backup.

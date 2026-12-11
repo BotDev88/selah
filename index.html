@@ -165,7 +165,26 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .lgcode b{font-size:26px;letter-spacing:.12em;font-weight:900}
 .warprep{display:flex;gap:10px;align-items:center;border:2px solid #F3C2C8;background:var(--badbg);border-radius:16px;padding:10px 12px;margin-bottom:14px}
 .warprep .wpimg{width:70px;flex:none}.warprep b{display:block;font-size:15px;font-weight:900;color:#C92F45}.warprep span{display:block;font-size:14px;font-weight:700;margin:2px 0 8px}
-.praytabs{margin:0 0 14px}.praytabs button{flex:1}
+.praytabs{margin:0 0 14px}
+.fpick{display:flex;flex-wrap:wrap;gap:8px}.fpick .chip{font-size:15px;padding:8px 12px}.fpick .chip.on{border-color:var(--blue);color:var(--blue);background:var(--tint);box-shadow:0 4px 0 var(--tintb)}
+.fin{width:100%;margin:12px 0;border:2px solid var(--line);border-radius:14px;padding:11px 12px;font:inherit;font-size:16px;font-weight:700;background:var(--card);color:var(--ink)}
+.fastnow{border:2px solid var(--line);border-left:8px solid #5C6B82;border-radius:16px;padding:12px 14px;box-shadow:0 4px 0 var(--line)}
+.fastnow small{font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.fastnow b{display:block;font-size:19px;font-weight:900}
+.fastnow .fp{margin:4px 0 0;font-weight:700;color:var(--muted)}
+.fbar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin:10px 0 6px}.fbar i{display:block;height:100%;background:#5C6B82;border-radius:8px;transition:width .5s}
+.fastnow span{font-size:14px;font-weight:800;color:var(--muted)}.fbtns{display:flex;gap:10px;margin-top:10px}
+.ftypes{display:grid;gap:10px}.ftype{border:2px solid var(--line);border-radius:14px;padding:10px 12px}.ftype b{display:block;font-weight:900}.ftype > span{display:block;font-size:15px;font-weight:700;color:var(--muted);margin:2px 0 6px}
+.fhist{display:grid;gap:6px}.fhist div{border-bottom:2px solid var(--line);padding:6px 0}.fhist b{font-weight:900;margin-right:8px}.fhist span{font-size:13px;font-weight:800;color:var(--muted)}.fhist small{display:block;font-size:14px;color:var(--muted)}
+.fpr{border:2px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 3px 0 var(--line);background:var(--card)}
+.fpr.ans{border-color:#B6E3A1}.fph{display:flex;align-items:center;gap:8px;margin-bottom:6px}.fph b{font-weight:900}.fph small{margin-left:auto;font-size:12px;font-weight:800;color:var(--muted)}
+.fpt{margin:0 0 6px;font-size:17px;font-weight:800;white-space:pre-wrap}.fpr > small{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-bottom:8px}
+.fpb{display:flex;gap:10px;align-items:center}.fpc{font-size:13px;font-weight:800;color:var(--muted)}.fpok{font-weight:900;color:var(--green-d)}
+.ptopt{display:flex;gap:12px;align-items:flex-start;margin-top:14px;cursor:pointer}.ptopt input{width:22px;height:22px;margin-top:3px;accent-color:var(--green)}
+.ptopt b{display:block;font-weight:900}.ptopt small{display:block;font-size:14px;color:var(--muted);font-weight:700}
+.ptbody{flex:1;overflow-y:auto;display:flex;flex-direction:column;align-items:center;padding:20px 4px;max-width:620px;width:100%;margin:0 auto}
+.ptring{position:relative;width:210px;height:210px;margin:6px auto 18px}.ptring svg{width:100%;height:100%}.ptring circle{transition:stroke-dashoffset .5s linear,stroke .6s}
+.ptc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ptc b{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums}.ptc small{font-size:13px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.ptstep{width:100%;text-align:center}.ptstep h2{font-size:26px;font-weight:900;margin-bottom:6px}.ptstep > p{font-size:18px;font-weight:700;color:var(--muted);margin:0 auto 14px;max-width:34ch}.ptstep .pverse{text-align:left}.praytabs button{flex:1}
 .pguide{white-space:pre-line;font-size:16px;line-height:1.6;margin:0 0 6px}
 .names{display:grid;gap:10px}
 .gname{border:2px solid var(--line);border-radius:16px;box-shadow:0 3px 0 var(--line);background:var(--card);overflow:hidden}
@@ -182,7 +201,7 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .acct .aimg img{width:100%;height:100%;object-fit:cover}.acct .aicon svg{width:30px;height:30px}
 .acct .atx{flex:1;min-width:0}.acct b{display:block;font-size:17px;font-weight:900}.acct small{display:block;font-size:13px;font-weight:700;color:var(--muted);line-height:1.35}
 .yvbtn{--c:#1D1D1F;--d:#000}html.dark .yvbtn{--c:#F2F2F2;--d:#B9B9B9;color:#111}
-.rnote a{color:var(--blue);font-weight:800;text-decoration:none}
+.rnote a{color:var(--blue);font-weight:800;text-decoration:none;display:inline-block;padding:10px 6px;margin:-10px -6px}
 .alinks{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin:0 0 18px}
 .alinks button{border:0;background:none;font:inherit;font-size:14px;font-weight:800;color:var(--blue);padding:4px 0}
 .alinks #acDel{color:var(--red)}
@@ -212,8 +231,10 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .vtag svg{width:16px;height:16px}
 .verse{font-size:clamp(21px,5.6vw,28px);line-height:1.42;font-weight:800;color:var(--ink);text-wrap:pretty;transition:opacity .3s}
 .verse.long{font-size:clamp(18px,4.6vw,23px)}.verse.xlong{font-size:clamp(16px,4vw,20px);font-weight:700}
+@media (max-width:350px){.verse{font-size:19px}.verse.long{font-size:17px}.verse.xlong{font-size:15px}.actions{gap:8px;margin-top:16px}.act .ic{width:46px;height:46px;border-radius:16px}}
 .verse.wait{opacity:.25}
 .ref{margin-top:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ref .vb,.ref .yv{position:relative}.ref .vb::after,.ref .yv::after{content:'';position:absolute;inset:-9px -4px}   /* bigger tap area, same look */
 .ref .rt{font-size:15px;font-weight:900;color:#fff;background:var(--c2);padding:6px 12px;border-radius:12px}
 .ref .yv{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:var(--blue);background:var(--tint);border:2px solid var(--tintb);border-radius:10px;padding:4px 9px;text-decoration:none;box-shadow:0 3px 0 var(--tintb)}
 .ref .yv:active{transform:translateY(3px);box-shadow:none}
@@ -263,7 +284,7 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .card.votd .vtag{color:var(--gold-d)}
 .remind{border:2px solid var(--line);border-radius:20px;padding:6px 16px 16px;margin:6px 0 22px;box-shadow:0 4px 0 var(--line)}
 .rrow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:2px solid var(--line)}
-.rrow>div{flex:1}.rrow b{display:block;font-size:16px;font-weight:900}.rrow small{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.rrow{flex-wrap:wrap}.rrow>div{flex:1 1 100%}.rrow input[type=time]{margin-left:auto}.rrow b{display:block;font-size:16px;font-weight:900}.rrow small{display:block;color:var(--muted);font-size:13px;font-weight:700}
 .rrow input[type=time]{font:inherit;font-size:16px;font-weight:800;border:2px solid var(--line);border-radius:12px;padding:6px 8px;min-height:44px;background:var(--soft);color:var(--ink)}
 .sw{position:relative;width:52px;height:32px;flex:none}
 .sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer;z-index:1}
@@ -383,7 +404,8 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .pverse p{font-size:16px;line-height:1.55;font-weight:700;margin:0}.pverse small{color:var(--blue);font-weight:900;font-size:12px}
 .shd{display:inline-flex;align-items:center;margin-left:2px}.shd svg{width:18px;height:20px}.shd i{font-style:normal;font-size:11px;color:var(--blue);margin-left:1px}
 .shop{display:flex;align-items:center;gap:12px;padding:14px;border:2px solid var(--tintb);background:var(--tint);border-radius:18px;box-shadow:0 4px 0 var(--tintb)}
-.shop .shico svg{width:46px;height:52px;display:block}.shop .tx{flex:1}.shop .t{font-size:17px;font-weight:900}.shop .d{font-size:13px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.4}
+.shop .shico svg{width:46px;height:52px;display:block}
+@media (max-width:370px){.shop{flex-wrap:wrap}.shop .tx{flex:1 1 60%}.shop > .btn{width:100%}}.shop .tx{flex:1}.shop .t{font-size:17px;font-weight:900}.shop .d{font-size:13px;color:var(--muted);font-weight:700;margin-top:2px;line-height:1.4}
 .devil.blocked{background:radial-gradient(120% 80% at 50% 30%,#1F4E8C,#0B1E3A)}
 .devil.blocked h2{color:#8FD0FF}
 .devil.blocked .imp svg:first-child{animation:bonk 1.4s ease-in-out 1.1s both}
@@ -397,6 +419,7 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .booklist{padding-left:2.2em;font-size:19px;font-weight:800;line-height:1.8}
 .booklist li::marker{color:var(--muted);font-weight:900}
 </style>
+<div class="lesson" id="ptOver" role="dialog" aria-modal="true" aria-label="Prayer timer"></div>
 <div class="lesson" id="quiz" role="dialog" aria-modal="true" aria-label="Chapter quiz">
   <div class="lhead"><button id="qClose" aria-label="Close quiz">×</button><div class="lbar"><i id="qBar" style="width:0"></i></div></div>
   <div class="lbody" id="qBody"></div>
@@ -460,7 +483,7 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .svtools{display:flex;gap:8px;align-items:center;margin:2px 0 14px;flex-wrap:wrap}
 .svtools input{flex:1 1 160px;min-width:0;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--card)}
 .seg{display:flex;background:var(--line);border-radius:12px;padding:3px;gap:3px}
-.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:900;color:var(--muted);padding:7px 10px;border-radius:9px}
+.seg button{border:0;background:none;font:inherit;font-size:13px;font-weight:900;color:var(--muted);padding:7px 10px;border-radius:9px;min-height:40px}
 .seg button.on{background:var(--card);color:var(--blue);box-shadow:0 2px 0 #0000001a}
 .svbook{font-size:13px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px}
 .svc{border:2px solid var(--line);border-radius:18px;box-shadow:0 4px 0 var(--line);padding:14px 14px 10px;margin-bottom:14px;background:var(--card)}
@@ -704,6 +727,8 @@ const memo = new Map();   // in-session only; Bible text is never stored permane
 /* ---------- XP, streak, daily goal ---------- */
 const FRAC = { 2:'½', 4:'¼', 8:'⅛' };
 const cardXP = x => x >= 1 ? fmtXP(x) : (FRAC[Math.round(1 / x)] || '1/' + Math.round(1 / x));   // one card's XP, shown as a fraction
+// vibrate only after the reader has touched the page (browsers block it before that)
+const buzz = p => { try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(p) } catch {} };
 const fmtXP = n => String(Math.floor(n + 1e-9));   // XP is kept exactly, but shown as whole numbers
 const todayTile = () => { const t = Math.floor((prog.days[today()] || 0) + 1e-9); return t >= DAILY_GOAL ? t + ' ✓' : t + '/' + DAILY_GOAL };
 const goalMet = d => (prog.days[d] || 0) >= DAILY_GOAL || (prog.shielded || []).includes(d);   // a streak day = goal reached, or protected by a Shield of Faith
@@ -1291,7 +1316,7 @@ function openSheet(title, html, opts = {}){
   $('#sheetFoot').hidden = !opts.foot; $('#sheetFoot').innerHTML = opts.foot || '';
   wrap.classList.add('open'); $('#sheetBody').scrollTop = 0;
 }
-const closeSheet = () => { stopListen(); closeHlBar(); wrap.classList.remove('open'); reading = null; clearInterval(readTimer) };
+const closeSheet = () => { stopListen(); closeHlBar(); clearInterval(fastTick); wrap.classList.remove('open'); reading = null; clearInterval(readTimer) };
 $('#sheetBg').onclick = closeSheet; $('#sheetX').onclick = closeSheet;
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet() });
 
@@ -1578,7 +1603,7 @@ function answer(btn, q){
   const ok = btn.textContent === q.ans;
   $('#qBody').querySelectorAll('.qopt').forEach(b => { b.disabled = true; if (b.textContent === q.ans) b.classList.add('good') });
   if (!ok){ btn.classList.add('bad', 'shake') } else Q.right++;
-  if (navigator.vibrate) try { navigator.vibrate(ok ? 15 : [30, 40, 30]) } catch {}
+  buzz(ok ? 15 : [30, 40, 30]);
   $('#qFoot').innerHTML = `<div class="lfeedback ${ok ? 'good' : 'bad'}">${ok ? anyOf(['Well done!', 'Correct!', 'Nice one!', 'You got it!']) : 'Not quite. The right answer is shown in green.'}</div>
     <button class="btn ${ok ? 'green' : ''} wide" id="qNext">${Q.i + 1 < Q.qs.length ? 'Continue' : 'See results'}</button>`;
   $('#qNext').onclick = () => { Q.i++; Q.i < Q.qs.length ? quizStep() : quizEnd() };
@@ -2207,7 +2232,8 @@ const WARCATS = self.SELAH_WAR_CATS || [];
 const WAR_COLS = { 'Before every battle':'#C92F45', 'Know your authority':'#2E8BFF', 'The armour of God':'#5C6B82', 'Resist the devil':'#E8434F', 'Power of the Holy Spirit':'#FF9F1A', 'Deliverance':'#8E7CFF', 'Healing':'#3CCB9A', 'Protect your home':'#16A085' };
 function renderWarfare(){
   const html = [prayTabs(), `<div class="hero"><div class="dove">${PAX_ARMOR}</div><div class="bubble">Stand firm! The battle belongs to the Lord, and in Jesus you fight from victory, not for it.</div></div>`,
-    `<button class="offer prow warsword" id="openSword"><div class="ico" style="background:#1D1D1F"><svg viewBox="0 0 24 24" style="width:28px;height:28px" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H21v6.5L9 21.5 2.5 15z"/><path d="M5 12.5l6.5 6.5M3 21l3-3"/></svg></div><div class="tx"><div class="t">Sword of the Spirit</div><div class="d">Verses to speak out loud in the battle</div></div><span class="chev2">›</span></button>`];
+    `<button class="offer prow warsword" id="openSword"><div class="ico" style="background:#1D1D1F"><svg viewBox="0 0 24 24" style="width:28px;height:28px" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H21v6.5L9 21.5 2.5 15z"/><path d="M5 12.5l6.5 6.5M3 21l3-3"/></svg></div><div class="tx"><div class="t">Sword of the Spirit</div><div class="d">Verses to speak out loud in the battle</div></div><span class="chev2">›</span></button>
+    <button class="offer prow" id="openFast2"><div class="ico" style="background:#5C6B82"><svg viewBox="0 0 24 24" style="width:28px;height:28px" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2.5 5-2.5 8h3V3zM17.5 11v10"/></svg></div><div class="tx"><div class="t">Fasting</div><div class="d">Prayer and fasting · ${fastSubtitle()}</div></div><span class="chev2">›</span></button>`];
   WARCATS.forEach(cat => {
     const list = PRAYERS.filter(p => p.cat === cat); if (!list.length) return;
     html.push(`<h3 class="sec">${esc(cat)}</h3>`);
@@ -2219,7 +2245,7 @@ function renderWarfare(){
   html.push('<p class="note" style="margin-top:18px">If someone is in danger of harming themselves or others, get emergency help first. Prayer and good medical or professional care belong together.</p>');
   const pb = $('#prayBody'); pb.innerHTML = html.join(''); bindPrayTabs();
   pb.querySelectorAll('[data-pray]').forEach(b => b.onclick = () => openPrayer(b.dataset.pray));
-  $('#openSword').onclick = openSword;
+  $('#openSword').onclick = openSword; $('#openFast2').onclick = openFasting;
 }
 function openSword(){
   const groups = self.SELAH_SWORD || [];
@@ -2247,7 +2273,11 @@ function renderPray(){
   </section>`);
   const praiseN = store.get('selah.praise', []).length + answered.length;
   html.push(`<button class="offer prow" id="openGlory" style="margin-top:14px"><div class="ico" style="background:#FFB21A"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.sun}</svg></div><div class="tx"><div class="t">Glory to God</div><div class="d">${praiseN ? praiseN + ' thing' + (praiseN === 1 ? '' : 's') + ' to praise Him for' : 'Praise Him for what He has done'}</div></div><span class="chev2">›</span></button>
-    <button class="offer prow" id="openNames"><div class="ico" style="background:#8E7CFF"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.crown}</svg></div><div class="tx"><div class="t">Names of God</div><div class="d">${NAMES.length} names, what they mean and when to call on them</div></div><span class="chev2">›</span></button>`);
+    <button class="offer prow" id="openNames"><div class="ico" style="background:#8E7CFF"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.crown}</svg></div><div class="tx"><div class="t">Names of God</div><div class="d">${NAMES.length} names, what they mean and when to call on them</div></div><span class="chev2">›</span></button>
+    <h3 class="sec">Pray more</h3>
+    <button class="offer prow" id="openPTimer"><div class="ico" style="background:#3CCB9A"><svg viewBox="0 0 24 24" style="width:28px;height:28px" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div><div class="tx"><div class="t">Prayer timer</div><div class="d">Quiet time with God, guided step by step · +${XP_PTIMER} XP</div></div><span class="chev2">›</span></button>
+    <button class="offer prow" id="openFPr"><div class="ico" style="background:#E85DA0">${ICON.hands}</div><div class="tx"><div class="t">Pray with friends</div><div class="d">${acct() ? 'Share requests and pray for each other' : 'Sign in to pray for each other'}</div></div><span class="chev2">›</span></button>
+    <button class="offer prow" id="openFast"><div class="ico" style="background:#5C6B82"><svg viewBox="0 0 24 24" style="width:28px;height:28px" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2.5 5-2.5 8h3V3zM17.5 11v10"/></svg></div><div class="tx"><div class="t">Fasting</div><div class="d">${fastSubtitle()}</div></div><span class="chev2">›</span></button>`);
   PCATS.forEach(cat => {
     const list = PRAYERS.filter(p => p.cat === cat); if (!list.length) return;
     html.push(`<h3 class="sec">${esc(cat)}</h3>`);
@@ -2263,7 +2293,227 @@ function renderPray(){
   pb.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (b.dataset.sure){ myPrayers = myPrayers.filter(x => x.id !== b.dataset.del); savePrayers(); renderPray() } else { b.dataset.sure = 1; b.textContent = '?'; b.style.color = 'var(--red)' } });
   pb.querySelectorAll('[data-pray]').forEach(b => b.onclick = () => openPrayer(b.dataset.pray));
   $('#openGlory').onclick = openGlory; $('#openNames').onclick = openNames; bindPrayTabs();
+  $('#openPTimer').onclick = openPrayerTimer; $('#openFPr').onclick = openFriendPrayers; $('#openFast').onclick = openFasting;
 }
+/* ---------- fasting: guide, tracker and prayers (no XP for fasting: it's between you and God) ---------- */
+const FAST = self.SELAH_FAST || { types:[], guide:[], refs:[] };
+const FAST_LENGTHS = [['Next meal', 6], ['Until sunset', 12], ['24 hours', 24], ['3 days', 72], ['7 days', 168], ['No set end', 0]];
+let fast = store.get('selah.fast', { active:null, history:[] });
+const saveFast = () => store.set('selah.fast', fast);
+function dur(ms){ const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60); return d ? `${d}d ${h}h` : `${h}h ${m % 60}m` }
+function fastSubtitle(){ return fast.active ? `Fasting now · ${dur(Date.now() - fast.active.start)}` : 'Guide, tracker and prayers' }
+let fastTick = 0;
+function openFasting(){
+  clearInterval(fastTick);
+  const a = fast.active, typeName = k => (FAST.types.find(t => t[3] === k) || ['Fast'])[0];
+  const top = a ? `<div class="fastnow"><small>Fasting now</small><b>${esc(typeName(a.type))}</b>${a.purpose ? `<p class="fp"></p>` : ''}
+      <div class="fbar"><i id="fBar"></i></div><span id="fTime"></span>
+      <div class="fbtns"><button class="btn small white" id="fPray">Pray</button><button class="btn small" id="fEnd">End fast</button></div></div>`
+    : `<h4 class="pv" style="margin-top:0">Start a fast</h4>
+      <div class="fpick" id="fType">${FAST.types.map(([n, , , k], i) => `<button class="chip${i === 0 ? ' on' : ''}" data-k="${k}">${esc(n)}</button>`).join('')}</div>
+      <div class="fpick" id="fLen" style="margin-top:10px">${FAST_LENGTHS.map(([n, h], i) => `<button class="chip${i === 2 ? ' on' : ''}" data-h="${h}">${esc(n)}</button>`).join('')}</div>
+      <input id="fWhy" class="fin" maxlength="160" placeholder="What are you seeking God for? (only you see this)" aria-label="What are you fasting for?">
+      <button class="btn wide green" id="fStart">Begin with prayer</button>`;
+  openSheet('Fasting', `${top}
+    <h4 class="pv" style="margin-top:22px">Kinds of fast</h4>
+    <div class="ftypes">${FAST.types.map(([n, d, r], i) => `<div class="ftype"><b>${esc(n)}</b><span>${esc(d)}</span>${r ? `<div class="pverse" data-r="${r}"><p class="wait">Loading…</p><small></small></div>` : ''}</div>`).join('')}</div>
+    <div id="fGuide"></div>
+    <h4 class="pv">Prayers for your fast</h4>
+    ${['f-start', 'f-during', 'f-break'].map(id => { const p = PRAYERS.find(x => x.id === id); return p ? `<button class="offer prow" data-fp="${id}"><div class="ico" style="background:#8E7CFF">${ICON.hands}</div><div class="tx"><div class="t">${esc(p.title)}</div><div class="d">Written prayer · ${p.refs.length} verses</div></div><span class="chev2">›</span></button>` : '' }).join('')}
+    <h4 class="pv">Scripture on fasting</h4><div id="fRefs"></div>
+    ${fast.history.length ? `<h4 class="pv">Your fasts</h4><div class="fhist">${fast.history.slice(0, 10).map(h => `<div><b>${esc(typeName(h.type))}</b><span>${new Date(h.start).toLocaleDateString(undefined, { day:'numeric', month:'short' })} · ${dur(h.end - h.start)}</span>${h.purpose ? `<small></small>` : ''}</div>`).join('')}</div>` : ''}
+    <p class="attr">The guide is written to help you fast. It is not Scripture; the verses are. Fasting earns no XP: it's between you and God.</p>`);
+  const body = $('#sheetBody');
+  if (a && a.purpose) body.querySelector('.fp').textContent = a.purpose;
+  fast.history.slice(0, 10).forEach((h, i) => { const s = body.querySelectorAll('.fhist > div')[i]?.querySelector('small'); if (s) s.textContent = h.purpose });
+  const g = $('#fGuide'); FAST.guide.forEach(([h, t]) => { const hh = document.createElement('h4'); hh.className = 'pv'; hh.textContent = h; const pp = document.createElement('p'); pp.className = 'pguide'; pp.textContent = t; g.append(hh, pp) });
+  const verse = (row, code) => { const r = refIdx(code); getVerse(r).then(x => { row.querySelector('p').textContent = x.text; row.querySelector('small').textContent = `${x.ref} · ${ver.abbr}` })
+    .catch(() => { row.querySelector('p').textContent = kjvText(r); row.querySelector('small').textContent = refStr(r) + ' · KJV' }).finally(() => row.querySelector('p').classList.remove('wait')) };
+  body.querySelectorAll('.ftype .pverse').forEach(row => verse(row, row.dataset.r));
+  const rb = $('#fRefs'); FAST.refs.forEach(code => { const row = document.createElement('div'); row.className = 'pverse'; row.innerHTML = '<p class="wait">Loading…</p><small></small>'; rb.appendChild(row); verse(row, code) });
+  body.querySelectorAll('[data-fp]').forEach(b => b.onclick = () => openPrayer(b.dataset.fp));
+  if (a){
+    const paint = () => { const el = Date.now() - a.start, pct = a.hours ? Math.min(100, el / (a.hours * 3600000) * 100) : 100;
+      if (!$('#fBar')) return clearInterval(fastTick);
+      $('#fBar').style.width = pct + '%';
+      $('#fTime').textContent = a.hours ? (el >= a.hours * 3600000 ? `${dur(el)} · you reached your goal! End when you're ready.` : `${dur(el)} of ${dur(a.hours * 3600000)}`) : `${dur(el)} so far`;
+    };
+    paint(); fastTick = setInterval(paint, 30000);
+    $('#fPray').onclick = () => openPrayer('f-during');
+    const end = $('#fEnd');
+    end.onclick = () => {
+      if (!end.dataset.sure){ end.dataset.sure = 1; end.textContent = 'Tap again to end'; return }
+      fast.history.unshift({ ...a, end:Date.now() }); fast.history = fast.history.slice(0, 30); fast.active = null; saveFast();
+      toast('Well done. Break your fast gently.'); openPrayer('f-break');
+    };
+  } else {
+    const pick = id => $('#' + id).querySelectorAll('.chip').forEach(c => c.onclick = () => { $('#' + id).querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on') });
+    pick('fType'); pick('fLen');
+    $('#fStart').onclick = () => {
+      fast.active = { type:$('#fType .on').dataset.k, hours:+$('#fLen .on').dataset.h, purpose:$('#fWhy').value.trim(), start:Date.now() };
+      saveFast(); openPrayer('f-start');
+    };
+  }
+}
+
+/* ---------- pray with friends: requests shared with friends only (needs sign-in) ---------- */
+let fpr = null;
+async function openFriendPrayers(){
+  if (!acct()){
+    openSheet('Pray with friends', `<div style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 10px">${DOVE}</div>
+      <p style="font-size:18px;margin-bottom:6px"><b>Carry each other's burdens.</b></p>
+      <p class="note" style="margin-bottom:18px">Sign in with YouVersion, add friends in the Friends league, then share prayer requests and see when friends pray for you.</p>
+      <button class="btn wide yvbtn" id="fpIn">Sign in with YouVersion</button></div>`);
+    $('#fpIn').onclick = startSignIn; return;
+  }
+  openSheet('Pray with friends', '<div class="empty">Loading…</div>');
+  try { fpr = await syncFetch('/prayers'); paintFriendPrayers() }
+  catch (e){ $('#sheetBody').innerHTML = `<div class="empty">${esc(e.message || 'Could not load requests')}</div>` }
+}
+function paintFriendPrayers(){
+  const ago = t => { const d = Math.round((Date.now() - t) / 86400000); return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago' };
+  const items = fpr.friends.flatMap(f => f.items.map(x => ({ ...x, f }))).sort((a, b) => (!!a.answered - !!b.answered) || b.t - a.t);
+  $('#sheetBody').innerHTML = `<h4 class="pv" style="margin-top:0">Ask your friends to pray</h4>
+    <div class="addp"><input id="fpNew" maxlength="200" placeholder="What can your friends pray for?" aria-label="Prayer request for friends"><button class="btn small" id="fpAdd">Share</button></div>
+    <p class="rnote" style="margin-top:6px">Only your friends in the Friends league see these.</p>
+    ${fpr.mine.length ? `<h4 class="pv">Your requests</h4>${fpr.mine.map((x, i) => `<div class="fpr mine${x.answered ? ' ans' : ''}" data-i="${i}"><p class="fpt"></p>
+      <small>${x.answered ? 'Answered · Glory to God!' : x.count ? `${x.by.length ? esc(x.by.slice(0, 2).join(' and ')) + (x.count > 2 ? ` and ${x.count - 2} more` : '') : x.count + ' friend' + (x.count === 1 ? '' : 's')} prayed` : 'No one has prayed yet'} · ${ago(x.t)}</small>
+      <div class="fpb">${x.answered ? '' : '<button class="btn small green" data-ans>Answered</button>'}<button class="btn small white" data-rm>Remove</button></div></div>`).join('')}` : ''}
+    <h4 class="pv">Your friends' requests</h4>
+    ${items.length ? items.map((x, i) => `<div class="fpr${x.answered ? ' ans' : ''}" data-j="${i}"><div class="fph">${avatar(x.f, 30)}<b>${esc(x.f.name)}</b><small>${ago(x.t)}</small></div><p class="fpt"></p>
+      <div class="fpb">${x.answered ? '<span class="fpok">Answered! Glory to God</span>' : `<button class="btn small ${x.iPrayed ? 'white' : ''}" data-pray-f ${x.iPrayed ? 'disabled' : ''}>${x.iPrayed ? 'You prayed ✓' : 'I prayed'}</button>`}<span class="fpc">${x.count ? x.count + ' prayed' : ''}</span></div></div>`).join('')
+      : `<p class="note">${fpr.friends.length ? 'Your friends haven’t shared any requests yet.' : 'Add friends in the Friends league (Your progress) to see their requests.'}</p>`}`;
+  const body = $('#sheetBody');
+  body.querySelectorAll('.fpr.mine').forEach(el => { const x = fpr.mine[+el.dataset.i]; el.querySelector('.fpt').textContent = x.text;
+    const call = async (path, msg) => { try { await syncFetch(path, { method:'POST', body:JSON.stringify({ id:x.id }) }); fpr = await syncFetch('/prayers'); paintFriendPrayers(); toast(msg) } catch (e){ toast(e.message) } };
+    el.querySelector('[data-ans]')?.addEventListener('click', () => { call('/prayers/answer', 'Praise God!'); praise.unshift({ id:Date.now().toString(36), text:'Answered: ' + x.text, date:today() }); savePraise(); confetti() });
+    const rm = el.querySelector('[data-rm]'); rm.onclick = () => { if (!rm.dataset.sure){ rm.dataset.sure = 1; rm.textContent = 'Sure?'; return } call('/prayers/remove', 'Removed') };
+  });
+  body.querySelectorAll('.fpr[data-j]').forEach(el => { const x = items[+el.dataset.j]; el.querySelector('.fpt').textContent = x.text;
+    const b = el.querySelector('[data-pray-f]'); if (!b) return;
+    b.onclick = async () => {
+      b.disabled = true;
+      try {
+        const j = await syncFetch('/prayers/pray', { method:'POST', body:JSON.stringify({ code:x.f.code, id:x.id }) });
+        b.textContent = 'You prayed ✓'; b.classList.add('white'); el.querySelector('.fpc').textContent = j.count + ' prayed'; x.iPrayed = true; x.count = j.count;
+        const pr = store.get('selah.prayed', {}); pr[today()] = (pr[today()] || 0) + 1; store.set('selah.prayed', pr); challengeHit('pray');
+        toast(`${x.f.name} will see that you prayed`);
+      } catch (e){ b.disabled = false; toast(e.message) }
+    };
+  });
+  const add = async () => {
+    const t = $('#fpNew').value.trim(); if (!t) return;
+    try { await syncFetch('/prayers/add', { method:'POST', body:JSON.stringify({ text:t }) }); fpr = await syncFetch('/prayers'); paintFriendPrayers(); toast('Shared with your friends') } catch (e){ toast(e.message) }
+  };
+  $('#fpAdd').onclick = add; $('#fpNew').onkeydown = e => { if (e.key === 'Enter') add() };
+}
+
+/* ---------- prayer timer: quiet time with God, guided by ACTS, optional soft sound ---------- */
+const ACTS = [
+  ['Adoration', 'Praise God for who He is: His names, His goodness, His greatness.', 'PSA.145.3', '#FFB21A'],
+  ['Confession', 'Tell Him honestly where you have fallen short, and receive His forgiveness.', '1JN.1.9', '#8E7CFF'],
+  ['Thanksgiving', 'Thank Him for what He has done: big things and small things.', '1TH.5.18', '#3CCB9A'],
+  ['Supplication', 'Bring your requests for yourself, your family, your friends and the world.', 'PHP.4.6', '#2E8BFF'],
+];
+const XP_PTIMER = 5;
+let PT = null;
+function openPrayerTimer(){
+  const mins = store.get('selah.ptMins', 5), guided = store.get('selah.ptGuided', true), sound = store.get('selah.ptSound', true);
+  openSheet('Prayer timer', `<div style="text-align:center"><div class="dove" style="width:110px;margin:0 auto 6px">${DOVE}</div>
+    <p class="note" style="margin-bottom:16px">Set aside a few quiet minutes with God. Put the phone down when you’re ready; it will chime gently between steps.</p></div>
+    <h4 class="pv" style="margin-top:0">How long?</h4><div class="fpick" id="ptMin">${[3, 5, 10, 15, 30].map(m => `<button class="chip${m === mins ? ' on' : ''}" data-m="${m}">${m} min</button>`).join('')}</div>
+    <label class="ptopt"><input type="checkbox" id="ptG" ${guided ? 'checked' : ''}> <span><b>Guide me (ACTS)</b><small>Adoration, Confession, Thanksgiving, Supplication</small></span></label>
+    <label class="ptopt"><input type="checkbox" id="ptS" ${sound ? 'checked' : ''}> <span><b>Soft rain sound</b><small>Made on your phone; no download</small></span></label>
+    <button class="btn wide green" id="ptGo" style="margin-top:16px">Start praying</button>`);
+  $('#ptMin').querySelectorAll('.chip').forEach(c => c.onclick = () => { $('#ptMin').querySelectorAll('.chip').forEach(x => x.classList.remove('on')); c.classList.add('on') });
+  $('#ptGo').onclick = () => {
+    const m = +$('#ptMin .on').dataset.m, g = $('#ptG').checked, sd = $('#ptS').checked;
+    store.set('selah.ptMins', m); store.set('selah.ptGuided', g); store.set('selah.ptSound', sd);
+    closeSheet(); startPrayerTimer(m, g, sd);
+  };
+}
+function ptAudio(){
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const len = ctx.sampleRate * 4, buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    let last = 0; for (let i = 0; i < len; i++){ const w = Math.random() * 2 - 1; last = (last + 0.02 * w) / 1.02; d[i] = last * 3.2 }   // soft brown noise
+    const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+    const gain = ctx.createGain(); gain.gain.value = 0;
+    src.connect(lp).connect(gain).connect(ctx.destination); src.start();
+    gain.gain.linearRampToValueAtTime(0.22, ctx.currentTime + 3);
+    return { ctx, gain, stop(){ try { gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.2); setTimeout(() => ctx.close(), 1400) } catch {} } };
+  } catch { return null }
+}
+function chime(ctx){
+  try {
+    const c = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    [523.25, 783.99].forEach((f, i) => { const o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0, c.currentTime + i * 0.18); g.gain.linearRampToValueAtTime(0.25, c.currentTime + i * 0.18 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + i * 0.18 + 1.6);
+      o.connect(g).connect(c.destination); o.start(c.currentTime + i * 0.18); o.stop(c.currentTime + i * 0.18 + 1.7) });
+    buzz(40);
+  } catch {}
+}
+async function startPrayerTimer(mins, guided, sound){
+  const total = mins * 60000, ov = $('#ptOver');
+  PT = { start:Date.now(), total, guided, paused:0, pausedAt:0, step:-1, audio:sound ? ptAudio() : null, wake:null };
+  try { if (navigator.wakeLock) PT.wake = await navigator.wakeLock.request('screen') } catch {}
+  ov.classList.add('show');
+  ov.innerHTML = `<div class="lhead"><button id="ptX" aria-label="End prayer time">×</button><div class="lbar"><i id="ptBar" style="width:0"></i></div></div>
+    <div class="ptbody"><div class="ptring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="8"/><circle id="ptArc" cx="60" cy="60" r="52" fill="none" stroke="var(--green)" stroke-width="8" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/></svg>
+      <div class="ptc"><b id="ptLeft"></b><small id="ptStepN"></small></div></div>
+      <div class="ptstep" id="ptStep"></div></div>
+    <div class="lfoot"><button class="btn white wide" id="ptPause">Pause</button></div>`;
+  $('#ptX').onclick = () => endPrayerTimer(false);
+  $('#ptPause').onclick = () => {
+    if (PT.pausedAt){ PT.paused += Date.now() - PT.pausedAt; PT.pausedAt = 0; $('#ptPause').textContent = 'Pause'; PT.audio && PT.audio.gain.gain.linearRampToValueAtTime(0.22, PT.audio.ctx.currentTime + 1) }
+    else { PT.pausedAt = Date.now(); $('#ptPause').textContent = 'Resume'; PT.audio && PT.audio.gain.gain.linearRampToValueAtTime(0, PT.audio.ctx.currentTime + .6) }
+  };
+  const tick = () => {
+    if (!PT) return;
+    const el = (PT.pausedAt || Date.now()) - PT.start - PT.paused, left = Math.max(0, PT.total - el), frac = Math.min(1, el / PT.total);
+    const sl = Math.ceil(left / 1000); $('#ptLeft').textContent = `${Math.floor(sl / 60)}:${String(sl % 60).padStart(2, '0')}`;
+    $('#ptArc').setAttribute('stroke-dashoffset', (326.7 * frac).toFixed(1)); $('#ptBar').style.width = (frac * 100) + '%';
+    const step = PT.guided ? Math.min(3, Math.floor(frac * 4)) : 0;
+    if (step !== PT.step){
+      if (PT.step >= 0) chime(PT.audio && PT.audio.ctx);
+      PT.step = step; paintPtStep();
+    }
+    if (left <= 0) return endPrayerTimer(true);
+    PT.raf = setTimeout(tick, 500);
+  };
+  tick();
+}
+function paintPtStep(){
+  const box = $('#ptStep');
+  if (!PT.guided){ box.innerHTML = `<h2>Be still</h2><p>Talk to God about anything on your heart, and listen. There’s no rush.</p><div class="pverse"><p class="wait">Loading…</p><small></small></div>`; $('#ptStepN').textContent = ''; fillPtVerse('PSA.46.10'); return }
+  const [n, d, r, c] = ACTS[PT.step];
+  box.innerHTML = `<h2 style="color:${c}">${n}</h2><p>${esc(d)}</p><div class="pverse"><p class="wait">Loading…</p><small></small></div>`;
+  $('#ptStepN').textContent = `Step ${PT.step + 1} of 4`; $('#ptArc').setAttribute('stroke', c);
+  fillPtVerse(r);
+}
+function fillPtVerse(code){
+  const row = $('#ptStep .pverse'), r = refIdx(code);
+  getVerse(r).then(g => { row.querySelector('p').textContent = g.text; row.querySelector('small').textContent = `${g.ref} · ${ver.abbr}` })
+    .catch(() => { row.querySelector('p').textContent = kjvText(r); row.querySelector('small').textContent = refStr(r) + ' · KJV' })
+    .finally(() => row.querySelector('p').classList.remove('wait'));
+}
+function endPrayerTimer(done){
+  if (!PT) return;
+  clearTimeout(PT.raf); try { PT.wake && PT.wake.release() } catch {}
+  const audio = PT.audio, mins = Math.round(PT.total / 60000); PT = null;
+  const ov = $('#ptOver');
+  if (!done){ audio && audio.stop(); ov.classList.remove('show'); ov.innerHTML = ''; return }
+  chime(audio && audio.ctx); setTimeout(() => audio && audio.stop(), 1800);
+  const d = today(), first = !(prog.ptx === d);
+  if (first){ prog.ptx = d; addXP(XP_PTIMER) }
+  const pr = store.get('selah.prayed', {}); pr[d] = (pr[d] || 0) + 1; store.set('selah.prayed', pr); challengeHit('pray'); life('ptime');
+  ov.innerHTML = `<div class="lbody"><div class="lres"><div class="dove">${DOVE}</div><h2>Amen.</h2><p class="note">${mins} minutes with God. Selah: pause and let it settle.</p>
+    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${first ? XP_PTIMER : 0}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${todayTile()}</span></div><div class="tile" style="--t:#E85DA0"><b>Prayed</b><span>${Object.keys(pr).length}d</span></div></div></div></div>
+    <div class="lfoot"><button class="btn green wide" id="ptDone">Continue</button></div>`;
+  $('#ptDone').onclick = () => { ov.classList.remove('show'); ov.innerHTML = ''; if ($('#prayView').classList.contains('show')) renderPray() };
+}
+
 /* ---------- Names of God (meanings in plain words; the verse for each comes from the Bible data) ---------- */
 const NAMES = self.SELAH_NAMES || [];
 function openNames(){
@@ -2878,7 +3128,7 @@ function showNextBadge(){
   pop.innerHTML = `${medal(b, true)}<div><b>${b[0] === 'dc' ? 'Daily challenge' : 'Badge earned!'}</b><strong></strong><span></span></div>`; if (b[0] === 'dc') confetti();
   pop.querySelector('strong').textContent = b[1]; pop.querySelector('span').textContent = b[2];
   pop.classList.add('show'); pop.onclick = () => { hide(); openProgress() };
-  if (navigator.vibrate) try { navigator.vibrate(30) } catch {}
+  buzz(30);
   const hide = () => { clearTimeout(pop._t); pop.classList.remove('show'); setTimeout(() => { badgeBusy = false; showNextBadge() }, 350) };
   pop._t = setTimeout(hide, 3600);
 }
@@ -2899,7 +3149,7 @@ function bindBadgeGrid(){
 }
 
 /* ---------- Your progress + backup / restore ---------- */
-const BACKUP_KEYS = ['selah.theme', 'selah.praise', 'selah.hl', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
+const BACKUP_KEYS = ['selah.theme', 'selah.fast', 'selah.praise', 'selah.hl', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
 // streak calendar: orange = goal reached, blue = saved by a Shield of Faith, pale = read but goal not reached
 let calOffset = 0;
 function calendarHTML(){
@@ -2941,16 +3191,17 @@ function openProgress(){
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
   openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
     ${repairOpen() ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
-    <div id="calBox"></div>
-    <div id="acctBox"></div>
-    <div id="lgBox"></div>
     <div class="dcslot" style="margin-bottom:18px"></div>
-    <h4 class="pv" style="margin-top:0">Appearance</h4>
-    <div class="seg" id="themeSeg" role="group" aria-label="Appearance" style="margin-bottom:18px"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Night</button></div>
+    <div id="calBox"></div>
     <div class="shop"><div class="shico">${SHIELD_SVG}</div><div class="tx"><div class="t">Shield of Faith</div>
       <div class="d">Blocks the devil for one missed day, so your streak survives. You have <b id="shCount">${prog.shields || 0}</b> of ${SHIELD_MAX}. Free at 7, 30, 100 and 365-day streaks.</div></div>
       <button class="btn small" id="shBuy">${SHIELD_COST} XP</button></div>
     ${badgeGrid()}
+    <h4 class="pv" style="margin-top:22px">Friends and sync</h4>
+    <div id="acctBox"></div>
+    <div id="lgBox"></div>
+    <h4 class="pv" style="margin-top:6px">Appearance</h4>
+    <div class="seg" id="themeSeg" role="group" aria-label="Appearance" style="margin-bottom:18px"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Night</button></div>
     <h4 class="pv" style="margin-top:22px">Back up your progress</h4>
     <p class="rnote" style="margin:0 0 10px">Get a code that brings your streak, XP, plans, saved verses, Learn verses and prayer list back on a new phone or after reinstalling.</p>
     <button class="btn wide" id="bkSave">Back up now</button><div id="bkOut"></div>

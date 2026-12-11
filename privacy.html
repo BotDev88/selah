@@ -56,7 +56,7 @@
 
 <h2 id="what">2. What we collect and why</h2>
 <h3>On your device only (we never see it)</h3>
-<p>Your XP, streak, badges, reading plans, saved verses, highlights and notes, verses you are learning, course progress, prayers you write, answered prayers, settings (such as theme and Bible version) and listening speed. This is stored in your browser's local storage on your device. If you delete the app or clear your browser data, it is gone unless you made a backup or signed in.</p>
+<p>Your XP, streak, badges, reading plans, saved verses, highlights and notes, fasting records, verses you are learning, course progress, prayers you write, answered prayers, settings (such as theme and Bible version) and listening speed. This is stored in your browser's local storage on your device. If you delete the app or clear your browser data, it is gone unless you made a backup or signed in.</p>
 
 <h3>When you read the Bible or watch videos</h3>
 <p>The app asks our server (a Cloudflare Worker) for Bible text and videos, and the server passes the request on to the YouVersion Platform. These requests contain the Bible version and passage, not who you are. Like any website, the servers involved see your IP address and basic device details while handling the request. We do not store these requests or build a history of what you read.</p>
@@ -79,6 +79,8 @@
 
 <h3>If you use the Friends league (optional, needs sign-in)</h3>
 <p>The first time you open the league, we create a league profile with a random 6-letter friend code. When you add someone's code, you become friends with each other. Your friends can see your <b>first name, profile picture, current streak and this week's XP</b>, and nothing else: not your reading, prayers, notes or highlights. We keep the list of your friends so we can show the table. You can remove a friend at any time.</p>
+<h3>If you use Pray with friends (optional, needs sign-in)</h3>
+<p>Prayer requests you choose to share are stored on our server and shown only to your friends in the league, with how many friends prayed and their first names. Your private prayer list stays on your device. You can mark a shared request answered or remove it at any time, and requests are deleted when you delete your synced data.</p>
 
 <h3>What we do not do</h3>
 <p>No advertising, no tracking cookies, no analytics, no profiling, no automated decisions about you, and no selling or sharing of your information for advertising. We do not use your information to train AI.</p>
@@ -117,6 +119,7 @@
   <tr><td>Backup codes</td><td>30 days, then deleted automatically</td></tr>
   <tr><td>Sign-in sessions</td><td>Until you sign out, or 400 days</td></tr>
   <tr><td>Synced progress</td><td>Until you delete it, or 2 years after your last sync, then deleted automatically</td></tr>
+  <tr><td>Shared prayer requests</td><td>Until you remove them or delete your synced data (we keep your 30 most recent)</td></tr>
   <tr><td>League profile and friend list</td><td>Until you delete your synced data, or 2 years without use</td></tr>
   <tr><td>Unfinished sign-in attempts</td><td>15 minutes at most</td></tr>
 </table>
@@ -125,7 +128,7 @@
 <p>Wherever you live, you can:</p>
 <ul>
   <li><b>See and download your data:</b> Your progress → <b>Download my data</b>.</li>
-  <li><b>Delete your data:</b> Your progress → <b>Delete my synced data</b> removes your synced progress, your league profile and friend links, and signs out every device. Backup codes expire after 30 days. Data on your device is removed when you clear the app's data or delete the app.</li>
+  <li><b>Delete your data:</b> Your progress → <b>Delete my synced data</b> removes your synced progress, your league profile, friend links and shared prayer requests, and signs out every device. Backup codes expire after 30 days. Data on your device is removed when you clear the app's data or delete the app.</li>
   <li><b>Correct your data:</b> your name and picture come from YouVersion; change them there and sign in again.</li>
   <li><b>Withdraw consent</b> at any time, without affecting what was done before.</li>
   <li><b>Object or ask us to limit</b> how we use your information.</li>
