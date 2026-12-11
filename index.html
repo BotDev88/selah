@@ -975,6 +975,20 @@ const closeSheet = () => { wrap.classList.remove('open'); reading = null; clearI
 $('#sheetBg').onclick = closeSheet; $('#sheetX').onclick = closeSheet;
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet() });
 
+// poetry lines use a hanging indent (first line pulled left); make sure no line starts left of the page margin
+function fixHang(wrap){
+  if (!wrap) return;
+  const run = () => {
+    const left = wrap.getBoundingClientRect().left;
+    wrap.querySelectorAll('*').forEach(el => {
+      const cs = getComputedStyle(el), ti = parseFloat(cs.textIndent) || 0;
+      if (ti >= 0 || cs.display === 'inline') return;
+      const start = el.getBoundingClientRect().left + (parseFloat(cs.borderLeftWidth) || 0) + (parseFloat(cs.paddingLeft) || 0) + ti;
+      if (start < left - 0.5) el.style.paddingLeft = ((parseFloat(cs.paddingLeft) || 0) + (left - start)) + 'px';
+    });
+  };
+  run(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+}
 function cleanHTML(html){
   const doc = new DOMParser().parseFromString(html, 'text/html');
   doc.querySelectorAll('script,iframe,object,embed,link,meta,style').forEach(n => n.remove());
@@ -1031,6 +1045,7 @@ async function openChapter(b, c, o = {}){
       $('#sheetTitle').textContent = d.reference || `${bookName(b)} ${c+1}`;
       body.innerHTML = `<div class="yvwrap" data-slot="yv-bible-renderer" data-yv-sdk>${cleanHTML(d.content || '')}</div><p class="attr"></p>`;
       body.querySelector('.attr').textContent = vmeta.copyright || '';
+      fixHang(body.querySelector('.yvwrap'));
       if (o.v != null) body.querySelectorAll(`[v="${o.v + 1}"]`).forEach(n => n.classList.add('hl'));
     } catch (e){
       if (e.status === 404) body.innerHTML = '<div class="empty">This chapter is not in this version.</div>';
