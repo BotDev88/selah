@@ -371,7 +371,7 @@ I receive Your Spirit by faith, and I thank You. In Jesus' name, Amen.`,
   { id:'w-deliver-guide', cat:'Deliverance', title:'How to pray deliverance for someone', teach:true,
     intro:'Jesus set people free, and He sent His followers to do the same. Do it with love, humility and wisdom.',
     guide:[
-      ['Prepare yourself', '• Make sure you are right with God: confess, forgive, stay humble.\n• Pray beforehand, and fast if you can. Jesus said some kinds only come out by prayer (many Bibles add fasting).\n• Don’t go alone. Pray with a mature believer or with your church leaders.'],
+      ['Prepare yourself', '• Put on the armour of God and cover yourself, everyone praying with you and the person with the blood of Jesus (see Before every battle).\n\u2022 Make sure you are right with God: confess, forgive, stay humble.\n• Pray beforehand, and fast if you can. Jesus said some kinds only come out by prayer (many Bibles add fasting).\n• Don’t go alone. Pray with a mature believer or with your church leaders.'],
       ['Love and safety first', '• Only pray with the person’s permission, and for a child, with a parent present.\n• Never shout at, hold down, hurt, shame or frighten anyone. Speak to the enemy with authority, and to the person with gentleness.\n• Not every struggle is a demon. Depression, anxiety, trauma, addiction and illness often need doctors and counsellors as well as prayer. Pray, and encourage professional help. Never tell anyone to stop medication or treatment.\n• If someone is in danger of harming themselves or others, get emergency help first.'],
       ['Steps of freedom', '1. Lead them to Jesus. Freedom comes from Him; make sure they want Him as Lord.\n2. Repent: they confess sin and turn from it.\n3. Renounce: they say no out loud to any occult involvement, curses, vows or agreements with darkness, and give up anything connected to it.\n4. Forgive: they choose to forgive those who hurt them. Unforgiveness keeps doors open.\n5. Break the hold: in Jesus’ name, break every curse and ungodly tie, and close every door by His blood.\n6. Command: calmly command any evil spirit to leave in the name of Jesus Christ. Be specific if the Spirit shows you. Keep it short and confident.\n7. Fill: ask the Holy Spirit to fill every place that has been emptied.\n8. Bless and thank God.'],
       ['After deliverance', 'Freedom is kept by following Jesus: reading the Word, prayer, worship, a good church, and accountability. Jesus warned that an empty house can be re-entered, so help them stay filled and close to Him. Keep checking on them with love.'],
@@ -434,7 +434,23 @@ In Jesus' name, Amen.`,
   { id:'w-house', cat:'Protect your home', title:'House cleansing prayer', link:'house' },
   { id:'w-protect', cat:'Protect your home', title:'Prayer for protection', link:'protection' },
 );
-self.SELAH_WAR_CATS = ['Know your authority', 'The armour of God', 'Resist the devil', 'Power of the Holy Spirit', 'Deliverance', 'Healing', 'Protect your home'];
+self.SELAH_PRAYERS.push(
+  { id:'w-cover', cat:'Before every battle', title:'Covered by the blood, dressed in armour',
+    intro:'Pray this before you resist the enemy, pray for deliverance or healing, or cleanse your home. You never go into battle uncovered or unarmed.',
+    text:`Father, I come to You in the name of Jesus. Search my heart, and show me anything I need to confess. I confess it now and receive Your forgiveness. I forgive everyone who has hurt me.
+Lord Jesus, I plead Your precious blood over myself: my spirit, soul and body, my mind, my emotions and my will. By Your blood I am forgiven, cleansed, redeemed and made Yours.
+I cover with the blood of Jesus my family, [names], my home and everything You have given me, and everyone praying with me. As the blood on the doorposts protected Your people in Egypt, let Your blood be my covering now.
+I put on the whole armour of God: the belt of truth, the breastplate of righteousness, the shoes of the gospel of peace, the shield of faith, the helmet of salvation and the sword of the Spirit, which is Your Word.
+Holy Spirit, fill me afresh. Give me Your wisdom, discernment, love and boldness. Lead me in this battle and let nothing be done in my own strength.
+I submit to You, God, and I stand in the authority of Jesus. No weapon formed against us will prosper. We overcome by the blood of the Lamb and the word of our testimony.
+In the mighty name of Jesus, Amen.`,
+    guide:[
+      ['Why the blood of Jesus?', 'The Bible says we are forgiven and redeemed through His blood, that it cleanses us from all sin, that it gives us bold access to God, and that believers overcome the accuser by the blood of the Lamb. Covering yourself with the blood is not a magic formula. It is declaring by faith that you are forgiven, you belong to Jesus, and you stand under His protection, not your own.'],
+      ['Why the armour?', 'God tells us to put on the whole armour so we can stand. Every piece is Jesus Himself: His truth, His righteousness, His peace, faith in Him, His salvation and His Word. Put it on before you engage, and stay in it.'],
+    ],
+    refs:['EPH.1.7', '1JN.1.7', 'HEB.10.19', 'EXO.12.13', 'REV.12.11', 'EPH.6.11', 'EPH.6.13'] },
+);
+self.SELAH_WAR_CATS = ['Before every battle', 'Know your authority', 'The armour of God', 'Resist the devil', 'Power of the Holy Spirit', 'Deliverance', 'Healing', 'Protect your home'];
 // Sword of the Spirit: verses to speak out loud in battle (references only; the text comes from the Bible data)
 self.SELAH_SWORD = [
   ['Victory', ['ROM.8.37', '1CO.15.57', '2CO.2.14', '1JN.5.4', 'REV.12.11']],
