@@ -227,3 +227,21 @@ Readers can sign in with their YouVersion account to keep their progress safe an
 
 ## Privacy policy
 `privacy.html` is written for readers worldwide (GDPR and UK GDPR, POPIA, US state laws including California, LGPD, PIPEDA and others). It explains what stays on the device, what is sent and why, how long it's kept, and how to download or delete it. It reads `owner`, `ownerCountry` and `privacyEmail` from `config.js`, and it's linked from the sign-in card and the bottom of Your progress. Update its date if you change what the app collects.
+
+## Highlights and notes
+- In any chapter, **tap a verse** to get the highlight bar: 4 colours (yellow, green, blue, pink), ✕ to remove, and **+ Note**. A small note icon marks verses with a note; tap it to read or edit.
+- Highlights are saved by reference, so they show in every Bible version (`selah.hl`, included in backups and sync).
+- **Saved** now has two views: **Verses** and **Highlights & notes** (newest first, with the verse text, your note, open chapter and remove).
+
+## Streak calendar
+- **Your progress** shows a month calendar: orange = goal reached (joined up for streaks), blue = saved by a Shield of Faith, pale = read a little, outlined = today. Use ‹ › to look at earlier months.
+
+## Verse of the Day notification
+- The daily notification already shows the full verse in your chosen version (fetched through the Worker when it arrives), with the built-in KJV when offline.
+
+## Friends league (needs sign-in)
+- **Your progress → Friends league** shows a weekly XP table of you and your friends. It resets every Monday, with gold, silver and bronze for the top three.
+- Everyone gets a 6-letter **friend code**. **Invite a friend** shares a message with the code and a link (`…/#friend=CODE`) that opens the league and adds you. You can also type a code under **Add a friend**. Friends are mutual; **Edit friends** removes one (up to 50 friends).
+- Friends see only first name, picture, streak and this week's XP. Weekly XP is sent with sync. New badge: **Fellowship** (add a friend).
+- Worker routes: `GET /friends`, `POST /friends/add`, `POST /friends/remove`. KV keys: `p:` (league profile) and `fc:` (friend code → user). **Delete my synced data** also removes the league profile and takes you out of your friends' lists.
+- Storage writes: a reader who uses the league adds about one write per sync. On Cloudflare's free plan (1,000 writes a day), plan on roughly 100–200 active daily readers before moving to Workers Paid.

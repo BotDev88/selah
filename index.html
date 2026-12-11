@@ -116,6 +116,53 @@ svg{display:block}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;padding:7px 14px;border-radius:14px;font-size:14px;font-weight:800;background:#ffffffd9;color:var(--ink);border:2px solid #ffffff;box-shadow:0 3px 0 #0000001f}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cal{border:2px solid var(--line);border-radius:18px;padding:12px 12px 10px;margin:0 0 18px;box-shadow:0 4px 0 var(--line);background:var(--card)}
+.cal .chd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal .chd b{font-size:17px;font-weight:900}
+.cal .chd button{width:36px;height:36px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font-size:20px;font-weight:900}
+.cal .chd button:disabled{opacity:.35}
+.cal .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal .wd{font-size:11px;font-weight:900;color:var(--muted);text-transform:uppercase;padding-bottom:2px}
+.cal .d{aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:900;color:var(--muted);position:relative}
+.cal .d.part{background:var(--warm);color:#E07B00}
+.cal .d.met{background:#FF9F1A;color:#fff}
+.cal .d.met.l{border-top-right-radius:6px;border-bottom-right-radius:6px}.cal .d.met.r{border-top-left-radius:6px;border-bottom-left-radius:6px}
+.cal .d.shd{background:var(--blue);color:#fff}
+.cal .d.today{box-shadow:0 0 0 2.5px var(--ink) inset}
+.cal .d.fut{opacity:.45}
+.cal .key{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;margin-top:10px;font-size:12px;font-weight:800;color:var(--muted)}
+.cal .key i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.hlc-y{--hc:#FFE066}.hlc-g{--hc:#9BE38A}.hlc-b{--hc:#9CCBFF}.hlc-p{--hc:#FFB3D1}
+.sheet .body .hlc-y,.sheet .body .hlc-g,.sheet .body .hlc-b,.sheet .body .hlc-p,.yvwrap .hlc-y,.yvwrap .hlc-g,.yvwrap .hlc-b,.yvwrap .hlc-p{background:color-mix(in srgb,var(--hc) 70%,transparent)!important;border-radius:4px}
+html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34%,transparent)!important}
+.sheet .body [data-vn]{cursor:pointer}
+.sheet .body .vsel{text-decoration:underline dotted 2px;text-underline-offset:4px}
+.nmark{border:0;background:none;color:#E07B00;width:26px;height:22px;padding:0;vertical-align:-4px;cursor:pointer}.nmark svg{width:18px;height:18px}
+.hlbar{border-top:2px solid var(--line);padding:10px 14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card)}
+.hlbar[hidden]{display:none}
+.hlbar .hlv{font-weight:900;font-size:14px;color:var(--muted);margin-right:2px}
+.hlsw{width:34px;height:34px;border-radius:50%;border:3px solid var(--card);background:var(--hc);box-shadow:0 0 0 2px var(--line)}
+.hlsw.on{box-shadow:0 0 0 3px var(--ink)}
+.hlbtn{height:36px;min-width:36px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);font:inherit;font-weight:900;font-size:14px;padding:0 10px}
+.hlbtn:disabled{opacity:.4}.hlbtn.wide{margin-left:auto}
+.hlnote{width:100%}.hlnote b{display:block;font-size:14px;margin-bottom:6px}
+.hlnote textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:14px;padding:10px;font:inherit;font-size:16px;font-weight:700;background:var(--soft);color:var(--ink)}
+.hlrow{display:flex;gap:8px;align-items:center;margin-top:8px}
+.hlcard{border-left-width:8px}.hlc-edge-y{border-left-color:#FFD43B}.hlc-edge-g{border-left-color:#6FD15A}.hlc-edge-b{border-left-color:#5AAEFF}.hlc-edge-p{border-left-color:#FF8DBA}.hlc-edge-n{border-left-color:#E07B00}
+.hlnotetx{margin-top:8px;padding:8px 10px;border-radius:12px;background:var(--warm);font-size:15px;font-weight:700;white-space:pre-wrap}
+.lghead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px}.lghead b{font-size:20px;font-weight:900}.lghead span{font-size:13px;font-weight:800;color:var(--muted)}
+.lgtable{border:2px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 0 var(--line)}
+.lgrow{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:2px solid var(--line);background:var(--card)}.lgrow:last-child{border-bottom:0}
+.lgrow.you{background:var(--tint)}
+.lrank,.lmedal{width:26px;text-align:center;font-weight:900;color:var(--muted);flex:none}
+.lmedal{height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px}.lmedal.m0{background:#FFB21A}.lmedal.m1{background:#AAB4C3}.lmedal.m2{background:#D9894A}
+.lav{border-radius:50%;overflow:hidden;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;flex:none}.lav img{width:100%;height:100%;object-fit:cover}
+.lname{flex:1;min-width:0;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lstreak{font-size:13px;font-weight:900;color:#E07B00}.lxp{font-weight:900;color:var(--blue);min-width:56px;text-align:right}
+.lrm{border:0;background:var(--badbg);color:var(--red);width:30px;height:30px;border-radius:10px;font-weight:900}
+.linkbtn{border:0;background:none;font:inherit;font-size:14px;font-weight:900;color:var(--blue)}
+.lgcode{display:flex;align-items:center;justify-content:space-between;gap:12px;border:2px dashed var(--line);border-radius:16px;padding:10px 12px}
+.lgcode b{font-size:26px;letter-spacing:.12em;font-weight:900}
 .acct{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 var(--line);margin-bottom:12px;background:var(--card)}
 .acct .aimg{width:48px;height:48px;border-radius:50%;flex:none;overflow:hidden;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px}
 .acct .aimg img{width:100%;height:100%;object-fit:cover}.acct .aicon svg{width:30px;height:30px}
@@ -428,6 +475,7 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
   <section class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
     <header><button id="sheetPrev" aria-label="Previous chapter" hidden>‹</button><h2 id="sheetTitle"></h2><button id="sheetNext" aria-label="Next chapter" hidden>›</button><button id="sheetX" aria-label="Close">×</button></header>
     <div class="body" id="sheetBody"></div>
+    <div class="hlbar" id="hlBar" hidden></div>
     <div class="foot" id="sheetFoot" hidden></div>
   </section>
 </div>
@@ -1195,13 +1243,13 @@ async function copy(st){ try { await navigator.clipboard.writeText(plain(st)); t
 /* ---------- sheet ---------- */
 const wrap = $('#sheetWrap');
 function openSheet(title, html, opts = {}){
-  stopListen();
+  stopListen(); closeHlBar();
   $('#sheetTitle').textContent = title; $('#sheetBody').innerHTML = html;
   $('#sheetPrev').hidden = $('#sheetNext').hidden = !opts.nav;
   $('#sheetFoot').hidden = !opts.foot; $('#sheetFoot').innerHTML = opts.foot || '';
   wrap.classList.add('open'); $('#sheetBody').scrollTop = 0;
 }
-const closeSheet = () => { stopListen(); wrap.classList.remove('open'); reading = null; clearInterval(readTimer) };
+const closeSheet = () => { stopListen(); closeHlBar(); wrap.classList.remove('open'); reading = null; clearInterval(readTimer) };
 $('#sheetBg').onclick = closeSheet; $('#sheetX').onclick = closeSheet;
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet() });
 
@@ -1271,7 +1319,7 @@ async function openChapter(b, c, o = {}){
   };
   const body = $('#sheetBody');
   if (vid === 'kjv'){
-    body.innerHTML = KJV[b][1][c].map((t, i) => `<p class="${i === o.v ? 'hl' : ''}"><sup>${i+1}</sup>${esc(t)}</p>`).join('')
+    body.innerHTML = KJV[b][1][c].map((t, i) => `<p data-vn="${i+1}" class="${i === o.v ? 'hl' : ''}"><sup>${i+1}</sup>${esc(t)}</p>`).join('')
       + `<p class="attr">${esc(KJV_VER.title)}. ${esc(KJV_VER.copyright)}</p>`;
   } else {
     try {
@@ -1288,13 +1336,14 @@ async function openChapter(b, c, o = {}){
       else {   // offline or the service is down: fall back to the built-in KJV so reading (and plans) still work
         $('#sheetTitle').textContent = `${bookName(b)} ${c+1}`;
         body.innerHTML = '<p class="note" style="font-family:var(--font);font-size:14px">You\'re offline, so this chapter is shown in the built-in KJV.</p>'
-          + KJV[b][1][c].map((t, i) => `<p class="${i === o.v ? 'hl' : ''}"><sup>${i+1}</sup>${esc(t)}</p>`).join('')
+          + KJV[b][1][c].map((t, i) => `<p data-vn="${i+1}" class="${i === o.v ? 'hl' : ''}"><sup>${i+1}</sup>${esc(t)}</p>`).join('')
           + `<p class="attr">${esc(KJV_VER.title)}. ${esc(KJV_VER.copyright)}</p>`;
         const ab = $('#sheetFoot span'); if (ab) ab.textContent = 'KJV';
       }
     }
   }
   addListenBar(body, b, c);
+  applyHighlights(body, b, c); bindVerseTaps(body, b, c);
   const h = body.querySelector('.hl'); body.scrollTop = h ? h.offsetTop - 90 : 0;
   // unlock "Mark as read" after the bottom is reached and enough time has passed (about 6 words a second at most)
   if (mb && !planDone && reading && reading.b === b && reading.c === c){
@@ -1522,16 +1571,109 @@ function step(dir){
 $('#sheetPrev').onclick = () => step(-1); $('#sheetNext').onclick = () => step(1);
 
 /* ---------- saved ---------- */
-let svSort = 'new', svQuery = '';
+/* ---------- highlights and notes (stored by verse reference, so they show in every Bible version) ---------- */
+const HL_COLS = { y:'Yellow', g:'Green', b:'Blue', p:'Pink' };
+let hls = store.get('selah.hl', {});
+const saveHl = () => store.set('selah.hl', hls);
+const hlKey = (b, c, v) => `${b}.${c}.${v}`;                      // v is 1-based (the verse number shown)
+let hlSel = null;
+function applyHighlights(body, b, c){
+  if (!body) return;
+  body.querySelectorAll('[data-vn]').forEach(el => { el.classList.remove('hlc-y', 'hlc-g', 'hlc-b', 'hlc-p', 'vsel') });
+  body.querySelectorAll('.nmark').forEach(n => n.remove());
+  for (const [k, h] of Object.entries(hls)){
+    const [hb, hc, hv] = k.split('.').map(Number); if (hb !== b || hc !== c) continue;
+    const els = [...body.querySelectorAll(`[data-vn="${hv}"]`)]; if (!els.length) continue;
+    if (h.c) els.forEach(el => el.classList.add('hlc-' + h.c));
+    if (h.n){ const m = document.createElement('button'); m.className = 'nmark'; m.dataset.nv = hv; m.setAttribute('aria-label', 'Note on verse ' + hv);
+      m.innerHTML = '<svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5z" fill="currentColor"/><path d="M8 11h8M8 15h6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
+      els[els.length - 1].after(m) }
+  }
+}
+function bindVerseTaps(body, b, c){
+  body.onclick = e => {
+    if (e.target.closest('a,button:not(.nmark),.listen,input,textarea')) return;
+    const nm = e.target.closest('.nmark'), el = nm ? null : e.target.closest('[data-vn]');
+    const v = nm ? +nm.dataset.nv : el ? +el.dataset.vn : 0;
+    if (!v) return closeHlBar();
+    if (hlSel && hlSel.v === v && !nm) return closeHlBar();
+    hlSel = { b, c, v, body };
+    body.querySelectorAll('.vsel').forEach(x => x.classList.remove('vsel'));
+    body.querySelectorAll(`[data-vn="${v}"]`).forEach(x => x.classList.add('vsel'));
+    nm ? openNoteEditor() : paintHlBar();
+  };
+}
+function paintHlBar(){
+  const bar = $('#hlBar'), h = hls[hlKey(hlSel.b, hlSel.c, hlSel.v)] || {};
+  bar.hidden = false;
+  bar.innerHTML = `<span class="hlv">Verse ${hlSel.v}</span>${Object.entries(HL_COLS).map(([k, n]) => `<button class="hlsw hlc-${k}${h.c === k ? ' on' : ''}" data-c="${k}" aria-label="${n} highlight"></button>`).join('')}
+    <button class="hlbtn" data-c="" aria-label="Remove highlight"${h.c ? '' : ' disabled'}>✕</button><button class="hlbtn wide" id="hlNote">${h.n ? 'Edit note' : '+ Note'}</button>`;
+  bar.querySelectorAll('[data-c]').forEach(btn => btn.onclick = () => setHl({ c:btn.dataset.c }));
+  $('#hlNote').onclick = openNoteEditor;
+}
+function setHl(patch){
+  const k = hlKey(hlSel.b, hlSel.c, hlSel.v), h = { ...(hls[k] || {}), ...patch, t:Date.now() };
+  if (!h.c && !h.n) delete hls[k]; else hls[k] = h;
+  saveHl(); applyHighlights(hlSel.body, hlSel.b, hlSel.c);
+  hlSel.body.querySelectorAll(`[data-vn="${hlSel.v}"]`).forEach(x => x.classList.add('vsel'));
+  paintHlBar();
+}
+function openNoteEditor(){
+  const bar = $('#hlBar'), h = hls[hlKey(hlSel.b, hlSel.c, hlSel.v)] || {};
+  bar.hidden = false;
+  bar.innerHTML = `<div class="hlnote"><b>Note on ${esc(bookName(hlSel.b))} ${hlSel.c + 1}:${hlSel.v}</b><textarea id="hlTx" maxlength="2000" placeholder="What is God saying to you here?"></textarea>
+    <div class="hlrow">${h.n ? '<button class="hlbtn" id="hlDel">Delete note</button>' : ''}<span style="flex:1"></span><button class="btn white small" id="hlCancel">Cancel</button><button class="btn small" id="hlSave">Save</button></div></div>`;
+  $('#hlTx').value = h.n || ''; setTimeout(() => $('#hlTx').focus(), 50);
+  $('#hlCancel').onclick = paintHlBar;
+  $('#hlSave').onclick = () => { setHl({ n:$('#hlTx').value.trim() }); toast('Note saved') };
+  if ($('#hlDel')) $('#hlDel').onclick = () => { setHl({ n:'' }); toast('Note deleted') };
+}
+function closeHlBar(){
+  hlSel = null; const bar = $('#hlBar'); if (bar){ bar.hidden = true; bar.innerHTML = '' }
+  document.querySelectorAll('#sheetBody .vsel').forEach(x => x.classList.remove('vsel'));
+}
+// "Highlights" list in Saved
+function paintHighlightList(){
+  const box = $('#svList'); if (!box) return;
+  const list = Object.entries(hls).map(([k, h]) => ({ k, h, r:k.split('.').map(Number) })).sort((a, b) => b.h.t - a.h.t);
+  if (!list.length){ box.innerHTML = `<div class="empty" style="padding:30px 0">Tap any verse in a chapter to highlight it or add a note.</div>`; return }
+  box.innerHTML = list.map(({ k, h, r }) => `<div class="svc hlcard hlc-edge-${h.c || 'n'}" data-k="${k}"><span class="ref">${esc(bookName(r[0]))} ${r[1] + 1}:${r[2]}<small>${h.c ? HL_COLS[h.c] : 'Note'}</small></span>
+      <div class="tx wait">Loading…</div>${h.n ? `<div class="hlnotetx"></div>` : ''}
+      <div class="ft"><button class="svb chap" aria-label="Open chapter">${ICON.book}</button><button class="svb del" aria-label="Remove">${TRASH}</button></div></div>`).join('');
+  box.querySelectorAll('.hlcard').forEach(card => {
+    const k = card.dataset.k, h = hls[k], [b, c, v] = k.split('.').map(Number), r = [b, c, v - 1];
+    if (h.n) card.querySelector('.hlnotetx').textContent = h.n;
+    getVerse(r, ver.id).then(g => g.text).catch(() => kjvText(r)).then(t => { const tx = card.querySelector('.tx'); tx.textContent = t; tx.classList.remove('wait') });
+    card.querySelector('.tx').onclick = () => card.classList.toggle('open');
+    card.querySelector('.chap').onclick = () => openChapter(b, c, { v:v - 1 });
+    const del = card.querySelector('.del');
+    del.onclick = () => {
+      if (!del.classList.contains('sure')){ del.classList.add('sure'); toast('Tap the bin again to remove'); setTimeout(() => del.classList.remove('sure'), 3000); return }
+      delete hls[k]; saveHl(); paintHighlightList();
+    };
+  });
+}
+
+let svSort = 'new', svQuery = '', svView = 'verses';
 const TRASH = '<svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
 function openSaved(){
-  if (!saved.length) return openSheet('Saved verses', `<div class="empty"><div class="dove">${DOVE}</div>Double-tap a verse or tap the heart to save it here.</div>`);
+  const nh = Object.keys(hls).length;
+  if (!saved.length && !nh) return openSheet('Saved', `<div class="empty"><div class="dove">${DOVE}</div>Double-tap a verse or tap the heart to save it here. Tap any verse in a chapter to highlight it or add a note.</div>`);
+  if (!saved.length) svView = 'hl';
+  const views = `<div class="seg" role="group" aria-label="Show" style="margin:0 0 12px"><button data-view="verses">Verses (${saved.length})</button><button data-view="hl">Highlights &amp; notes (${nh})</button></div>`;
+  if (svView === 'hl'){
+    openSheet('Saved', views + '<div id="svList"></div>');
+    bindSavedViews(); paintHighlightList(); return;
+  }
   const tools = `<div class="svtools">${saved.length > 5 ? `<input id="svQ" type="search" placeholder="Search saved verses" aria-label="Search saved verses" autocomplete="off">` : ''}
     <div class="seg" role="group" aria-label="Sort"><button data-sort="new">Newest</button><button data-sort="bible">Bible order</button></div></div><div id="svList"></div>`;
-  openSheet(`Saved verses (${saved.length})`, tools);
+  openSheet('Saved', views + tools); bindSavedViews();
   const q = $('#svQ'); if (q){ q.value = svQuery; q.oninput = () => { svQuery = q.value; paintSaved(); loadAllSaved() } }
   $('#sheetBody').querySelectorAll('[data-sort]').forEach(b => b.onclick = () => { svSort = b.dataset.sort; paintSaved() });
   paintSaved();
+}
+function bindSavedViews(){
+  $('#sheetBody').querySelectorAll('[data-view]').forEach(b => { b.classList.toggle('on', b.dataset.view === svView); b.onclick = () => { svView = b.dataset.view; openSaved() } });
 }
 function paintSaved(){
   $('#sheetBody').querySelectorAll('[data-sort]').forEach(b => b.classList.toggle('on', b.dataset.sort === svSort));
@@ -1570,7 +1712,7 @@ function paintSaved(){
       saved.splice(+card.dataset.i, 1); store.set('selah.saved', saved);
       document.querySelectorAll('.like.liked').forEach(l => l.classList.remove('liked'));
       if (!saved.length) return openSaved();
-      $('#sheetTitle').textContent = `Saved verses (${saved.length})`; paintSaved();
+      openSaved();
     };
   });
 }
@@ -2549,6 +2691,7 @@ const BADGES = [
   ['quiz10',  'Scholar',            'Get 10 perfect quiz scores',      '#2391AA', 'star',  s => [s.quizPerfect, 10]],
   ['dc7',     'Challenger',         'Complete 7 daily challenges',     '#FF9F1A', 'flag',  s => [s.dc, 7]],
   ['people',  'Cloud of Witnesses', 'Pass the People of the Bible test','#D9771F', 'hands', s => [s.people, 1]],
+  ['friend1', 'Fellowship',         'Add a friend in the Friends league', '#FFB21A', 'heart', s => [s.friends, 1]],
   ['shield1', 'Shielded',           'Block the devil with a shield',   '#2E8BFF', 'shield',s => [s.blocked, 1]],
   ['repair1', 'Restored',           'Restore a stolen streak',         '#16A085', 'undo',  s => [s.repaired, 1]],
   ['xp1k',    'Shining Light',      'Earn 1,000 XP in total',          '#FFB21A', 'bolt',  s => [s.xp, 1000]],
@@ -2566,7 +2709,7 @@ function badgeStats(){
   const L = prog.life || {}, plansDone = Object.keys(plans).filter(id => { try { const s = stats(id); return s.count >= s.len } catch { return false } }).length;
   return { goalDays:Object.keys(prog.days).filter(goalMet).length, best:Math.max(bestStreak(), streak()), cards:L.cards || 0, ch:L.ch || 0, plans:plansDone,
     saved:saved.length, mastered:mem.filter(m => m.level >= 5).length, books:books.final ? 1 : 0, prayed:Object.keys(store.get('selah.prayed', {})).length,
-    answered:myPrayers.filter(p => p.answered).length, vids:L.vf || 0, dc:L.dc || 0, people:people.final ? 1 : 0, quiz:L.quiz || 0, quizPerfect:L.quizPerfect || 0, blocked:L.blocked || 0, repaired:L.repaired || 0, xp:L.xp || 0 };
+    answered:myPrayers.filter(p => p.answered).length, vids:L.vf || 0, dc:L.dc || 0, friends:L.friends || 0, people:people.final ? 1 : 0, quiz:L.quiz || 0, quizPerfect:L.quizPerfect || 0, blocked:L.blocked || 0, repaired:L.repaired || 0, xp:L.xp || 0 };
 }
 let badgeQ = [], badgeTimer = 0, badgeBusy = false;
 function badgeSoon(){ clearTimeout(badgeTimer); badgeTimer = setTimeout(checkBadges, 700) }
@@ -2611,7 +2754,36 @@ function bindBadgeGrid(){
 }
 
 /* ---------- Your progress + backup / restore ---------- */
-const BACKUP_KEYS = ['selah.theme', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
+const BACKUP_KEYS = ['selah.theme', 'selah.hl', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
+// streak calendar: orange = goal reached, blue = saved by a Shield of Faith, pale = read but goal not reached
+let calOffset = 0;
+function calendarHTML(){
+  const now = new Date(), first = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
+  const days = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate(), lead = (first.getDay() + 6) % 7, t = today();
+  const met = d => (prog.days[d] || 0) >= DAILY_GOAL, shd = d => (prog.shielded || []).includes(d) && !met(d);
+  const earliest = Object.keys(prog.days).sort()[0];
+  const canBack = earliest && earliest < today(first);
+  let cells = ['M', 'T', 'W', 'T', 'F', 'S', 'S'].map(w => `<div class="wd">${w}</div>`).join('') + '<div></div>'.repeat(lead);
+  let n = 0, xp = 0;
+  for (let i = 1; i <= days; i++){
+    const d = today(new Date(first.getFullYear(), first.getMonth(), i)), on = goalMet(d);
+    const cls = met(d) ? 'met' : shd(d) ? 'shd' : (prog.days[d] || 0) > 0 ? 'part' : '';
+    const link = on && goalMet(addDays(d, 1)) && (lead + i) % 7 !== 0 ? ' l' : '', linkR = on && goalMet(addDays(d, -1)) && (lead + i) % 7 !== 1 ? ' r' : '';
+    if (on) n++; xp += prog.days[d] || 0;
+    cells += `<div class="d ${cls}${cls === 'met' ? link + linkR : ''}${d === t ? ' today' : ''}${d > t ? ' fut' : ''}" title="${d}: ${fmtXP(prog.days[d] || 0)} XP">${i}</div>`;
+  }
+  const title = first.toLocaleDateString(undefined, { month:'long', year:'numeric' });
+  return `<div class="cal"><div class="chd"><button id="calPrev" aria-label="Previous month" ${canBack ? '' : 'disabled'}>‹</button><b>${esc(title)}</b><button id="calNext" aria-label="Next month" ${calOffset >= 0 ? 'disabled' : ''}>›</button></div>
+    <div class="grid">${cells}</div>
+    <div class="key"><span><i style="background:#FF9F1A"></i>Goal reached</span><span><i style="background:var(--blue)"></i>Shield used</span><span><i style="background:var(--warm);box-shadow:0 0 0 1px #E07B00 inset"></i>Read a little</span></div>
+    <p class="rnote" style="text-align:center;margin:8px 0 0">${n} streak day${n === 1 ? '' : 's'} · ${fmtXP(xp)} XP this month</p></div>`;
+}
+function bindCalendar(){
+  const box = $('#calBox'); if (!box) return;
+  box.innerHTML = calendarHTML();
+  $('#calPrev').onclick = () => { calOffset--; bindCalendar() };
+  $('#calNext').onclick = () => { if (calOffset < 0){ calOffset++; bindCalendar() } };
+}
 function bestStreak(){
   const ds = Object.keys(prog.days).filter(goalMet).sort(); let best = 0, run = 0, prev = null;
   for (const d of ds){ run = prev && dayDiff(prev, d) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d }
@@ -2624,7 +2796,9 @@ function openProgress(){
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
   openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
     ${repairOpen() ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
+    <div id="calBox"></div>
     <div id="acctBox"></div>
+    <div id="lgBox"></div>
     <div class="dcslot" style="margin-bottom:18px"></div>
     <h4 class="pv" style="margin-top:0">Appearance</h4>
     <div class="seg" id="themeSeg" role="group" aria-label="Appearance" style="margin-bottom:18px"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Night</button></div>
@@ -2650,7 +2824,8 @@ function openProgress(){
   };
   $('#bkSave').onclick = backupNow;
   $('#bkLoad').onclick = restoreNow;
-  paintRepair($('#pRepair')); bindBadgeGrid(); paintChallenge(); paintAccount();
+  paintRepair($('#pRepair')); bindBadgeGrid(); paintChallenge(); paintAccount(); calOffset = 0; bindCalendar();
+  const lb = $('#lgBox'); if (lb){ lb.innerHTML = leagueCardHTML(); const o = $('#lgOpen'); if (o) o.onclick = openLeague }
   const paintTh = () => $('#themeSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.th === store.get('selah.theme', 'auto')));
   $('#themeSeg').querySelectorAll('button').forEach(b => b.onclick = () => { store.set('selah.theme', b.dataset.th); applyTheme(); paintTh() });
   paintTh();
@@ -2680,7 +2855,7 @@ function signedOutHere(){ try { localStorage.removeItem('selah.account'); localS
 async function pushSync(keepalive = false){
   if (!acct()) return;
   clearTimeout(syncTimer);
-  const body = JSON.stringify({ data:collectBackup(), meta:{ xp:Math.floor(prog.total), streak:streak() } });
+  const body = JSON.stringify({ data:collectBackup(), meta:{ xp:Math.floor(prog.total), streak:streak(), week:weekStart(), wxp:weekXP() } });
   try {
     const j = await syncFetch('/sync', { method:'PUT', body, keepalive:keepalive && body.length < 60000 });
     setSync({ at:j.updated, dirty:false, pushedAt:Date.now() }); paintAccount();
@@ -2790,11 +2965,85 @@ function syncBoot(){
   const msg = localStorage.getItem('selah.syncMsg'); if (msg){ localStorage.removeItem('selah.syncMsg'); setTimeout(() => toast(msg), 600) }
   if (localStorage.getItem('selah.justSignedIn')){ localStorage.removeItem('selah.justSignedIn'); afterSignIn() }
   else syncOnOpen();
-  pollSignIn();
+  pollSignIn(); friendLink(); addEventListener('hashchange', friendLink);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden){ if (acct() && syncState().dirty) pushSync(true) }
     else { pollSignIn(); if (acct()) syncOnOpen() }
   });
+}
+
+/* ---------- friends league: weekly XP with friends (needs sign-in) ---------- */
+const weekStart = () => { const d = new Date(); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return today(d) };   // this Monday
+function weekXP(){ const ws = weekStart(); return Math.floor(Object.entries(prog.days).filter(([d]) => d >= ws).reduce((a, [, x]) => a + x, 0) + 1e-9) }
+let league = null;
+function leagueCardHTML(){
+  if (!API) return '';
+  if (!acct()) return `<button class="offer prow" id="lgOpen" style="margin-bottom:18px"><div class="ico" style="background:#FFB21A"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.crown}</svg></div><div class="tx"><div class="t">Friends league</div><div class="d">Sign in to race your friends for XP each week</div></div><span class="chev2">›</span></button>`;
+  return `<button class="offer prow" id="lgOpen" style="margin-bottom:18px"><div class="ico" style="background:#FFB21A"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.crown}</svg></div><div class="tx"><div class="t">Friends league</div><div class="d">${weekXP()} XP this week · tap to see the table</div></div><span class="chev2">›</span></button>`;
+}
+function daysLeft(){ const ws = new Date(weekStart() + 'T00:00'); const end = new Date(ws); end.setDate(end.getDate() + 7); return Math.max(1, Math.ceil((end - new Date()) / 86400000)) }
+const avatar = (p, size = 40) => { const pic = (p.pic || '').replace(/\{width\}|\{height\}/g, String(size * 2));
+  return `<span class="lav" style="width:${size}px;height:${size}px">${pic ? `<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer">` : esc((p.name || '?')[0])}</span>` };
+async function openLeague(){
+  if (!acct()){
+    openSheet('Friends league', `<div style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 10px">${DOVE}</div>
+      <p style="font-size:18px;margin-bottom:6px"><b>Race your friends for XP each week.</b></p>
+      <p class="note" style="margin-bottom:18px">Sign in with YouVersion, share your friend code, and see who read the most this week. The table resets every Monday.</p>
+      <button class="btn wide yvbtn" id="lgIn">Sign in with YouVersion</button></div>`);
+    $('#lgIn').onclick = startSignIn; return;
+  }
+  openSheet('Friends league', '<div class="empty">Loading…</div>');
+  try {
+    await pushSync();                                   // make sure our own number is fresh
+    league = await syncFetch('/friends');
+    paintLeague();
+    if (league.me.week !== weekStart() || league.me.wxp !== weekXP()) pushSync();   // first visit: share this week's number
+    const pend = sessionStorage.getItem('selah.addFriend'); if (pend){ sessionStorage.removeItem('selah.addFriend'); addFriend(pend) }
+  } catch (e){ $('#sheetBody').innerHTML = `<div class="empty">${esc(e.message || 'Could not load the league')}</div>` }
+}
+function paintLeague(editing = false){
+  const ws = weekStart(), me = { ...league.me, wxp:weekXP(), streak:streak(), you:true };
+  const rows = [me, ...league.friends.map(f => ({ ...f, wxp:f.week === ws ? f.wxp : 0 }))].sort((a, b) => b.wxp - a.wxp || (a.you ? -1 : 1));
+  const medal = i => i < 3 && rows[i].wxp > 0 ? `<span class="lmedal m${i}">${i + 1}</span>` : `<span class="lrank">${i + 1}</span>`;
+  const link = new URL('./#friend=' + league.me.code, location.href).href;
+  $('#sheetBody').innerHTML = `<div class="lghead"><b>This week</b><span>${daysLeft()} day${daysLeft() === 1 ? '' : 's'} left · resets Monday</span></div>
+    <div class="lgtable">${rows.map((r, i) => `<div class="lgrow${r.you ? ' you' : ''}">${medal(i)}${avatar(r)}<span class="lname">${esc(r.you ? (r.name || 'You') + ' (you)' : r.name)}</span>
+      <span class="lstreak" title="Streak">${r.streak ? '🔥' + r.streak : ''}</span><span class="lxp">${r.wxp} XP</span>${editing && !r.you ? `<button class="lrm" data-rm="${esc(r.code)}" aria-label="Remove ${esc(r.name)}">✕</button>` : ''}</div>`).join('')}</div>
+    ${league.friends.length ? `<p style="text-align:right;margin:6px 0 0"><button class="linkbtn" id="lgEdit">${editing ? 'Done' : 'Edit friends'}</button></p>` : `<p class="note" style="margin-top:12px">No friends yet. Share your code below, or add a friend's code.</p>`}
+    <h4 class="pv" style="margin-top:20px">Your friend code</h4>
+    <div class="lgcode"><b>${esc(league.me.code)}</b><button class="btn small" id="lgShare">Invite a friend</button></div>
+    <h4 class="pv" style="margin-top:20px">Add a friend</h4>
+    <div class="addp"><input id="lgCode" placeholder="Their 6-letter code" autocapitalize="characters" autocomplete="off" maxlength="12" aria-label="Friend code"><button class="btn small" id="lgAdd">Add</button></div>
+    <p class="rnote" style="margin-top:14px">Friends see your first name, picture, streak and this week's XP. Nothing else. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>`;
+  $('#lgShare').onclick = async () => {
+    const text = `Join me on Selah, a free Bible app! Add my friend code ${league.me.code} in the Friends league, or open: ${link}`;
+    try { if (navigator.share) return await navigator.share({ title:'Selah friend code', text }) } catch (e){ if (e.name === 'AbortError') return }
+    try { await navigator.clipboard.writeText(text); toast('Invite copied') } catch { toast('Your code: ' + league.me.code) }
+  };
+  $('#lgAdd').onclick = () => addFriend($('#lgCode').value);
+  $('#lgCode').onkeydown = e => { if (e.key === 'Enter') addFriend($('#lgCode').value) };
+  const ed = $('#lgEdit'); if (ed) ed.onclick = () => paintLeague(!editing);
+  $('#sheetBody').querySelectorAll('[data-rm]').forEach(b => b.onclick = async () => {
+    try { await syncFetch('/friends/remove', { method:'POST', body:JSON.stringify({ code:b.dataset.rm }) }); league.friends = league.friends.filter(f => f.code !== b.dataset.rm); paintLeague(true); toast('Removed') }
+    catch (e){ toast(e.message) }
+  });
+}
+async function addFriend(code){
+  code = String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (code.length !== 6) return toast('Friend codes have 6 letters and numbers');
+  try {
+    const j = await syncFetch('/friends/add', { method:'POST', body:JSON.stringify({ code }) });
+    if (!league.friends.some(f => f.code === j.friend.code)) league.friends.push(j.friend);
+    paintLeague(); toast(j.already ? `${j.friend.name} is already your friend` : `${j.friend.name} added!`);
+    if (!j.already){ life('friends'); store.set('selah.xp', prog) }
+  } catch (e){ toast(e.message) }
+}
+// an invite link (…/#friend=CODE) opens the league and adds the friend
+function friendLink(){
+  const m = /#friend=([A-Za-z0-9]{6})/.exec(location.hash); if (!m) return;
+  history.replaceState(null, '', location.pathname + location.search);
+  sessionStorage.setItem('selah.addFriend', m[1].toUpperCase());
+  setTimeout(openLeague, 800);
 }
 
 // long code that works without internet: compressed + base64
