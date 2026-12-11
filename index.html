@@ -132,7 +132,15 @@ svg{display:block}
 .noplay .vplay{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;height:auto;padding:12px 18px;border-radius:16px;gap:8px;display:flex;align-items:center;font-weight:900;font-size:15px;white-space:nowrap}
 .noplay .vsound{display:none}
 .noplay .vplay svg{width:22px;height:22px;margin:0}
-.vsound{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center}
+.vxp{position:absolute;left:14px;right:14px;bottom:12px;height:8px;border-radius:8px;background:#ffffff40;z-index:2}
+.vxp .fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;background:var(--gold);transition:width .25s linear}
+.vxp .mk{position:absolute;top:50%;transform:translate(-50%,-50%);min-width:34px;height:24px;padding:0 7px;border-radius:12px;background:#fff;color:var(--ink);font-size:12px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;box-shadow:0 3px 0 #0005;border:2px solid #fff}
+.vxp .m2{left:auto;right:-6px;transform:translate(0,-50%)}
+.vxp .mk.got{background:var(--gold);border-color:#fff;color:#fff}
+.vxp .mk.got::after{content:" ✓";margin-left:2px}
+.vxpcap{display:inline-flex;gap:6px;align-items:center;white-space:normal;font-size:13px;font-weight:900;color:#FFD24D;background:#ffffff14;border-radius:10px;padding:5px 10px;margin-bottom:10px}
+.vxpcap svg{width:15px;height:15px;flex:none}
+.vsound{position:absolute;right:12px;bottom:30px;width:42px;height:42px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center}
 .vsound svg{width:22px;height:22px}
 .vtag2{position:absolute;left:12px;top:12px;display:flex;align-items:center;gap:6px;background:#000a;color:#fff;font-size:12px;font-weight:900;padding:5px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:.05em}
 .vtag2 svg{width:12px;height:12px}
@@ -808,8 +816,9 @@ function videoCard(v){
   const refs = (v.passage_ids || []).filter(Boolean);
   el.innerHTML = `<div class="vwrap"><video playsinline muted preload="none" aria-label=""></video>
       <button class="vplay" aria-label="Play">${ICON.play}</button><button class="vsound" aria-label="Turn sound on">${ICON.mute}</button>
-      <div class="vtag2">${ICON.play}<span>Video</span><span class="rt2"></span></div></div>
-    <div class="vinfo"><h3></h3><p></p>
+      <div class="vtag2">${ICON.play}<span>Video</span><span class="rt2"></span></div>
+      <div class="vxp" aria-hidden="true"><i class="fill"></i><span class="mk m1">+${XP_VIDEO_WATCH}</span><span class="mk m2">+${XP_VIDEO_FINISH}</span></div></div>
+    <div class="vinfo"><div class="vxpcap"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg><span>Watch <span class="cap1"></span>: +${XP_VIDEO_WATCH} XP · Finish: +${XP_VIDEO_FINISH} XP</span></div><h3></h3><p></p>
       <div class="vbtns">${refs.length ? '<button class="btn small white" data-v="read">Read the passage</button>' : ''}${v.share_url ? '<a class="btn small white" data-v="yv" target="_blank" rel="noopener">YouVersion ↗</a>' : ''}</div></div>`;
   const video = el.querySelector('video');
   el.querySelector('h3').textContent = v.title || 'Video';
@@ -837,8 +846,19 @@ function videoCard(v){
   el.querySelector('.vsound').onclick = () => { video.muted = !video.muted; el.querySelector('.vsound').innerHTML = video.muted ? ICON.mute : ICON.sound; if (video.paused) el._play() };
   // XP: +2 for watching 20 seconds (or most of a short video), +10 for finishing it; each once per video per day
   const vkey = (v.share_url || v.title || v.id || '').slice(0, 120);
-  video.ontimeupdate = () => { if (!el._watched && video.currentTime >= Math.min(20, (v.runtime || 40) * .6)){ el._watched = true; videoXP(el, vkey, 'watched', XP_VIDEO_WATCH) } };
-  video.onended = () => { el.classList.remove('playing'); videoXP(el, vkey, 'finished', XP_VIDEO_FINISH) };
+  const watchAt = Math.min(20, (v.runtime || 40) * .6), fill = el.querySelector('.vxp .fill'), m1 = el.querySelector('.m1'), m2 = el.querySelector('.m2');
+  el.querySelector('.cap1').textContent = watchAt >= 20 ? '20 s' : Math.round(watchAt) + ' s';
+  const placeM1 = dur => { m1.style.left = Math.min(88, Math.max(8, watchAt / (dur || v.runtime || 40) * 100)) + '%' };
+  placeM1();
+  const earned = kind => { const d = prog.vdx && prog.vdx.day === today() ? prog.vdx : null; return !!(d && d[kind].includes(vkey)) };
+  if (earned('watched')){ el._watched = true; m1.classList.add('got') }
+  if (earned('finished')) m2.classList.add('got');
+  video.onloadedmetadata = () => placeM1(video.duration);
+  video.ontimeupdate = () => {
+    if (video.duration) fill.style.width = (video.currentTime / video.duration * 100).toFixed(1) + '%';
+    if (!el._watched && video.currentTime >= watchAt){ el._watched = true; m1.classList.add('got'); videoXP(el, vkey, 'watched', XP_VIDEO_WATCH) }
+  };
+  video.onended = () => { el.classList.remove('playing'); fill.style.width = '100%'; m2.classList.add('got'); videoXP(el, vkey, 'finished', XP_VIDEO_FINISH) };
   video.onerror = () => { if (!el.classList.contains('noplay')) fail() };
   vidSeen.observe(el);
   return el;

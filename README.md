@@ -126,6 +126,7 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - A video plays silently when it's mostly on screen and pauses when you scroll away. Tap the speaker for sound.
 - **Read the passage** opens the linked chapter, and **YouVersion ↗** opens the video on bible.com.
 - XP: **+2** for watching 20 seconds (or most of a short video), and **+10** for finishing it. Each pays once per video per day.
+- A gold XP bar along the bottom of each video fills as it plays. Markers at the watch point (+2) and the end (+10) turn gold with a ✓ once earned, and stay gold if already earned today.
 - iPhones play the streams natively. Other phones use `hls.light.min.js` (hls.js, Apache-2.0 licence), which only loads when needed. If a video can't play, the card shows a "Watch on YouVersion" button.
 - The Worker must allow video requests: use the latest `worker.js` (it allows `/v1/videos`).
 
