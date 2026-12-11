@@ -581,7 +581,8 @@ const memo = new Map();   // in-session only; Bible text is never stored permane
 /* ---------- XP, streak, daily goal ---------- */
 const FRAC = { 2:'½', 4:'¼', 8:'⅛' };
 const cardXP = x => x >= 1 ? fmtXP(x) : (FRAC[Math.round(1 / x)] || '1/' + Math.round(1 / x));   // one card's XP, shown as a fraction
-const fmtXP = n => { const r = Math.round(n * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1) };
+const fmtXP = n => String(Math.floor(n + 1e-9));   // XP is kept exactly, but shown as whole numbers
+const todayTile = () => { const t = Math.floor((prog.days[today()] || 0) + 1e-9); return t >= DAILY_GOAL ? t + ' ✓' : t + '/' + DAILY_GOAL };
 const goalMet = d => (prog.days[d] || 0) >= DAILY_GOAL || (prog.shielded || []).includes(d);   // a streak day = goal reached, or protected by a Shield of Faith
 function streak(){
   let d = today(), n = 0;
@@ -877,13 +878,13 @@ async function fill(el, st, like, tries = 0){
 function goalNudge(after){
   const left = DAILY_GOAL - (prog.days[today()] || 0);
   if (left <= 0) return toast('Scrolling XP done for today. Your goal is already reached!');
-  toast(`Verses now give ½ XP each. ${fmtXP(left)} XP to go!`);
+  toast(`Verses now give ½ XP each. ${Math.ceil(left - 1e-9)} XP to go!`);
   const plan = Object.keys(plans).map(id => ({ id, s:stats(id) })).find(x => !isDone(x.id, x.s.dayNum) && x.s.count < x.s.len);
   const st = after._st || {};
   const el = document.createElement('section');
   el.className = 'card nudge'; el.style.setProperty('--c1', '#5DBB2E'); el.style.setProperty('--c2', '#3F8F18');
   el.innerHTML = `<div class="vcard" style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 6px">${DOVE}</div>
-    <h2 style="font-size:24px;font-weight:900;line-height:1.2">${fmtXP(left)} XP to keep your streak!</h2>
+    <h2 style="font-size:24px;font-weight:900;line-height:1.2">${Math.ceil(left - 1e-9)} XP to keep your streak!</h2>
     <p style="color:var(--muted);margin:8px 0 18px;font-size:16px">From now on each verse gives ½ XP (then ¼, and so on). The quickest way to finish your goal:</p>
     <div style="display:grid;gap:12px">
       ${plan ? `<button class="btn green wide" data-n="plan">Read today: ${esc(bookName(plan.s.def.b))} ${plan.s.def.from + plan.s.dayNum - 1} · +10</button>` : ''}
@@ -1316,7 +1317,7 @@ function quizEnd(){
   }
   $('#qBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${perfect ? 'Perfect score!' : right >= qs.length - 1 ? 'Great job!' : 'Good effort!'}</h2>
     <p class="note">${right} of ${qs.length} right in ${esc(o.title)}.${perfect ? '' : ' Read it again any time.'}</p>
-    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:var(--green)"><b>Right</b><span>${right}/${qs.length}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${fmtXP(prog.days[d] || 0)}/${DAILY_GOAL}</span></div></div></div>`;
+    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:var(--green)"><b>Right</b><span>${right}/${qs.length}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${todayTile()}</span></div></div></div>`;
   $('#qFoot').innerHTML = '<button class="btn green wide" id="qDone">Continue</button>';
   if (perfect) confetti();
   $('#qDone').onclick = closeQuiz;
@@ -1539,7 +1540,7 @@ function celebrate(id, day, got = XP_CHAPTER){
   $('#celDove').innerHTML = DOVE;
   $('#celTitle').textContent = all ? 'Plan complete!' : 'Chapter complete!';
   $('#celMsg').textContent = all ? `You finished ${s.def.title}. What a journey!` : `${bookName(s.def.b)} ${s.def.from + day - 1} is done. Keep walking with the Word.`;
-  $('#celTiles').innerHTML = [['XP earned', got ? '+' + got : '0', 'var(--gold)'], ['Today', `${fmtXP(prog.days[today()] || 0)}/${DAILY_GOAL}`, '#FF9F1A'], ['Progress', `${s.count}/${s.len}`, 'var(--green)']]
+  $('#celTiles').innerHTML = [['XP earned', got ? '+' + got : '0', 'var(--gold)'], ['Today', `${todayTile()}`, '#FF9F1A'], ['Progress', `${s.count}/${s.len}`, 'var(--green)']]
     .map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('');
   confetti(); $('#celebrate').classList.add('show'); $('#celGo').focus();
 }
@@ -1813,7 +1814,7 @@ function finishVerse(){
   const totalXp = L.results.reduce((a, r) => a + r.xp, 0);
   $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${L.results.some(r => r.up) ? 'Hidden in your heart!' : 'Practice done!'}</h2>
     <p class="note" style="text-align:left">${L.results.map(r => `<b>${esc(r.ref)}</b>: ${r.up ? 'level up to ' + r.level + '★' : r.down ? 'back to ' + r.level + '★, it will return tomorrow' : r.level + '★, practise again tomorrow'}`).join('<br>')}</p>
-    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${totalXp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${fmtXP(prog.days[today()] || 0)}/${DAILY_GOAL}</span></div><div class="tile" style="--t:var(--green)"><b>Verses</b><span>${L.results.length}</span></div></div></div>`;
+    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${totalXp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${todayTile()}</span></div><div class="tile" style="--t:var(--green)"><b>Verses</b><span>${L.results.length}</span></div></div></div>`;
   foot('<button class="btn green wide" id="lDone">Continue</button>');
   $('#lDone').onclick = closeLesson;
 }
@@ -2025,7 +2026,7 @@ function bookFinish(){
     msg = `${BOOK_UNITS[BK.unit].name}: ${BK.mistakes === 0 ? 'no mistakes.' : BK.mistakes + ' mistake' + (BK.mistakes === 1 ? '' : 's') + '. Practise it again any time.'}`;
   }
   $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${esc(title)}</h2><p class="note">${esc(msg)}</p>
-    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${fmtXP(prog.days[today()] || 0)}/${DAILY_GOAL}</span></div><div class="tile" style="--t:#8E7CFF"><b>Lessons</b><span>${BOOK_UNITS.filter((_, u) => unitDone(u)).length}/8</span></div></div></div>`;
+    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${todayTile()}</span></div><div class="tile" style="--t:#8E7CFF"><b>Lessons</b><span>${BOOK_UNITS.filter((_, u) => unitDone(u)).length}/8</span></div></div></div>`;
   foot('<button class="btn green wide" id="lDone">Continue</button>');
   $('#lDone').onclick = () => { closeLesson(); learnMode = 'books'; renderLearn() };
   if (BK.unit === 'final' && BK.right >= 8) confetti();
