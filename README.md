@@ -200,6 +200,12 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - The facts are short summaries in plain words, not Bible quotes. The Bible text itself is always read in your Bible version.
 - XP: +5 per lesson and +15 for the final test, once a day. Progress is kept in `selah.people` (included in backups). New badge: **Cloud of Witnesses** (pass the final test).
 
+## Send feedback (Your progress)
+- A **Send feedback** row on Your progress. The reader picks Something's wrong, An idea, Confusing or I love it, writes a message, and taps **Send on WhatsApp** or **Send by email**. The app opens with the message filled in; on WhatsApp they can attach a screenshot before sending.
+- With **Add my phone details** ticked, the message ends with the app version, phone model and system version, browser, screen size and dark mode, Bible version, and whether the reader is signed in and online. Readers can see the exact text and untick it.
+- **Setup:** in `config.js`, fill in `feedbackWhatsApp` (international number, digits only, e.g. `27821234567`) and/or `feedbackEmail`. If `feedbackEmail` is empty, `privacyEmail` is used. With neither filled in, the row stays hidden.
+- Nothing goes through the Worker. privacy.html has a section on it.
+
 ## Feasts of the Lord (Learn → Courses)
 - An introduction (Leviticus 23, days starting at sundown, and the freedom in Colossians 2:16–17), the weekly Sabbath, the seven feasts (Passover, Unleavened Bread, Firstfruits, Weeks/Pentecost, Trumpets, Day of Atonement, Tabernacles), plus Purim and the Feast of Dedication (Hanukkah).
 - Each card shows the Hebrew name, the Bible date and this year's dates, followed by "In the Old Testament", "Fulfilled in Jesus" and "Celebrate it today" sections. Verse chips load the verse in the reader's Bible version, with a button to read the chapter. Firstfruits also shows the Easter date, and Pentecost shows Pentecost Sunday. The Day of Atonement links to Fasting.

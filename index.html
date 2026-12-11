@@ -186,6 +186,10 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .ptc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ptc b{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums}.ptc small{font-size:13px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .ptstep{width:100%;text-align:center}.ptstep h2{font-size:26px;font-weight:900;margin-bottom:6px}.ptstep > p{font-size:18px;font-weight:700;color:var(--muted);margin:0 auto 14px;max-width:34ch}.ptstep .pverse{text-align:left}.praytabs button{flex:1}
 .pguide{white-space:pre-line;font-size:16px;line-height:1.6;margin:0 0 6px}
+.fbtext{width:100%;min-height:120px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;font-weight:700;background:var(--soft);color:var(--ink);margin-top:4px}
+.fbinfo{margin:2px 0 14px}.fbinfo summary{font-size:14px;font-weight:900;color:var(--blue);cursor:pointer;padding:4px 0}
+.fbinfo pre{white-space:pre-wrap;word-break:break-word;font:700 13px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);background:var(--soft);border-radius:12px;padding:10px;margin:6px 0 0}
+.fbbtns{display:grid;gap:10px}
 .feasts{display:grid;gap:10px}
 .feast{border:2px solid var(--line);border-left:6px solid var(--fc);border-radius:16px;box-shadow:0 3px 0 var(--line);background:var(--card);overflow:hidden}
 .feast summary{list-style:none;display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer}.feast summary::-webkit-details-marker{display:none}
@@ -3303,6 +3307,7 @@ function openProgress(){
   const tiles = [['XP', fmtXP(prog.total), 'var(--blue)'], ['Streak', streak() + 'd', '#FF9F1A'], ['Best', bestStreak() + 'd', 'var(--gold)'],
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
   openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
+    ${fbRow()}
     ${repairOpen() ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
     <div class="dcslot" style="margin-bottom:18px"></div>
     <div id="calBox"></div>
@@ -3331,6 +3336,7 @@ function openProgress(){
     prog.total -= SHIELD_COST; prog.shields = (prog.shields || 0) + 1; store.set('selah.xp', prog); paintStats(); openProgress();
     toast('Shield of Faith ready! The devil can\'t touch your next missed day');
   };
+  if ($('#openFb')) $('#openFb').onclick = openFeedback;
   $('#bkSave').onclick = backupNow;
   $('#bkLoad').onclick = restoreNow;
   paintRepair($('#pRepair')); bindBadgeGrid(); paintChallenge(); paintAccount(); calOffset = 0; bindCalendar();
@@ -3339,6 +3345,58 @@ function openProgress(){
   $('#themeSeg').querySelectorAll('button').forEach(b => b.onclick = () => { store.set('selah.theme', b.dataset.th); applyTheme(); paintTh() });
   paintTh();
 }
+/* ---------- Send feedback: opens WhatsApp or email with the message and phone details filled in. Nothing goes through our server. ---------- */
+const FB_WA = String(CFG.feedbackWhatsApp || '').replace(/\D/g, ''), FB_MAIL = String(CFG.feedbackEmail || CFG.privacyEmail || '').trim();
+const FB_KINDS = [['bug', 'Something’s wrong'], ['idea', 'An idea'], ['confusing', 'Confusing'], ['love', 'I love it']];
+const fbOn = () => !!(FB_WA || FB_MAIL);
+let fbDraft = { kind:'bug', text:'', info:true };
+async function deviceInfo(){
+  const ua = navigator.userAgent, touchMac = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  let dev;
+  if (/iPhone|iPad|iPod/.test(ua) || touchMac){ const iv = ua.match(/OS (\d+(?:_\d+)*) like Mac OS X/) || ua.match(/Version\/([\d.]+)/);
+    dev = (/iPhone/.test(ua) ? 'iPhone' : 'iPad') + (iv ? ' · iOS ' + iv[1].replace(/_/g, '.') : '') }
+  else if (/Android/.test(ua)){ let ver = (ua.match(/Android ([\d.]+)/) || [])[1] || '', model = (ua.match(/Android [\d.]+; ([^;)]+)\)/) || [])[1] || '';
+    try { const h = await navigator.userAgentData?.getHighEntropyValues(['model', 'platformVersion']); if (h){ if (h.model) model = h.model; if (h.platformVersion) ver = h.platformVersion } } catch {}
+    dev = `Android ${ver}${model && model !== 'K' ? ' · ' + model : ''}` }
+  else dev = /Windows/.test(ua) ? 'Windows' : /Mac OS X/.test(ua) ? 'Mac' : /CrOS/.test(ua) ? 'Chromebook' : /Linux/.test(ua) ? 'Linux' : 'Other';
+  const br = /SamsungBrowser\/([\d]+)/.test(ua) ? 'Samsung Internet ' + RegExp.$1 : /EdgA?\/([\d]+)/.test(ua) ? 'Edge ' + RegExp.$1 : /(?:FxiOS|Firefox)\/([\d]+)/.test(ua) ? 'Firefox ' + RegExp.$1
+    : /(?:CriOS|Chrome)\/([\d]+)/.test(ua) ? 'Chrome ' + RegExp.$1 : /Version\/([\d.]+).*Safari/.test(ua) ? 'Safari ' + RegExp.$1 : 'Browser';
+  let appV = '';
+  try { appV = ((await caches.keys()).find(k => /^selah-v\d+$/.test(k)) || '').replace('selah-', '') } catch {}
+  if (!appV) try { appV = ((await (await fetch('sw.js', { cache:'no-cache' })).text()).match(/CACHE = '(?:selah-)?([^']+)'/) || [])[1] || '' } catch {}
+  const inst = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  return [`App: Selah ${appV || '(version unknown)'}, ${inst ? 'installed on home screen' : 'opened in the browser'}`, `Phone: ${dev}`, `Browser: ${br}`,
+    `Screen: ${innerWidth}×${innerHeight}${document.documentElement.classList.contains('dark') || matchMedia('(prefers-color-scheme: dark)').matches ? ', dark' : ''}`,
+    `Bible: ${ver.abbr || 'KJV'} · Signed in: ${acct() ? 'yes' : 'no'} · Online: ${navigator.onLine ? 'yes' : 'no'}`,
+    `Sent: ${new Date().toLocaleString()}`].join('\n');
+}
+function fbRow(){
+  return fbOn() ? `<button class="offer prow" id="openFb" style="margin-bottom:16px"><div class="ico" style="background:#3CCB9A"><svg viewBox="0 0 24 24" style="width:27px;height:27px" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.5a7.5 7.5 0 0 1-11 6.6L4 20l1.1-4.4A7.5 7.5 0 1 1 20 12.5z"/><path d="M9 11h6M9 14.5h4"/></svg></div>
+    <div class="tx"><div class="t">Send feedback</div><div class="d">A problem, an idea, or something you love</div></div><span class="chev2">›</span></button>` : '';
+}
+async function openFeedback(){
+  const info = await deviceInfo();
+  openSheet('Send feedback', `<div class="hero" style="margin:0 0 12px"><div class="dove">${DOVE}</div><div class="bubble">Thank you for helping make Selah better! Every message is read.</div></div>
+    <h4 class="pv" style="margin-top:4px">What is it about?</h4>
+    <div class="fchips" id="fbKind" role="group" aria-label="Kind of feedback">${FB_KINDS.map(([k, l]) => `<button class="fchip" data-k="${k}">${esc(l)}</button>`).join('')}</div>
+    <textarea id="fbText" class="fbtext" maxlength="1500" rows="5" aria-label="Your feedback"></textarea>
+    <label class="ptopt" style="margin:10px 0 4px"><input type="checkbox" id="fbInfo" ${fbDraft.info ? 'checked' : ''}> <span><b>Add my phone details</b><small>Helps fix problems. Tap to see exactly what is added.</small></span></label>
+    <details class="fbinfo"><summary>What gets added</summary><pre id="fbPre"></pre></details>
+    <div class="fbbtns">${FB_WA ? '<button class="btn green wide" id="fbWa">Send on WhatsApp</button>' : ''}${FB_MAIL ? `<button class="btn ${FB_WA ? 'white' : ''} wide" id="fbMail">Send by email</button>` : ''}</div>
+    <p class="rnote" style="margin-top:10px">${FB_WA ? 'WhatsApp opens with your message ready. You can add a <b>screenshot</b> there before you send. ' : ''}${FB_MAIL ? 'Email opens your mail app; attach a screenshot if you have one. ' : ''}Nothing is sent until you press send.</p>`);
+  $('#fbPre').textContent = info;
+  const ta = $('#fbText'), ph = { bug:'What happened? What were you doing just before, and what did you expect?', idea:'What would make Selah better for you?', confusing:'Which part was confusing?', love:'What do you love about Selah?' };
+  const paintK = () => { $('#fbKind').querySelectorAll('.fchip').forEach(b => { const on = b.dataset.k === fbDraft.kind; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) }); ta.placeholder = ph[fbDraft.kind] };
+  $('#fbKind').querySelectorAll('.fchip').forEach(b => b.onclick = () => { fbDraft.kind = b.dataset.k; paintK() });
+  ta.value = fbDraft.text; ta.oninput = () => fbDraft.text = ta.value; $('#fbInfo').onchange = e => fbDraft.info = e.target.checked; paintK();
+  const message = () => `Selah feedback: ${FB_KINDS.find(k => k[0] === fbDraft.kind)[1]}\n\n${fbDraft.text.trim()}${fbDraft.info ? '\n\n--- Phone details ---\n' + info : ''}`;
+  const ready = () => { if (fbDraft.text.trim().length < 3){ toast('Write a few words first'); ta.focus(); return false } return true };
+  const sent = how => { toast(`Thank you! ${how} is opening`); fbDraft = { kind:'bug', text:'', info:fbDraft.info }; setTimeout(() => { if ($('#fbText')) $('#fbText').value = '' }, 800) };
+  if ($('#fbWa')) $('#fbWa').onclick = () => { if (!ready()) return; window.open(`https://wa.me/${FB_WA}?text=${encodeURIComponent(message())}`, '_blank', 'noopener'); sent('WhatsApp') };
+  if ($('#fbMail')) $('#fbMail').onclick = () => { if (!ready()) return;
+    location.href = `mailto:${FB_MAIL}?subject=${encodeURIComponent('Selah feedback: ' + FB_KINDS.find(k => k[0] === fbDraft.kind)[1])}&body=${encodeURIComponent(message().replace(/^Selah feedback: [^\n]*\n\n/, ''))}`; sent('Your mail app') };
+}
+
 /* ---------- sign in with YouVersion (optional) + sync between devices ---------- */
 // The Worker does the sign-in exchange; the app only keeps a Selah session id, a first name and a picture link.
 const SYNC_EVERY = 10 * 60 * 1000;         // at most one upload every 10 minutes while the app is open, plus one when it's closed
