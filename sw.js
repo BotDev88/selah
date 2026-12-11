@@ -3,11 +3,11 @@
 //   Bible text from YouVersion is never stored here).
 // - Daily notifications: the server sends an empty push at the reader's chosen time, and this file
 //   builds the Verse of the Day or the streak reminder on the phone.
-importScripts('config.js', 'votd.js');
+importScripts('config.js', 'votd.js', 'activity.js');
 
-const CACHE = 'selah-v60';
+const CACHE = 'selah-v61';
 const FILES = ['./', 'index.html', 'install.html', 'privacy.html', 'config.js', 'votd.js', 'prayers.js', 'kjv.json', 'manifest.webmanifest',
-  'qrcode.js', 'hls.light.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+  'activity.js', 'qrcode.js', 'hls.light.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 const API = ((self.SELAH_CONFIG || {}).apiBase || '').replace(/\/$/, '');
 
 self.addEventListener('install', e => {
@@ -72,7 +72,30 @@ async function showDaily() {
   return self.registration.showNotification(`Verse of the Day · ${v.ref}`, { ...opts, body: `${v.text}${v.abbr ? ` (${v.abbr})` : ''}`, data: { url: './#votd' } });
 }
 
-self.addEventListener('push', e => e.waitUntil(showDaily()));
+// Pushes carry no content. A push near the reader's reminder time is the daily one; any other push means
+// something happened among their friends, so the phone asks the server what's new and shows that.
+async function onPush() {
+  const st = await readState();
+  const now = new Date(), mins = now.getHours() * 60 + now.getMinutes();
+  const near = t => { if (!t) return false; const [h, m] = t.split(':').map(Number); const d = Math.abs(h * 60 + m - mins); return Math.min(d, 1440 - d) <= 20 };
+  const daily = near(st.verseTime) || near(st.remindTime);
+  let shown = false;
+  if (API && st.session && st.act && Object.values(st.act).some(Boolean)) {
+    try {
+      const { events } = await self.SELAH_ACT.check(API, st.session, self.registration.scope);
+      const push = events.filter(x => st.act[x.k]);
+      if (push.length) {
+        const one = push.length === 1;
+        await self.registration.showNotification(one ? push[0].title : `${push.length} new from your friends`, {
+          body: one ? push[0].body : push.slice(0, 3).map(x => x.title).join(' \u00b7 '),
+          icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', tag: 'selah-friends', renotify: true, data: { url: './#activity' } });
+        shown = true;
+      }
+    } catch {}
+  }
+  if (daily || !shown) return showDaily();
+}
+self.addEventListener('push', e => e.waitUntil(onPush()));
 
 self.addEventListener('notificationclick', e => {
   e.notification.close();

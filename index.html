@@ -186,6 +186,14 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .ptc{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ptc b{font-size:44px;font-weight:900;font-variant-numeric:tabular-nums}.ptc small{font-size:13px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .ptstep{width:100%;text-align:center}.ptstep h2{font-size:26px;font-weight:900;margin-bottom:6px}.ptstep > p{font-size:18px;font-weight:700;color:var(--muted);margin:0 auto 14px;max-width:34ch}.ptstep .pverse{text-align:left}.praytabs button{flex:1}
 .pguide{white-space:pre-line;font-size:16px;line-height:1.6;margin:0 0 6px}
+.actdot{position:absolute;top:2px;right:0;width:11px;height:11px;border-radius:50%;background:#FF4B5C;border:2px solid var(--card)}#statXp{position:relative}
+.actn{display:inline-block;background:#FF4B5C;color:#fff;font-size:12px;font-weight:900;border-radius:8px;padding:1px 7px;vertical-align:2px;margin-left:4px}
+#actList{display:grid;gap:8px}
+.actitem{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;border:2px solid var(--line);border-radius:16px;padding:11px 12px;background:var(--card);box-shadow:0 3px 0 var(--line);color:var(--ink)}
+.actitem.new{border-color:#C9C0FF;background:var(--purbg);box-shadow:0 3px 0 #C9C0FF}
+.rrow.ract{flex-wrap:nowrap!important;align-items:center}.rrow.ract > div{flex:1;min-width:0}.rrow.ract b{font-size:15px}
+.actitem .aico{font-size:24px;line-height:1.1;flex:none}.actitem .atx{min-width:0;display:block}.actitem b{display:block;font-size:16px;font-weight:900;line-height:1.3}
+.actitem .abody{display:block;font-size:14px;font-weight:700;color:var(--ink);opacity:.8;margin-top:2px;overflow-wrap:anywhere}.actitem small{display:block;font-size:12px;font-weight:800;color:var(--muted);margin-top:4px}
 .fbtext{width:100%;min-height:120px;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;font-weight:700;background:var(--soft);color:var(--ink);margin-top:4px}
 .fbinfo{margin:2px 0 14px}.fbinfo summary{font-size:14px;font-weight:900;color:var(--blue);cursor:pointer;padding:4px 0}
 .fbinfo pre{white-space:pre-wrap;word-break:break-word;font:700 13px/1.5 ui-monospace,Menlo,monospace;color:var(--muted);background:var(--soft);border-radius:12px;padding:10px;margin:6px 0 0}
@@ -620,6 +628,7 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 <script src="config.js"></script>
 <script src="votd.js"></script>
 <script src="prayers.js"></script>
+<script src="activity.js"></script>
 <script>
 {
 const CFG = window.SELAH_CONFIG || {};
@@ -1971,6 +1980,9 @@ $('#celGo').onclick = () => { $('#celebrate').classList.remove('show'); if (pend
 /* ---------- daily reminders (web push) ---------- */
 const VAPID = CFG.vapidPublic || '';
 let rm = store.get('selah.remind', { verseOn:false, verse:'07:00', remindOn:false, remind:'19:00', tz:null, endpoint:null });
+rm.act = rm.act || { share:false, prayed:false, answered:false };
+const ACT_LABELS = [['share', 'A friend shares a prayer request'], ['prayed', 'Someone prays for your request'], ['answered', 'A friend\u2019s prayer is answered']];
+const anyAct = () => !!(acct() && Object.values(rm.act).some(Boolean));
 const isiOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 function pushBlocker(){
   if (!API || !VAPID) return 'Reminders are not set up on the server yet.';
@@ -1987,13 +1999,16 @@ function reminderHTML(){
       <input type="time" id="rmVerse" value="${esc(rm.verse)}" aria-label="Verse of the Day time"><label class="sw"><input type="checkbox" id="rmVerseOn" ${rm.verseOn ? 'checked' : ''} aria-label="Verse of the Day on"><i></i></label></div>
     <div class="rrow" style="border:0"><div><b>Streak reminder</b><small>Only if today's goal isn't reached</small></div>
       <input type="time" id="rmRemind" value="${esc(rm.remind)}" aria-label="Streak reminder time"><label class="sw"><input type="checkbox" id="rmRemindOn" ${rm.remindOn ? 'checked' : ''} aria-label="Streak reminder on"><i></i></label></div>
+    ${API && self.SELAH_ACT ? `<h4 class="pv" style="margin:14px 0 2px">Friends</h4>${acct() ? ACT_LABELS.map(([k, l], i) => `<div class="rrow ract"${i === 2 ? ' style="border:0"' : ''}><div><b>${esc(l)}</b></div><label class="sw"><input type="checkbox" data-act="${k}" ${rm.act[k] ? 'checked' : ''} aria-label="${esc(l)}"><i></i></label></div>`).join('')
+      : '<p class="rnote" style="margin:4px 0 10px">Sign in with YouVersion (tap your XP number) to get alerts when friends share prayer requests or pray for you.</p>'}` : ''}
     <button class="btn wide" id="rmSave" ${block ? 'disabled style="opacity:.5"' : ''}>Save reminders</button>
-    <p class="rnote" id="rmNote">${esc(block || ((rm.verseOn || rm.remindOn) ? (rm.synced ? 'Reminders are on.' : 'Times saved on this phone, waiting for the reminder server' + (rm.err ? ' (' + rm.err + ')' : '') + '. Tap Save to try again.') : 'Pick your times and tap Save.'))}</p></section>`;
+    <p class="rnote" id="rmNote">${esc(block || ((rm.verseOn || rm.remindOn || anyAct()) ? (rm.synced ? 'Reminders are on.' : 'Times saved on this phone, waiting for the reminder server' + (rm.err ? ' (' + rm.err + ')' : '') + '. Tap Save to try again.') : 'Pick your times and tap Save.'))}</p></section>`;
 }
 function bindReminders(){
   const btn = $('#rmSave'); if (!btn) return;
   btn.onclick = async () => {
-    rm = { ...rm, verseOn:$('#rmVerseOn').checked, verse:$('#rmVerse').value || '07:00', remindOn:$('#rmRemindOn').checked, remind:$('#rmRemind').value || '19:00', synced:false };
+    const act = { ...rm.act }; document.querySelectorAll('[data-act]').forEach(c => act[c.dataset.act] = c.checked);
+    rm = { ...rm, verseOn:$('#rmVerseOn').checked, verse:$('#rmVerse').value || '07:00', remindOn:$('#rmRemindOn').checked, remind:$('#rmRemind').value || '19:00', act, synced:false };
     store.set('selah.remind', rm);          // remember the choices even if the server can't be reached
     btn.disabled = true; btn.textContent = 'Saving…';
     const msg = await applyReminders(true);
@@ -2006,9 +2021,9 @@ async function applyReminders(ask){
   try {
     const reg = await navigator.serviceWorker.ready;
     let sub = await reg.pushManager.getSubscription();
-    if (!rm.verseOn && !rm.remindOn){
+    if (!rm.verseOn && !rm.remindOn && !anyAct()){
       if (sub){ await fetch(API + '/push/unsubscribe', { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify({ endpoint:sub.endpoint }) }).catch(() => {}); await sub.unsubscribe() }
-      rm.endpoint = null; rm.synced = true; store.set('selah.remind', rm); writeState(); return 'Reminders are off.';
+      rm.endpoint = null; rm.actSess = ''; rm.synced = true; store.set('selah.remind', rm); writeState(); return 'Reminders are off.';
     }
     if (Notification.permission !== 'granted'){
       if (!ask) return '';
@@ -2017,16 +2032,17 @@ async function applyReminders(ask){
     if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly:true, applicationServerKey:b64ToBytes(VAPID) });
     const tz = new Date().getTimezoneOffset();
     const r = await fetch(API + '/push/subscribe', { method:'POST', headers:{ 'Content-Type':'application/json' },
-      body:JSON.stringify({ subscription:sub.toJSON(), verseTime:rm.verseOn ? rm.verse : null, remindTime:rm.remindOn ? rm.remind : null, tzOffset:tz }) });
+      body:JSON.stringify({ subscription:sub.toJSON(), verseTime:rm.verseOn ? rm.verse : null, remindTime:rm.remindOn ? rm.remind : null, tzOffset:tz,
+        act:anyAct() ? rm.act : {}, session:anyAct() ? acct().session : '' }) });
     if (!r.ok){ let why = ''; try { why = (await r.json()).error || '' } catch {} throw new Error('server said ' + r.status + (why ? ': ' + why : '')) }
-    rm.tz = tz; rm.endpoint = sub.endpoint; rm.synced = true; rm.err = ''; store.set('selah.remind', rm); writeState();
-    return 'Saved! ' + [rm.verseOn && `Verse of the Day at ${rm.verse}`, rm.remindOn && `streak reminder at ${rm.remind}`].filter(Boolean).join(', ') + '.';
+    rm.tz = tz; rm.endpoint = sub.endpoint; rm.actSess = anyAct() ? acct().session : ''; rm.synced = true; rm.err = ''; store.set('selah.remind', rm); writeState();
+    return 'Saved! ' + [rm.verseOn && `Verse of the Day at ${rm.verse}`, rm.remindOn && `streak reminder at ${rm.remind}`, anyAct() && 'alerts from friends'].filter(Boolean).join(', ') + '.';
   } catch (e){ rm.synced = false; rm.err = e.message; store.set('selah.remind', rm); return 'Your times are saved on this phone, but the reminder server could not be reached (' + e.message + '). Selah will keep trying each time you open it.' }
 }
 // keep the server in step when the clocks change (daylight saving / travel)
 function syncReminders(){
-  const on = rm.verseOn || rm.remindOn;
-  if (on && ('Notification' in window) && Notification.permission === 'granted' && (!rm.synced || rm.tz !== new Date().getTimezoneOffset())) applyReminders(false);
+  const on = rm.verseOn || rm.remindOn || anyAct() || rm.actSess, sess = anyAct() ? acct().session : '';
+  if (on && ('Notification' in window) && Notification.permission === 'granted' && (!rm.synced || rm.tz !== new Date().getTimezoneOffset() || (rm.actSess || '') !== sess)) applyReminders(false);
 }
 function reportGoalDone(){
   if (!rm.remindOn || !rm.endpoint || !API) return;
@@ -2036,7 +2052,8 @@ function reportGoalDone(){
 function writeState(){
   if (!('caches' in window)) return;
   const st = { verId:ver.id, abbr:ver.abbr, streak:streak(), todayXp:prog.days[today()] || 0, date:today(), goal:DAILY_GOAL,
-    verseTime:rm.verseOn ? rm.verse : null, remindTime:rm.remindOn ? rm.remind : null };
+    verseTime:rm.verseOn ? rm.verse : null, remindTime:rm.remindOn ? rm.remind : null,
+    session:anyAct() ? acct().session : '', act:anyAct() ? rm.act : null };
   caches.open('selah-state').then(c => c.put(new URL('selah-state.json', location.href).href, new Response(JSON.stringify(st), { headers:{ 'Content-Type':'application/json' } }))).catch(() => {});
 }
 addEventListener('hashchange', () => { if (location.hash === '#votd'){ tab('feed'); feed.scrollTop = 0 } });
@@ -3307,7 +3324,7 @@ function openProgress(){
   const tiles = [['XP', fmtXP(prog.total), 'var(--blue)'], ['Streak', streak() + 'd', '#FF9F1A'], ['Best', bestStreak() + 'd', 'var(--gold)'],
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
   openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
-    ${fbRow()}
+    ${actRow()}${fbRow()}
     ${repairOpen() ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
     <div class="dcslot" style="margin-bottom:18px"></div>
     <div id="calBox"></div>
@@ -3337,6 +3354,7 @@ function openProgress(){
     toast('Shield of Faith ready! The devil can\'t touch your next missed day');
   };
   if ($('#openFb')) $('#openFb').onclick = openFeedback;
+  if ($('#openAct')) $('#openAct').onclick = openInbox;
   $('#bkSave').onclick = backupNow;
   $('#bkLoad').onclick = restoreNow;
   paintRepair($('#pRepair')); bindBadgeGrid(); paintChallenge(); paintAccount(); calOffset = 0; bindCalendar();
@@ -3526,6 +3544,7 @@ function paintAccount(){
   on('acIn', startSignIn);
   on('acSync', async b => { b.disabled = true; b.textContent = 'Syncing…'; await pushSync(); b.disabled = false; b.textContent = 'Sync'; toast('Synced') });
   on('acOut', signOutNow); on('acDl', downloadMyData); on('acDel', deleteAccountData);
+  paintActDot(); writeState(); syncReminders();
 }
 function syncBoot(){
   window.syncDirty = syncDirty;
@@ -3537,6 +3556,80 @@ function syncBoot(){
     if (document.hidden){ if (acct() && syncState().dirty) pushSync(true) }
     else { pollSignIn(); if (acct()) syncOnOpen() }
   });
+}
+
+/* ---------- friends activity inbox: worked out on this phone from what friends share (see activity.js) ---------- */
+const ACT = self.SELAH_ACT || null;
+let inbox = { items:[], seen:0, snap:null, lg:null }, actBusy = false, actAt = 0;
+const actOn = () => !!(ACT && API && acct());
+const unread = () => inbox.items.filter(x => x.t > (inbox.seen || 0)).length;
+const ACT_ICON = { share:'📝', prayed:'🙏', answered:'🎉', friend:'👋', streak:'🔥', league:'🏆' };
+const ord = n => n + (['th', 'st', 'nd', 'rd'][(n % 100 - 20) % 10] || ['th', 'st', 'nd', 'rd'][n % 100] || 'th');
+function paintActDot(){
+  const b = $('#statXp'); if (!b) return;
+  const n = actOn() ? unread() : 0; let d = b.querySelector('.actdot');
+  if (!n){ if (d) d.remove(); b.setAttribute('aria-label', 'Total XP'); return }
+  if (!d){ d = document.createElement('i'); d.className = 'actdot'; b.appendChild(d) }
+  b.setAttribute('aria-label', `Total XP, ${n} new from friends`);
+}
+// last week's league place, from the last table this phone saw before Monday
+function leagueNews(box, data){
+  const ws = weekStart(), mine = weekXP();
+  const others = (data.friends || []).map(f => f.week === ws ? f.wxp || 0 : 0);
+  const out = [];
+  if (box.lg && box.lg.week < ws && box.lg.of > 1)
+    out.push({ id:'l' + box.lg.week, k:'league', t:Date.now(), go:'league', title: box.lg.rank === 1 ? 'You won last week’s Friends league!' : `You came ${ord(box.lg.rank)} in last week’s Friends league`,
+      body: box.lg.rank === 1 ? `Top of ${box.lg.of} friends. Well done!` : `Out of ${box.lg.of} friends. A new week has started: let’s go!` });
+  box.lg = { week:ws, rank:1 + others.filter(x => x > mine).length, of:others.length + 1 };
+  return out;
+}
+async function checkActivity(force){
+  if (!actOn() || actBusy || (!force && Date.now() - actAt < 60000)) return;
+  actBusy = true; actAt = Date.now();
+  try { const r = await ACT.check(API, acct().session, location.href, leagueNews); inbox = r.box; paintActDot(); if ($('#actList')) paintInbox() }
+  catch (e){ if (e.status === 401) signedOutHere() }
+  finally { actBusy = false }
+}
+function actRow(){
+  if (!actOn()) return '';
+  const n = unread();
+  return `<button class="offer prow" id="openAct" style="margin-bottom:12px"><div class="ico" style="background:#E85DA0">${ICON.hands}</div>
+    <div class="tx"><div class="t">Friends activity${n ? ` <span class="actn">${n} new</span>` : ''}</div><div class="d">Prayer requests, answered prayers and streaks</div></div><span class="chev2">›</span></button>`;
+}
+function ago(t){ const m = Math.round((Date.now() - t) / 60000); return m < 1 ? 'just now' : m < 60 ? m + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : Math.round(m / 1440) === 1 ? 'yesterday' : Math.round(m / 1440) + ' days ago' }
+function paintInbox(){
+  const box = $('#actList'); if (!box) return;
+  const seen = box.dataset.seen ? +box.dataset.seen : inbox.seen || 0;
+  box.innerHTML = inbox.items.length ? inbox.items.map((x, i) => `<button class="actitem${x.t > seen ? ' new' : ''}" data-i="${i}"><span class="aico" aria-hidden="true">${ACT_ICON[x.k] || '•'}</span>
+    <span class="atx"><b></b><span class="abody"></span><small>${esc(ago(x.t))}</small></span></button>`).join('')
+    : `<p class="rnote" style="text-align:center;margin:18px 0">Nothing yet. When friends share prayer requests, pray for yours, or reach a big streak, it shows up here.</p>`;
+  box.querySelectorAll('.actitem').forEach(b => { const x = inbox.items[+b.dataset.i]; b.querySelector('b').textContent = x.title; b.querySelector('.abody').textContent = x.body;
+    b.onclick = () => x.go === 'league' ? openLeague() : openFriendPrayers() });
+}
+async function openInbox(){
+  if (!actOn()){
+    openSheet('Friends activity', `<div style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 10px">${DOVE}</div>
+      <p class="note" style="margin-bottom:18px">Sign in with YouVersion and add friends to see their prayer requests, answered prayers and streaks here.</p>
+      ${API && ACT ? '<button class="btn wide yvbtn" id="actIn">Sign in with YouVersion</button>' : ''}</div>`);
+    if ($('#actIn')) $('#actIn').onclick = startSignIn; return;
+  }
+  try { inbox = await ACT.load(location.href) } catch {}          // pick up anything the notification handler added
+  const seenBefore = inbox.seen || 0;
+  openSheet('Friends activity', `<div id="actList" data-seen="${seenBefore}"></div>
+    <button class="btn white wide" id="actPwf" style="margin-top:14px">Pray with friends</button>
+    <p class="rnote" style="margin-top:14px">Want an alert on your phone when a friend shares a request or prays for you? Turn it on in <a href="#" id="actSet">Plans → Daily reminders</a>.</p>`);
+  paintInbox();
+  $('#actPwf').onclick = openFriendPrayers;
+  $('#actSet').onclick = e => { e.preventDefault(); closeSheet(); tab('plans'); setTimeout(() => $('.remind')?.scrollIntoView({ behavior:'smooth', block:'start' }), 250) };
+  inbox.seen = Date.now(); ACT.save(location.href, inbox); paintActDot();
+  checkActivity(true);
+}
+function actBoot(){
+  if (!ACT) return;
+  ACT.load(location.href).then(b => { inbox = b; paintActDot(); checkActivity(true) });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkActivity() });
+  const go = () => { if (location.hash === '#activity'){ history.replaceState(null, '', location.pathname + location.search); setTimeout(openInbox, 300) } };
+  addEventListener('hashchange', go); go();
 }
 
 /* ---------- friends league: weekly XP with friends (needs sign-in) ---------- */
@@ -3729,7 +3822,7 @@ const splashAt = Date.now();
 function hideSplash(ok){
   setTimeout(() => {
     $('#splash').classList.add('gone');
-    setTimeout(() => { $('#splash').remove(); if (ok) checkDevil(); window.badgeSoon = badgeSoon; checkBadges(); syncBoot() }, 450);
+    setTimeout(() => { $('#splash').remove(); if (ok) checkDevil(); window.badgeSoon = badgeSoon; checkBadges(); syncBoot(); actBoot() }, 450);
   }, Math.max(0, 1400 - (Date.now() - splashAt)));
 }
 addEventListener('hashchange', () => { if (/^#(devil|shield)$/.test(location.hash) && KJV) checkDevil() });

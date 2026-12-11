@@ -200,6 +200,23 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - The facts are short summaries in plain words, not Bible quotes. The Bible text itself is always read in your Bible version.
 - XP: +5 per lesson and +15 for the final test, once a day. Progress is kept in `selah.people` (included in backups). New badge: **Cloud of Witnesses** (pass the final test).
 
+## Friends activity and friends alerts (needs sign-in)
+- **Friends activity** (Your progress, plus a red dot on the XP number) lists:
+  - when a friend shares a prayer request
+  - who prayed for your requests
+  - answered prayers
+  - new friends
+  - streak milestones (7, 30, 100, 365)
+  - your place in last week's league
+  Tapping an item opens Pray with friends or the league.
+- **The server keeps no event list.** `activity.js`, shared by the app and `sw.js`, compares what `GET /prayers` returns now with what the phone saw last time. The inbox and that snapshot live in the `selah-state` cache on the phone. This adds no storage writes on Cloudflare (`GET /prayers` now also returns `byc`, the friend codes of who prayed).
+- **Friends alerts** (Plans → Daily reminders → Friends, off by default): a friend shares a request, someone prays for your request, a friend's prayer is answered.
+  - `/push/subscribe` takes `act` and `session`, and keeps one small `ap:<userId>` record of which phones want which alerts. It's written only when the settings change.
+  - On `/prayers/add`, `/prayers/pray` and `/prayers/answer`, the Worker sends a content-free push to those phones (at most 40 per event). The phone wakes, runs the same comparison, and shows "Anna prayed for you" or "2 new from your friends".
+  - A push close to the reader's reminder time still shows the daily notification too.
+  - Signing out on a phone, switching the alerts off, or deleting synced data removes the link. Dead phones (410) are removed automatically.
+- **Deploy:** upload `activity.js` with the other files and deploy the new `worker.js`. No new secrets or settings.
+
 ## Send feedback (Your progress)
 - A **Send feedback** row on Your progress. The reader picks Something's wrong, An idea, Confusing or I love it, writes a message, and taps **Send on WhatsApp** or **Send by email**. The app opens with the message filled in; on WhatsApp they can attach a screenshot before sending.
 - With **Add my phone details** ticked, the message ends with the app version, phone model and system version, browser, screen size and dark mode, Bible version, and whether the reader is signed in and online. Readers can see the exact text and untick it.
