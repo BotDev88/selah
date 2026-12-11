@@ -357,6 +357,20 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .install{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 12px);z-index:36;background:#fff;border:2px solid var(--line);border-radius:18px;
   padding:12px 14px;font-size:14px;display:none;align-items:center;gap:10px;box-shadow:0 5px 0 var(--line)}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;margin:4px 0 8px}
+.bdg{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;gap:5px;font:inherit;color:var(--ink);cursor:pointer}
+.bdg .md{width:58px;height:58px}
+.bdg small{font-size:11px;font-weight:800;line-height:1.15;text-align:center;color:var(--muted)}
+.bdg.got small{color:var(--ink)}
+.bdg .pg{width:40px;height:5px;border-radius:3px;background:var(--line);overflow:hidden}.bdg .pg i{display:block;height:100%;background:var(--muted)}
+.bdinfo{min-height:20px;font-size:14px;color:var(--muted);text-align:center;margin:4px 0 0}
+.bdpop{position:fixed;left:12px;right:12px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 12px);z-index:85;background:#fff;border:2px solid var(--line);border-radius:20px;
+  padding:12px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 5px 0 var(--line);transform:translateY(30px);opacity:0;pointer-events:none;transition:.3s;max-width:460px;margin:0 auto}
+.bdpop.show{transform:none;opacity:1;pointer-events:auto}
+.bdpop .md{width:56px;height:56px;flex:none;animation:bdspin .7s ease-out}
+@keyframes bdspin{from{transform:scale(.3) rotate(-30deg)}70%{transform:scale(1.12)}}
+.bdpop b{display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.bdpop strong{display:block;font-size:17px;font-weight:900}.bdpop span{font-size:14px;color:var(--muted)}
 .install.show{display:flex}.install span{flex:1}
 .install .no{color:var(--muted);font-size:18px;padding:6px}
 </style>
@@ -403,6 +417,7 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 </div>
 <div class="install" id="install"><span id="installMsg">Add Selah to your home screen</span><button class="btn small" id="installGo">Install</button><button class="no" id="installNo" aria-label="Dismiss">✕</button></div>
 <div class="toast" id="toast" role="status"></div>
+<div class="bdpop" id="bdPop" role="status" aria-live="polite"></div>
 
 <script src="config.js"></script>
 <script src="votd.js"></script>
@@ -484,7 +499,7 @@ const $ = s => document.querySelector(s);
 const feed = $('#feed');
 const store = {
   get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d } catch { return d } },
-  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} }
+  set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} if (k !== 'selah.verPick' && window.badgeSoon) badgeSoon() }
 };
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -521,14 +536,16 @@ function paintStats(){
   $('#goalPct').style.fontSize = pct >= 1 ? '16px' : '';
   writeState();
 }
+function life(k, n = 1){ prog.life = prog.life || {}; prog.life[k] = (prog.life[k] || 0) + n }   // lifetime counters for badges
 function addXP(n){
   const d = today(), before = prog.days[d] || 0;
+  if (n > 0) life('xp', n);
   prog.total += n; prog.days[d] = before + n;
   const keep = Object.keys(prog.days).sort().slice(-400); prog.days = Object.fromEntries(keep.map(k => [k, prog.days[k]]));
   store.set('selah.xp', prog); paintStats();
   if (before < DAILY_GOAL && before + n >= DAILY_GOAL){
     reportGoalDone();
-    prog.total += GOAL_BONUS; prog.days[d] += GOAL_BONUS; store.set('selah.xp', prog); paintStats();   // daily goal bonus
+    prog.total += GOAL_BONUS; prog.days[d] += GOAL_BONUS; life('xp', GOAL_BONUS); store.set('selah.xp', prog); paintStats();   // daily goal bonus
     if (prog.stolen && prog.stolen.day === d) return winBack();
     if (streakMilestone()) return;
     toast(`Daily goal reached! +${GOAL_BONUS} bonus XP · ${streak()}-day streak`);
@@ -560,7 +577,7 @@ function checkDevil(){
   const missed = dayDiff(la, today()) - 1; if (missed < 1) return;
   if ((prog.shields || 0) >= missed){                       // enough shields: the devil is blocked, the streak survives
     const dates = Array.from({ length:missed }, (_, i) => addDays(la, i + 1));
-    prog.shields -= missed; prog.shielded = [...(prog.shielded || []), ...dates].slice(-120); prog.devilDay = today();
+    prog.shields -= missed; prog.shielded = [...(prog.shielded || []), ...dates].slice(-120); prog.devilDay = today(); life('blocked');
     store.set('selah.xp', prog); paintStats();
     return showBlocked({ streak:streak(), used:missed, left:prog.shields });
   }
@@ -599,7 +616,7 @@ function paintRepair(btn, demo){
 function repairStreak(){
   if (!repairOpen() || prog.total < REPAIR_COST) return;
   const r = prog.repair;
-  prog.total -= REPAIR_COST; prog.shielded = [...(prog.shielded || []), ...r.dates].slice(-120); prog.repair = null;
+  prog.total -= REPAIR_COST; prog.shielded = [...(prog.shielded || []), ...r.dates].slice(-120); prog.repair = null; life('repaired');
   store.set('selah.xp', prog); paintStats();
   $('#devil').classList.remove('show'); closeSheet();
   $('#celDove').innerHTML = DOVE;
@@ -726,7 +743,7 @@ function verseXP(el){
   if (el._counted) return; el._counted = true;
   const d = today(); prog.vx = prog.vx && prog.vx.day === d ? prog.vx : { day:d, n:0 };
   const xp = verseValue(prog.vx.n);
-  prog.vx.n += 1; addXP(xp);
+  prog.vx.n += 1; life('cards'); addXP(xp);
   const f = document.createElement('div'); f.className = 'xpfly'; f.textContent = `+${cardXP(xp)} XP`; el.appendChild(f); setTimeout(() => f.remove(), 1000);
   if (prog.vx.n === VERSE_CAP && !prog.vx.told){ prog.vx.told = 1; goalNudge(el) }   // first slowdown: show the quicker ways
 }
@@ -839,7 +856,7 @@ const XP_VIDEO_WATCH = 2, XP_VIDEO_FINISH = 10;
 function videoXP(el, key, kind, xp){
   const d = today(); prog.vdx = prog.vdx && prog.vdx.day === d ? prog.vdx : { day:d, watched:[], finished:[] };
   if (prog.vdx[kind].includes(key)) return;
-  prog.vdx[kind].push(key); addXP(xp);
+  prog.vdx[kind].push(key); if (kind === 'finished') life('vf'); addXP(xp);
   const f = document.createElement('div'); f.className = 'xpfly'; f.textContent = `+${xp} XP`; el.appendChild(f); setTimeout(() => f.remove(), 1000);
   if (kind === 'finished') toast(`Video finished +${xp} XP`);
 }
@@ -970,7 +987,7 @@ function creditChapter(b, c, isPlan){
   const log = chapterLog(), key = `${b}.${c}`;
   if (log.keys.includes(key)) return 0;
   if (!isPlan && log.free >= FREE_CHAPTER_CAP) return 0;
-  log.keys.push(key); if (!isPlan) log.free++;
+  log.keys.push(key); if (!isPlan) log.free++; life('ch');
   addXP(XP_CHAPTER); return XP_CHAPTER;
 }
 function showGoal(){
@@ -1221,7 +1238,7 @@ function confetti(){
     cf.appendChild(p);
   }
 }
-$('#celGo').onclick = () => $('#celebrate').classList.remove('show');
+$('#celGo').onclick = () => { $('#celebrate').classList.remove('show'); setTimeout(showNextBadge, 400) };
 
 /* ---------- daily reminders (web push) ---------- */
 const VAPID = CFG.vapidPublic || '';
@@ -1703,6 +1720,107 @@ function bookFinish(){
   if (BK.unit === 'final' && BK.right >= 8) confetti();
 }
 
+/* ---------- badges ---------- */
+const G = {   // white glyphs on a 24x24 grid
+  sun:'<circle cx="12" cy="12" r="4.5" fill="#fff"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>',
+  flame:'<path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 1.5-4.5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#fff"/>',
+  book:'<path d="M3 5.5c3-1.2 6-1.2 9 .8v13c-3-2-6-2-9-.8zM21 5.5c-3-1.2-6-1.2-9 .8v13c3-2 6-2 9-.8z" fill="#fff"/>',
+  flag:'<path d="M6 21V3.5M6 4h11l-2.5 4L17 12H6" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="#fff"/>',
+  cards:'<rect x="5" y="7" width="12" height="14" rx="2.5" fill="#fff" opacity=".6"/><rect x="8" y="3" width="12" height="14" rx="2.5" fill="#fff"/>',
+  mark:'<path d="M6 3h12v18l-6-4.5L6 21z" fill="#fff"/>',
+  heart:'<path d="M12 20.5S3 15 3 9a4.5 4.5 0 0 1 9-1 4.5 4.5 0 0 1 9 1c0 6-9 11.5-9 11.5z" fill="#fff"/>',
+  crown:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z" fill="#fff"/>',
+  hands:'<path d="M11 21V9.5L8.5 4c-.6-1.2-2.3-.8-2.3.6V13L4 16.5 7.5 21zM13 21V9.5L15.5 4c.6-1.2 2.3-.8 2.3.6V13l2.2 3.5L16.5 21z" fill="#fff"/>',
+  star:'<path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="#fff"/>',
+  play:'<path d="M8 4.5v15l12-7.5z" fill="#fff" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>',
+  shield:'<path d="M12 2 4 5v6c0 5.3 3.4 9.6 8 11 4.6-1.4 8-5.7 8-11V5z" fill="#fff"/><path d="M12 6.5v11M8 10.5h8" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+  undo:'<path d="M5 9h9a5.5 5.5 0 0 1 0 11H8" stroke="#fff" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M9 3.5 3.5 9 9 14.5z" fill="#fff"/>',
+  bolt:'<path d="M13.5 2 4.5 13.5H11L9.5 22l9.5-12h-6.5z" fill="#fff"/>',
+  check:'<path d="M4.5 12.5l5 5L19.5 7" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+};
+//  id, name, how to earn, colour, glyph, [current, target] from the stats snapshot
+const BADGES = [
+  ['goal1',   'First Light',        'Reach your daily goal',           '#FFB21A', 'sun',   s => [s.goalDays, 1]],
+  ['str3',    'Kindled',            'Keep a 3-day streak',             '#FF9F1A', 'flame', s => [s.best, 3]],
+  ['str7',    'Week of Faith',      'Keep a 7-day streak',             '#FF7A1A', 'flame', s => [s.best, 7]],
+  ['str30',   'Steadfast',          'Keep a 30-day streak',            '#FF5B3A', 'flame', s => [s.best, 30]],
+  ['str100',  'Unshakable',         'Keep a 100-day streak',           '#E8434F', 'flame', s => [s.best, 100]],
+  ['str365',  'Year of Grace',      'Keep a 365-day streak',           '#C9302C', 'crown', s => [s.best, 365]],
+  ['cards100','Scroller',           'Read 100 verse cards',            '#2E8BFF', 'cards', s => [s.cards, 100]],
+  ['cards1k', 'Word Lover',         'Read 1,000 verse cards',          '#1B67C7', 'cards', s => [s.cards, 1000]],
+  ['ch1',     'Opened the Book',    'Finish a chapter',                '#58CC02', 'book',  s => [s.ch, 1]],
+  ['ch10',    'Bookworm',           'Finish 10 chapters',              '#46A302', 'book',  s => [s.ch, 10]],
+  ['ch50',    'Deep Reader',        'Finish 50 chapters',              '#2F7D00', 'book',  s => [s.ch, 50]],
+  ['plan1',   'Finisher',           'Complete a reading plan',         '#16A085', 'flag',  s => [s.plans, 1]],
+  ['save1',   'Treasured',          'Save a verse',                    '#E85DA0', 'mark',  s => [s.saved, 1]],
+  ['mem1',    'Hidden in My Heart', 'Master a verse in Learn',         '#8E7CFF', 'heart', s => [s.mastered, 1]],
+  ['mem10',   'Memory Keeper',      'Master 10 verses',                '#6B57E8', 'heart', s => [s.mastered, 10]],
+  ['books',   'Know the Books',     'Pass the Books of the Bible test','#9B59B6', 'star',  s => [s.books, 1]],
+  ['pray7',   'Prayer Warrior',     'Pray on 7 different days',        '#E8434F', 'hands', s => [s.prayed, 7]],
+  ['ans1',    'Answered!',          'Mark a prayer as answered',       '#FF5B6E', 'check', s => [s.answered, 1]],
+  ['vid1',    'Watcher',            'Finish a video',                  '#FF4B4B', 'play',  s => [s.vids, 1]],
+  ['vid10',   'Seen and Heard',     'Finish 10 videos',                '#D93636', 'play',  s => [s.vids, 10]],
+  ['shield1', 'Shielded',           'Block the devil with a shield',   '#2E8BFF', 'shield',s => [s.blocked, 1]],
+  ['repair1', 'Restored',           'Restore a stolen streak',         '#16A085', 'undo',  s => [s.repaired, 1]],
+  ['xp1k',    'Shining Light',      'Earn 1,000 XP in total',          '#FFB21A', 'bolt',  s => [s.xp, 1000]],
+  ['xp5k',    'City on a Hill',     'Earn 5,000 XP in total',          '#E09A00', 'bolt',  s => [s.xp, 5000]],
+];
+function shade(hex, f){ const n = parseInt(hex.slice(1), 16), c = x => Math.max(0, Math.min(255, Math.round(x * f))); return `rgb(${c(n >> 16)},${c(n >> 8 & 255)},${c(n & 255)})` }
+function medal(b, got){
+  const [, , , col, gl] = b, main = got ? col : '#D9D9D9', dark = got ? shade(col, .72) : '#BDBDBD';
+  const glyph = got ? G[gl] : G[gl].replace(/#fff/g, '#F4F4F4');
+  return `<svg class="md" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="35" r="27" fill="${dark}"/><circle cx="32" cy="31" r="27" fill="${main}"/>
+    <circle cx="32" cy="31" r="21.5" fill="none" stroke="#ffffff55" stroke-width="2.5"/>${got ? '<path d="M14 22a20 20 0 0 1 14-12" stroke="#ffffff88" stroke-width="4" stroke-linecap="round" fill="none"/>' : ''}
+    <g transform="translate(18 17) scale(1.17)" style="color:${main}">${glyph}</g></svg>`;
+}
+function badgeStats(){
+  const L = prog.life || {}, plansDone = Object.keys(plans).filter(id => { try { const s = stats(id); return s.count >= s.len } catch { return false } }).length;
+  return { goalDays:Object.keys(prog.days).filter(goalMet).length, best:Math.max(bestStreak(), streak()), cards:L.cards || 0, ch:L.ch || 0, plans:plansDone,
+    saved:saved.length, mastered:mem.filter(m => m.level >= 5).length, books:books.final ? 1 : 0, prayed:Object.keys(store.get('selah.prayed', {})).length,
+    answered:myPrayers.filter(p => p.answered).length, vids:L.vf || 0, blocked:L.blocked || 0, repaired:L.repaired || 0, xp:L.xp || 0 };
+}
+let badgeQ = [], badgeTimer = 0, badgeBusy = false;
+function badgeSoon(){ clearTimeout(badgeTimer); badgeTimer = setTimeout(checkBadges, 700) }
+function checkBadges(){
+  const first = !prog.badges;
+  if (first && !prog.life){   // existing users: start lifetime counts from what we already know
+    prog.life = { xp:prog.total, ch:Object.values(plans).reduce((a, p) => a + (p.done || []).length, 0) };
+  }
+  const s = badgeStats(), had = prog.badges || {}, fresh = [];
+  for (const b of BADGES){ const [cur, need] = b[5](s); if (!had[b[0]] && cur >= need){ had[b[0]] = today(); fresh.push(b) } }
+  if (!fresh.length && !first) return;
+  prog.badges = had; window.badgeSoon = null; store.set('selah.xp', prog); window.badgeSoon = badgeSoon;
+  if (first){ if (fresh.length) toast(`You've already earned ${fresh.length} badge${fresh.length === 1 ? '' : 's'}! Tap your XP to see them`); return }
+  badgeQ.push(...fresh); showNextBadge();
+}
+function showNextBadge(){
+  if (badgeBusy || !badgeQ.length) return;
+  if ($('#celebrate').classList.contains('show') || $('#devil').classList.contains('show') || $('#splash')) return setTimeout(showNextBadge, 800);
+  badgeBusy = true;
+  const b = badgeQ.shift(), pop = $('#bdPop');
+  pop.innerHTML = `${medal(b, true)}<div><b>Badge earned!</b><strong></strong><span></span></div>`;
+  pop.querySelector('strong').textContent = b[1]; pop.querySelector('span').textContent = b[2];
+  pop.classList.add('show'); pop.onclick = () => { hide(); openProgress() };
+  if (navigator.vibrate) try { navigator.vibrate(30) } catch {}
+  const hide = () => { clearTimeout(pop._t); pop.classList.remove('show'); setTimeout(() => { badgeBusy = false; showNextBadge() }, 350) };
+  pop._t = setTimeout(hide, 3600);
+}
+function badgeGrid(){
+  const s = badgeStats(), had = prog.badges || {};
+  const got = BADGES.filter(b => had[b[0]]).length;
+  return `<h4 class="pv" style="display:flex;justify-content:space-between">Badges <span style="color:var(--muted)">${got}/${BADGES.length}</span></h4>
+    <div class="badges">${BADGES.map((b, i) => { const g = !!had[b[0]], [cur, need] = b[5](s), pct = Math.min(1, cur / need);
+      return `<button class="bdg${g ? ' got' : ''}" data-b="${i}" aria-label="${esc(b[1] + (g ? ', earned' : ', locked: ' + b[2]))}">${medal(b, g)}<small>${esc(b[1])}</small>${g || need === 1 ? '' : `<span class="pg"><i style="width:${(pct * 100).toFixed(0)}%"></i></span>`}</button>` }).join('')}</div>
+    <p class="bdinfo" id="bdInfo">Tap a badge to see how to earn it.</p>`;
+}
+function bindBadgeGrid(){
+  const s = badgeStats(), had = prog.badges || {};
+  document.querySelectorAll('.bdg').forEach(btn => btn.onclick = () => {
+    const b = BADGES[+btn.dataset.b], [cur, need] = b[5](s), when = had[b[0]];
+    $('#bdInfo').innerHTML = `<b style="color:var(--ink)">${esc(b[1])}</b> · ${esc(when ? 'Earned ' + new Date(when + 'T12:00').toLocaleDateString(undefined, { day:'numeric', month:'short', year:'numeric' }) : b[2] + (need > 1 ? ` (${Math.min(cur, need).toLocaleString()}/${need.toLocaleString()})` : ''))}`;
+  });
+}
+
 /* ---------- Your progress + backup / restore ---------- */
 const BACKUP_KEYS = ['selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
 function bestStreak(){
@@ -1711,6 +1829,7 @@ function bestStreak(){
   return best;
 }
 function openProgress(){
+  badgeQ = []; const bp = $('#bdPop'); if (bp.classList.contains('show')){ clearTimeout(bp._t); bp.classList.remove('show'); badgeBusy = false }   // the grid shows them already
   const daysRead = Object.keys(prog.days).filter(goalMet).length;
   const tiles = [['XP', fmtXP(prog.total), 'var(--blue)'], ['Streak', streak() + 'd', '#FF9F1A'], ['Best', bestStreak() + 'd', 'var(--gold)'],
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
@@ -1719,6 +1838,7 @@ function openProgress(){
     <div class="shop"><div class="shico">${SHIELD_SVG}</div><div class="tx"><div class="t">Shield of Faith</div>
       <div class="d">Blocks the devil for one missed day, so your streak survives. You have <b id="shCount">${prog.shields || 0}</b> of ${SHIELD_MAX}. Free at 7, 30, 100 and 365-day streaks.</div></div>
       <button class="btn small" id="shBuy">${SHIELD_COST} XP</button></div>
+    ${badgeGrid()}
     <h4 class="pv" style="margin-top:22px">Back up your progress</h4>
     <p class="rnote" style="margin:0 0 10px">Get a code that brings your streak, XP, plans, saved verses, Learn verses and prayer list back on a new phone or after reinstalling.</p>
     <button class="btn wide" id="bkSave">Back up now</button><div id="bkOut"></div>
@@ -1736,7 +1856,7 @@ function openProgress(){
   };
   $('#bkSave').onclick = backupNow;
   $('#bkLoad').onclick = restoreNow;
-  paintRepair($('#pRepair'));
+  paintRepair($('#pRepair')); bindBadgeGrid();
 }
 // long code that works without internet: compressed + base64
 async function packLocal(json){
@@ -1856,7 +1976,7 @@ const splashAt = Date.now();
 function hideSplash(ok){
   setTimeout(() => {
     $('#splash').classList.add('gone');
-    setTimeout(() => { $('#splash').remove(); if (ok) checkDevil() }, 450);
+    setTimeout(() => { $('#splash').remove(); if (ok) checkDevil(); window.badgeSoon = badgeSoon; checkBadges() }, 450);
   }, Math.max(0, 1400 - (Date.now() - splashAt)));
 }
 addEventListener('hashchange', () => { if (/^#(devil|shield)$/.test(location.hash) && KJV) checkDevil() });

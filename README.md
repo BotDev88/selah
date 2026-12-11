@@ -146,3 +146,10 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 ## Streak milestones and Streak Repair
 - **Free Shield of Faith** at 7, 30, 100 and 365-day streaks, with a celebration. If you already hold 2 shields, you get +50 XP instead.
 - **Restore your streak:** if the devil steals your streak, you can buy it back on the **same day** for **100 XP**. Use the button on the devil screen, or on Your progress. The celebration shows Joel 2:25 from the Bible text.
+
+## Badges
+- 24 badges on **Your progress** (tap your XP). Earned badges are in colour; locked ones are grey, with a progress bar. Tap a badge to see how to earn it, or when you earned it.
+- A "Badge earned!" card pops up at the bottom when you earn one. It waits until any celebration or devil screen is closed.
+- Badges: streaks (3, 7, 30, 100, 365 days), verse cards (100, 1,000), chapters (1, 10, 50), finishing a plan, saving a verse, mastering verses (1, 10), the Books of the Bible test, praying on 7 days, an answered prayer, videos (1, 10), blocking the devil with a shield, restoring a streak, and lifetime XP (1,000, 5,000).
+- Existing users get any badges they have already earned quietly on first open, with one message.
+- Lifetime counts are kept in `selah.xp` (`life`, `badges`), so they are included in backups.
