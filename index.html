@@ -199,7 +199,7 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .rwchip{font-size:13px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;background:#ffffff26;border-radius:99px;padding:6px 14px}.rwchip.gold{background:none;color:#FFD98A}
 .rwart{position:relative;width:min(342px,100%)}.rwsvg{width:100%;display:block}
 .rwa{position:absolute;font-size:46px;line-height:1;bottom:18%;animation:walk 1.6s ease-out both}.rwa.a1{left:34%}.rwa.a2{left:14%;animation-delay:.25s}
-.rwa .aimg,.rwemoji .aimg{width:64px;height:64px;object-fit:contain}
+.rwa .aimg,.rwemoji .aimg{width:76px;height:76px;object-fit:contain}
 @keyframes walk{from{transform:translate(-90px,24px)}to{transform:none}}
 .rwpax{position:absolute;right:0;bottom:4%;width:24%}
 .rwlink{background:none;border:2px solid #ffffff80;border-radius:14px;color:#fff;font:inherit;font-weight:900;font-size:15px;min-height:44px;padding:0 16px}
@@ -218,7 +218,7 @@ html.dark .sheet .body [class*="hlc-"]{background:color-mix(in srgb,var(--hc) 34
 .arknext small{display:block;font-size:12px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.arknext b{display:block;font-size:18px;font-weight:900}.arknext span{font-size:14px;font-weight:700;color:var(--muted)}
 .arkgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:6px}
 .arkt{border:2px solid var(--line);border-radius:14px;box-shadow:0 3px 0 var(--line);padding:6px 2px 5px;text-align:center;min-width:0}
-.arkt .ae{display:block;font-size:30px;line-height:1.25;height:38px}.arkt .aimg{width:38px;height:38px;object-fit:contain}.arkt .ae svg{width:22px;height:22px;margin-top:8px;opacity:.5}
+.arkt .ae{display:block;font-size:30px;line-height:1.25;height:40px}.arkt .aimg{width:40px;height:40px;object-fit:contain}.arkt .pair{display:flex;justify-content:center;align-items:flex-end}.arkt .pair .aimg{width:34px;height:34px;margin:0 -3px}.arkt .ae svg{width:22px;height:22px;margin-top:8px;opacity:.5}
 .arkt b{display:block;font-size:11px;font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .arkt.lock{border-style:dashed;box-shadow:none;background:var(--soft);color:var(--muted)}.arkt.lock .ae{font-weight:900;font-size:22px;color:var(--lockfg)}
 .arkt.rare{border-color:#FFB21A;box-shadow:0 3px 0 #FFB21A;background:var(--warm)}
@@ -3599,9 +3599,9 @@ const ARK = [['lion','🦁','lions'],['giraffe','🦒','giraffes'],['sheep','�
   ['duck','🦆','ducks'],['swan','🦢','swans'],['deer','🦌','deer'],['hedgehog','🦔','hedgehogs'],['squirrel','🐿️','squirrels'],['llama','🦙','llamas'],['otter','🦦','otters'],['badger','🦡','badgers'],
   ['mouse','🐁','mice'],['frog','🐸','frogs'],['snail','🐌','snails'],['butterfly','🦋','butterflies'],['bee','🐝','bees'],['ladybird','🐞','ladybirds'],['ox','🐂','oxen'],['dove','🕊️','doves']];
 const RARE = [['peacock','🦚','peacocks'],['leopard','🐆','leopards'],['eagle','🦅','eagles'],['flamingo','🦩','flamingos'],['parrot','🦜','parrots'],['koala','🐨','koalas'],['panda','🐼','pandas'],['tiger','🐅','tigers']];
-// animals with a drawn picture in animals/<id>.webp; the rest show as emoji until their picture is added
-const ANIMAL_ART = new Set(['lion']);
-const artOf = a => ANIMAL_ART.has(a[0]) ? `<img src="animals/${a[0]}.webp" alt="" class="aimg">` : a[1];
+// each animal has a drawn male and female picture: animals/<id>-m.webp and animals/<id>-f.webp (an id left out of ANIMAL_ART shows as emoji)
+const ANIMAL_ART = new Set([...ARK, ...RARE].map(a => a[0]));
+const artOf = (a, s = 'm') => ANIMAL_ART.has(a[0]) ? `<img src="animals/${a[0]}-${s}.webp" alt="" class="aimg">` : a[1];
 const animal = id => ARK.find(a => a[0] === id) || RARE.find(a => a[0] === id);
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 let ark = store.get('selah.ark', null);
@@ -3643,7 +3643,7 @@ function showReward(){
     const a = animal(ark.arrive), n = ark.pairs.indexOf(ark.arrive) + 1, full = n === ARK.length;
     R.className = 'reward arr show';
     box.innerHTML = `<span class="rwchip">Goal reached · Pair ${n} of ${ARK.length}</span>
-      <div class="rwart">${ARK_ART}<span class="rwa a1">${artOf(a)}</span><span class="rwa a2">${artOf(a)}</span><div class="rwpax">${DOVE}</div></div>
+      <div class="rwart">${ARK_ART}<span class="rwa a1">${artOf(a, 'm')}</span><span class="rwa a2">${artOf(a, 'f')}</span><div class="rwpax">${DOVE}</div></div>
       <h2 id="rwTitle">${full ? 'Your ark is full!' : `Two ${esc(a[2])} came aboard!`}</h2>
       <p>${full ? `The two ${esc(a[2])} were the last to walk in. All ${ARK.length} pairs are safe on board, one for each day of rain. Now look for the rare animals in treasure chests!` : `You reached today's goal. ${ARK.length - n} pair${ARK.length - n === 1 ? '' : 's'} to go until your ark is full.`}</p>
       <button class="rwlink" id="rwRead">Read the story · Genesis ${full ? 8 : 7}</button>
@@ -3683,7 +3683,7 @@ function openChest(){
   else if (r < .40 && (prog.shields || 0) < SHIELD_MAX) p = { k:'shield' };
   else p = { k:'xp', n:pickOne([10, 10, 15, 15, 20, 25, 30, 50]) };
   ark.chest = null; ark.opened = (ark.opened || 0) + 1;
-  if (p.k === 'rare'){ ark.rare.push(p.a[0]); saveArk(); return { icon:`<span class="rwemoji">${artOf(p.a)}${artOf(p.a)}</span>`, title:`Two ${p.a[2]}! A rare find`, msg:'Rare animals only come from treasure chests. They’re on your ark now.' } }
+  if (p.k === 'rare'){ ark.rare.push(p.a[0]); saveArk(); return { icon:`<span class="rwemoji">${artOf(p.a, 'm')}${artOf(p.a, 'f')}</span>`, title:`Two ${p.a[2]}! A rare find`, msg:'Rare animals only come from treasure chests. They’re on your ark now.' } }
   saveArk();
   if (p.k === 'outfit'){ pax.own.push(p.o.id); pax.wear = p.o.id; savePax(); return { icon:`<div class="rwpaxbig">${DOVE}</div>`, title:`${p.o.name} for Pax!`, msg:'Pax is wearing it now. Change outfits any time in Dress up Pax.' } }
   if (p.k === 'shield'){ prog.shields = (prog.shields || 0) + 1; store.set('selah.xp', prog); paintStats(); return { icon:`<div class="rwshield">${SHIELD_SVG}</div>`, title:'Shield of Faith', msg:'Blocks the devil for one missed day, so your streak survives.' } }
@@ -3700,7 +3700,7 @@ function openArk(){
   const n = ark.pairs.length, next = ARK[n], left = Math.max(0, DAILY_GOAL - Math.floor((prog.days[today()] || 0) + 1e-9)), metToday = goalMet(today());
   const msg = ark.chest ? 'You have a treasure chest to open!' : n >= ARK.length ? 'Your ark is full! Find the rare animals in treasure chests.'
     : metToday ? `Goal reached today. The ${next[2]} come aboard tomorrow!` : `Reach today's goal and the ${next[2]} walk on board!`;
-  const tile = (a, got, rare) => got ? `<div class="arkt${rare ? ' rare' : ''}"><span class="ae" aria-hidden="true">${artOf(a)}</span><b>${esc(cap(a[2]))}</b></div>`
+  const tile = (a, got, rare) => got ? `<div class="arkt${rare ? ' rare' : ''}"><span class="ae${ANIMAL_ART.has(a[0]) ? ' pair' : ''}" aria-hidden="true">${ANIMAL_ART.has(a[0]) ? artOf(a, 'm') + artOf(a, 'f') : a[1]}</span><b>${esc(cap(a[2]))}</b></div>`
     : `<div class="arkt lock"><span class="ae" aria-hidden="true">${rare ? '?' : ICON.lock}</span><b>${rare ? 'Rare' : '?'}</b></div>`;
   openSheet("Noah's Ark", `<div class="arkhero">${ARK_ART.replace('class="rwsvg"', 'class="arksvg"')}<div class="arkwin">${ark.pairs.slice(-3).map(id => `<span>${artOf(animal(id))}</span>`).join('')}</div>
       <div class="arkprog"><b>${n} of ${ARK.length} pairs on board</b><div class="pbar"><i style="width:${Math.max(3, n / ARK.length * 100)}%"></i></div></div></div>

@@ -5,14 +5,20 @@
 //   builds the Verse of the Day or the streak reminder on the phone.
 importScripts('config.js', 'votd.js', 'activity.js');
 
-const CACHE = 'selah-v65';
+const CACHE = 'selah-v66';
 const FILES = ['./', 'index.html', 'install.html', 'privacy.html', 'config.js', 'votd.js', 'prayers.js', 'kjv.json', 'manifest.webmanifest',
-  'activity.js', 'animals/lion.webp', 'pax/pax.webp', 'pax/pax-armour.webp', 'fonts/nunito-latin-600-normal.woff2', 'fonts/nunito-latin-700-normal.woff2', 'fonts/nunito-latin-800-normal.woff2', 'fonts/nunito-latin-900-normal.woff2', 'qrcode.js', 'hls.light.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+  'activity.js', 'fonts/nunito-latin-600-normal.woff2', 'fonts/nunito-latin-700-normal.woff2', 'fonts/nunito-latin-800-normal.woff2', 'fonts/nunito-latin-900-normal.woff2', 'qrcode.js', 'hls.light.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
+// pictures are saved too, but one that is missing (not uploaded yet) never stops an update
+const ANIMALS = 'lion giraffe sheep penguin turtle rabbit fox owl elephant zebra bear monkey hippo rhino camel kangaroo crocodile horse cow pig goat dog cat chicken duck swan deer hedgehog squirrel llama otter badger mouse frog snail butterfly bee ladybird ox dove peacock leopard eagle flamingo parrot koala panda tiger'.split(' ');
+const EXTRAS = ['pax/pax.webp', 'pax/pax-armour.webp', ...ANIMALS.flatMap(a => [`animals/${a}-m.webp`, `animals/${a}-f.webp`])];
 const API = ((self.SELAH_CONFIG || {}).apiBase || '').replace(/\/$/, '');
 
 self.addEventListener('install', e => {
   // cache: 'reload' skips the browser's own cache, so a new version never mixes in older files
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(async c => {
+    await c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })));
+    await Promise.all(EXTRAS.map(f => c.add(new Request(f, { cache: 'reload' })).catch(() => {})));
+  }).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== 'selah-state').map(k => caches.delete(k))))
