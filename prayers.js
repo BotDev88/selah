@@ -213,6 +213,45 @@ I trust You to answer as a good Father, in Your way and Your time. Everything Yo
 In Jesus' name, Amen.`,
     refs:['1CH.4.10', 'MAT.6.33', '2CO.9.8', 'PSA.121.7', 'JHN.15.5'] },
 
+  { id:'aaronic', cat:'Blessings', title:'The Aaronic blessing', scripture:'NUM.6.24-26',
+    intro:'The blessing God gave Aaron and his sons to speak over His people, still spoken over families and churches today. Shown straight from the Bible.',
+    guide:[
+      ['What it means', 'It has three parts, each naming the LORD (YHWH):\n1. Blessing and keeping: God’s goodness poured out, and His protection guarding you.\n2. His face shining on you: His delight and favour, and His grace you don’t earn.\n3. His face turned toward you: His full attention and acceptance, bringing peace (shalom): wholeness in every part of life.'],
+      ['Why speak it', 'Right after the blessing, God says that when His name is spoken over His people, He Himself will bless them (verse 27). It is not a wish; it is God’s own blessing, given to be spoken.'],
+      ['How to use it', '• Speak it over your children at bedtime, with your hand on their head, and use their name.\n• Pray it over your spouse, your home, or a friend going through a hard time.\n• Close family devotions or a church gathering with it.\n• Pray it for yourself in the morning, and receive it.'],
+    ],
+    refs:['NUM.6.27', 'PSA.67.1', 'EPH.1.3'] },
+
+  { id:'bless-jude', cat:'Blessings', title:'Able to keep you from falling', scripture:'JUD.1.24-25',
+    intro:'A blessing of praise from the end of Jude: God is able to keep you and present you before Him with joy.' },
+
+  { id:'bless-grace', cat:'Blessings', title:'The grace, love and fellowship', scripture:'2CO.13.14',
+    intro:'Paul’s closing blessing in the name of the Father, Son and Holy Spirit. Often spoken at the end of a service.' },
+
+  { id:'bless-hope', cat:'Blessings', title:'The God of hope', scripture:'ROM.15.13',
+    intro:'A blessing for joy, peace and overflowing hope by the power of the Holy Spirit.' },
+
+  { id:'bless-peace', cat:'Blessings', title:'The God of peace make you complete', scripture:'HEB.13.20-21',
+    intro:'A blessing that God will equip you with everything good to do His will.' },
+
+  { id:'bless-sanctify', cat:'Blessings', title:'Kept whole: spirit, soul and body', scripture:'1TH.5.23-24',
+    intro:'A blessing for God to make you holy through and through, and a reminder that He is faithful to do it.' },
+
+  { id:'bless-trouble', cat:'Blessings', title:'In the day of trouble', scripture:'PSA.20.1-5',
+    intro:'A blessing to pray over someone facing a hard day: that God answers, protects, helps and gives them the desires of their heart.' },
+
+  { id:'bless-power', cat:'Blessings', title:'Strengthened with power', scripture:'EPH.3.16-19',
+    intro:'Paul’s prayer that you would be strengthened by the Spirit and know the love of Christ that goes beyond knowledge.' },
+
+  { id:'bless-keep', cat:'Blessings', title:'The LORD will keep you', scripture:'PSA.121.7-8',
+    intro:'A blessing of protection for travel, for children leaving home, and for every going out and coming in.' },
+
+  { id:'bless-always', cat:'Blessings', title:'Peace at all times', scripture:'2TH.3.16',
+    intro:'A short blessing of peace in every situation, and the Lord’s presence with you.' },
+
+  { id:'bless-health', cat:'Blessings', title:'That you may prosper and be in health', scripture:'3JN.1.2',
+    intro:'John’s blessing for a friend: that all goes well with them, body and soul.' },
+
   { id:'praise', cat:'Glory to God', title:'A prayer of praise',
     intro:'Sometimes we only need to give Him glory: not asking for anything, just praising Him for who He is.',
     text:`Glory to You, Father, Son and Holy Spirit.
@@ -225,7 +264,7 @@ I give You my day, my family and my life. Be lifted high in all of it.
 In the name of Jesus, Amen.`,
     refs:['PSA.115.1', 'PSA.103.1', 'PSA.103.2', 'REV.4.11', '1CH.29.11', 'PSA.150.6'] }
 ];
-self.SELAH_PRAYER_CATS = ['Jesus taught us', 'Prayers from Scripture', 'Glory to God', 'Salvation', 'Family', 'Protection', 'Daily', 'Heart'];
+self.SELAH_PRAYER_CATS = ['Jesus taught us', 'Blessings', 'Prayers from Scripture', 'Glory to God', 'Salvation', 'Family', 'Protection', 'Daily', 'Heart'];
 
 // Names of God: [name, Hebrew, meaning, when to call on this name, where it appears (reference only; the verse text comes from the Bible data)]
 self.SELAH_NAMES = [

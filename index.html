@@ -2185,7 +2185,7 @@ function renderPray(){
     const list = PRAYERS.filter(p => p.cat === cat); if (!list.length) return;
     html.push(`<h3 class="sec">${esc(cat)}</h3>`);
     list.forEach((p, i) => { const [c] = UNIT_COLS[(PCATS.indexOf(cat) + i) % UNIT_COLS.length];
-      html.push(`<button class="offer prow" data-pray="${p.id}"><div class="ico" style="background:${c}">${ICON.hands}</div><div class="tx"><div class="t">${esc(p.title)}</div><div class="d">${p.scripture ? 'Scripture · ' + (() => { const [b, c] = p.scripture.split('.'); return bookName(USFM.indexOf(b)) + ' ' + c })() + (p.guide ? ' · with a guide' : '') : 'Written prayer · ' + p.refs.length + ' verses'}</div></div><span class="chev2">›</span></button>`) });
+      html.push(`<button class="offer prow" data-pray="${p.id}"><div class="ico" style="background:${c}">${ICON.hands}</div><div class="tx"><div class="t">${esc(p.title)}</div><div class="d">${p.scripture ? 'Scripture · ' + (() => { const [b, c, v] = p.scripture.split('.'); return bookName(USFM.indexOf(b)) + ' ' + c + ':' + v })() + (p.guide ? ' · with a guide' : '') : 'Written prayer · ' + p.refs.length + ' verses'}</div></div><span class="chev2">›</span></button>`) });
   });
   const pb = $('#prayBody'); pb.innerHTML = html.join('');
   // fill request text safely
@@ -2259,12 +2259,12 @@ async function openPrayer(id){
   const box = $('#pText');
   let shareText = '';
   if (p.scripture){
-    const [b, c, vv] = p.scripture.split('.'), [a, z] = vv.split('-').map(Number), bi = USFM.indexOf(b);
+    const [b, c, vv] = p.scripture.split('.'), [a, z0] = vv.split('-').map(Number), z = z0 || a, bi = USFM.indexOf(b), span = a === z ? `${a}` : `${a}-${z}`;
     const parts = [];
     for (let v = a; v <= z; v++){ let g; try { g = await getVerse([bi, c - 1, v - 1]) } catch { g = { text:kjvText([bi, c - 1, v - 1]) } } parts.push(g.text) }
     box.className = 'ptext scripture'; box.textContent = parts.join(' ');
-    const ref = document.createElement('p'); ref.className = 'pref'; ref.textContent = `${bookName(bi)} ${c}:${a}-${z} · ${ver.abbr}`; box.after(ref);
-    shareText = `${parts.join(' ')}\n— ${bookName(bi)} ${c}:${a}-${z} (${ver.abbr})`;
+    const ref = document.createElement('p'); ref.className = 'pref'; ref.textContent = `${bookName(bi)} ${c}:${span} · ${ver.abbr}`; box.after(ref);
+    shareText = `${parts.join(' ')}\n— ${bookName(bi)} ${c}:${span} (${ver.abbr})`;
   } else {
     box.textContent = p.text; shareText = `${p.title}\n\n${p.text}`;
   }
