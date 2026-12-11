@@ -116,6 +116,15 @@ svg{display:block}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;padding:7px 14px;border-radius:14px;font-size:14px;font-weight:800;background:#ffffffd9;color:var(--ink);border:2px solid #ffffff;box-shadow:0 3px 0 #0000001f}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.dch{display:flex;gap:12px;align-items:center;border:2px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:0 4px 0 var(--line);background:var(--card);text-align:left}
+.dch .dico{width:46px;height:46px;border-radius:14px;background:#FF9F1A;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 #D9771F}
+.dch.done .dico{background:var(--green);box-shadow:0 3px 0 var(--green-d)}
+.dch .dico svg{width:26px;height:26px}.dch.done .dico svg{fill:none;stroke:#fff;stroke-width:3}
+.dch .dtx{flex:1;min-width:0}.dch small{display:block;font-size:12px;font-weight:900;letter-spacing:.05em;text-transform:uppercase;color:#E07B00}
+.dch b{display:block;font-size:17px;font-weight:900;margin:2px 0 6px;color:var(--ink)}
+.dch .dbar{height:12px;border-radius:8px;background:var(--line);overflow:hidden}.dch .dbar i{display:block;height:100%;background:#FF9F1A;border-radius:8px;transition:width .4s}
+.dch.done .dbar i{background:var(--green)}
+.dch span{display:block;font-size:13px;font-weight:800;color:var(--muted);margin-top:5px}
 .topics{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .topic{border:0;border-radius:18px;padding:14px;text-align:left;color:#fff;font:inherit;background:linear-gradient(140deg,var(--a),var(--b));box-shadow:0 4px 0 var(--b);min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
 .topic:active{transform:translateY(3px);box-shadow:0 1px 0 var(--b)}
@@ -876,7 +885,7 @@ function verseXP(el){
   if (el._counted) return; el._counted = true;
   const d = today(); prog.vx = prog.vx && prog.vx.day === d ? prog.vx : { day:d, n:0 };
   const xp = verseValue(prog.vx.n);
-  prog.vx.n += 1; life('cards'); addXP(xp);
+  prog.vx.n += 1; life('cards'); addXP(xp); challengeHit('card'); if (mode.startsWith('t:')) challengeHit('topic');
   const f = document.createElement('div'); f.className = 'xpfly'; f.textContent = `+${cardXP(xp)} XP`; el.appendChild(f); setTimeout(() => f.remove(), 1000);
   if (prog.vx.n === VERSE_CAP && !prog.vx.told){ prog.vx.told = 1; goalNudge(el) }   // first slowdown: show the quicker ways
 }
@@ -989,7 +998,7 @@ const XP_VIDEO_WATCH = 2, XP_VIDEO_FINISH = 10;
 function videoXP(el, key, kind, xp){
   const d = today(); prog.vdx = prog.vdx && prog.vdx.day === d ? prog.vdx : { day:d, watched:[], finished:[] };
   if (prog.vdx[kind].includes(key)) return;
-  prog.vdx[kind].push(key); if (kind === 'finished') life('vf'); addXP(xp);
+  prog.vdx[kind].push(key); if (kind === 'finished'){ life('vf'); challengeHit('video') } addXP(xp);
   const f = document.createElement('div'); f.className = 'xpfly'; f.textContent = `+${xp} XP`; el.appendChild(f); setTimeout(() => f.remove(), 1000);
   if (kind === 'finished') toast(`Video finished +${xp} XP`);
 }
@@ -1070,7 +1079,7 @@ function more(n = 3){
   }
 }
 function votdIdx(){ const [b, c, v] = votdRef().split('.'); return [USFM.indexOf(b), c - 1, v - 1] }
-function resetFeed(){ shown = 0; decks = {}; feed.innerHTML = ''; feed.scrollTop = 0; if (mode === 'all') feed.appendChild(card(votdIdx())); more(mode === 'all' ? 3 : 4) }
+function resetFeed(){ shown = 0; decks = {}; feed.innerHTML = ''; feed.scrollTop = 0; if (mode === 'all'){ feed.appendChild(card(votdIdx())); if (!todaysChallenge().done) feed.appendChild(challengeCard()) } more(mode === 'all' ? 3 : 4) }
 feed.addEventListener('scroll', () => {
   if (feed.scrollTop + feed.clientHeight * 3 > feed.scrollHeight) more(3);
   const cards = feed.children;
@@ -1079,7 +1088,7 @@ feed.addEventListener('scroll', () => {
 
 function toggleSave(st, btn){
   if (isSaved(st.r, st.ver.id)){ saved = saved.filter(s => savedKey(s.r, s.ver) !== savedKey(st.r, st.ver.id)); btn.classList.remove('liked'); toast('Removed from Saved') }
-  else { saved.unshift({ r:st.r, ver:st.ver.id, abbr:st.ver.abbr }); btn.classList.add('liked'); toast('Saved to your verses') }
+  else { saved.unshift({ r:st.r, ver:st.ver.id, abbr:st.ver.abbr }); btn.classList.add('liked'); toast('Saved to your verses'); challengeHit('save') }
   store.set('selah.saved', saved);
 }
 function burst(el, e){
@@ -1153,6 +1162,7 @@ async function openShare(st){
   $('#shTxt').onclick = () => share(st);
   $('#shImg').onclick = async () => {
     if (!cv) return;
+    challengeHit('share');
     const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
     const name = 'selah-' + st.ref.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png';
     const file = new File([blob], name, { type:'image/png' });
@@ -1166,6 +1176,7 @@ async function openShare(st){
 }
 const plain = st => `"${st.text}"\n— ${st.ref} (${st.ver.abbr})`;
 async function share(st){
+  challengeHit('share');
   try { if (navigator.share) return await navigator.share({ title:st.ref, text:plain(st), url:location.href.split('#')[0] }) }
   catch (e){ if (e.name === 'AbortError') return }
   copy(st);
@@ -1216,14 +1227,14 @@ function creditChapter(b, c, isPlan){
   const log = chapterLog(), key = `${b}.${c}`;
   if (log.keys.includes(key)) return 0;
   if (!isPlan && log.free >= FREE_CHAPTER_CAP) return 0;
-  log.keys.push(key); if (!isPlan) log.free++; life('ch');
+  log.keys.push(key); if (!isPlan) log.free++; life('ch'); challengeHit('chapter');
   addXP(XP_CHAPTER); return XP_CHAPTER;
 }
 function showGoal(){
   const t = prog.days[today()] || 0, vx = prog.vx && prog.vx.day === today() ? prog.vx.n : 0, nextXp = verseValue(vx);
   openSheet('Daily goal', `<div class="note" style="font-size:16px;color:var(--ink)"><b>${fmtXP(t)} of ${DAILY_GOAL} XP today.</b> Reach ${DAILY_GOAL} XP to keep your streak, or the devil comes for it.</div>
     <p>Verses you actually read: the first ${VERSE_CAP} give 1 XP each, the next ${VERSE_CAP * 2} give ½, the next ${VERSE_CAP * 4} give ¼, and so on. Reaching your goal adds a +${GOAL_BONUS} XP bonus. You've read ${vx} today, so the next one gives ${cardXP(nextXp)} XP.</p>
-    <p>+${XP_CHAPTER} XP for reading a chapter to the end: your plan chapter, plus up to ${FREE_CHAPTER_CAP} others a day.</p>`);
+    <p>+${XP_CHAPTER} XP for reading a chapter to the end: your plan chapter, plus up to ${FREE_CHAPTER_CAP} others a day.</p><div class="dcslot" style="margin-top:14px"></div>`); paintChallenge();
 }
 let reading = null, readTimer = null;
 async function openChapter(b, c, o = {}){
@@ -1354,7 +1365,7 @@ function speakVerse(){
   if (v){ u.voice = v; u.lang = v.lang } else u.lang = 'en-GB';
   u.rate = store.get('selah.speed', 1);
   const me = st.i;
-  u.onend = () => { if (LS !== st || !st.playing || st.i !== me) return; st.i++; speakVerse() };
+  u.onend = () => { if (LS !== st || !st.playing || st.i !== me) return; challengeHit('listen'); st.i++; speakVerse() };
   u.onerror = e => { if (e.error === 'interrupted' || e.error === 'canceled') return; st.playing = false; paintListen(); toast('Your phone could not read this aloud') };
   paintListen();
   setTimeout(() => { if (LS === st && st.playing && st.i === me) speechSynthesis.speak(u) }, 60);
@@ -1479,7 +1490,7 @@ function quizEnd(){
   let xp = 0;
   if (first){
     prog.qx = prog.qx && prog.qx.day === d ? prog.qx : { day:d, keys:[] }; prog.qx.keys.push(`${o.b}.${o.c}`);
-    life('quiz'); if (perfect) life('quizPerfect');
+    life('quiz'); if (perfect){ life('quizPerfect'); challengeHit('perfect') }
     xp = right * XP_QUIZ_EACH + (perfect ? XP_QUIZ_PERFECT : 0); if (xp) addXP(xp); else store.set('selah.xp', prog);
   }
   $('#qBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${perfect ? 'Perfect score!' : right >= qs.length - 1 ? 'Great job!' : 'Good effort!'}</h2>
@@ -1816,6 +1827,7 @@ function addMemory(r, v = ver){
 const starsHTML = n => `<div class="stars" aria-label="${n} of 5 stars">${[1,2,3,4,5].map(i => `<span class="${i <= n ? 'on' : ''}">${ICON.star.replace('<svg', `<svg class="${i <= n ? 'on' : ''}"`)}</span>`).join('')}</div>`;
 function renderLearn(){
   if (learnMode === 'books') return renderBooks();
+  if (learnMode === 'people') return renderPeople();
   const due = dueList(), mastered = mem.filter(m => m.level >= 5).length;
   const msg = !mem.length ? 'Hide God\'s Word in your heart! Pick a verse below and I\'ll help you learn it, a little each day.'
     : due.length ? `${due.length} verse${due.length === 1 ? ' is' : 's are'} ready to practise. Let's go!`
@@ -1845,6 +1857,7 @@ function renderLearn(){
   const lb = $('#learnBody'); lb.innerHTML = html.join('');
   const pa = $('#practiseAll'); if (pa) pa.onclick = () => startLessons(dueList());
   $('#openBooks').onclick = () => { learnMode = 'books'; renderBooks(); $('#learnView').scrollTop = 0 };
+  $('#openPeople').onclick = () => { learnMode = 'people'; renderPeople(); $('#learnView').scrollTop = 0 };
   lb.querySelectorAll('[data-learn]').forEach(b => b.onclick = () => startLessons([mem.find(m => memKey(m.r) === b.dataset.learn)]));
   lb.querySelectorAll('[data-unlearn]').forEach(b => b.onclick = () => {
     if (b.dataset.sure){ mem = mem.filter(m => memKey(m.r) !== b.dataset.unlearn); saveMem(); renderLearn() }
@@ -1978,14 +1991,14 @@ function finishVerse(){
   L.i++;
   if (L.i < L.queue.length) return nextVerse();
   $('#lBar').style.width = '100%';
-  const totalXp = L.results.reduce((a, r) => a + r.xp, 0);
+  const totalXp = L.results.reduce((a, r) => a + r.xp, 0); challengeHit('lesson');
   $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${L.results.some(r => r.up) ? 'Hidden in your heart!' : 'Practice done!'}</h2>
     <p class="note" style="text-align:left">${L.results.map(r => `<b>${esc(r.ref)}</b>: ${r.up ? 'level up to ' + r.level + '★' : r.down ? 'back to ' + r.level + '★, it will return tomorrow' : r.level + '★, practise again tomorrow'}`).join('<br>')}</p>
     <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${totalXp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${todayTile()}</span></div><div class="tile" style="--t:var(--green)"><b>Verses</b><span>${L.results.length}</span></div></div></div>`;
   foot('<button class="btn green wide" id="lDone">Continue</button>');
   $('#lDone').onclick = closeLesson;
 }
-function closeLesson(){ $('#lesson').classList.remove('show'); if ('speechSynthesis' in window) speechSynthesis.cancel(); L = null; BK = null; renderLearn() }
+function closeLesson(){ $('#lesson').classList.remove('show'); if ('speechSynthesis' in window) speechSynthesis.cancel(); L = null; BK = null; PK = null; renderLearn() }
 $('#lClose').onclick = closeLesson;   // progress on finished verses is already saved
 paintDue();
 
@@ -2043,7 +2056,7 @@ async function openPrayer(id){
     }
   }
   $('#pAmen').onclick = () => {
-    const pr = store.get('selah.prayed', {}); pr[today()] = (pr[today()] || 0) + 1; store.set('selah.prayed', pr);
+    const pr = store.get('selah.prayed', {}); pr[today()] = (pr[today()] || 0) + 1; store.set('selah.prayed', pr); challengeHit('pray');
     closeSheet(); toast('Amen. Selah: pause and reflect.'); if ($('#prayView').classList.contains('show')) renderPray();
   };
   $('#pShare').onclick = async () => {
@@ -2070,7 +2083,7 @@ function coursesHTML(){
   const n = BOOK_UNITS.filter((_, u) => unitDone(u)).length;
   return `<h3 class="sec" style="margin-top:4px">Courses</h3>
     <button class="offer prow" id="openBooks"><div class="ico" style="background:#8E7CFF">66</div><div class="tx"><div class="t">Books of the Bible</div>
-    <div class="d">${books.final ? 'Completed. Trophy earned!' : n ? `${n} of ${BOOK_UNITS.length} lessons done` : 'Learn all 66 books in order'}</div></div><span class="chev2">›</span></button>`;
+    <div class="d">${books.final ? 'Completed. Trophy earned!' : n ? `${n} of ${BOOK_UNITS.length} lessons done` : 'Learn all 66 books in order'}</div></div><span class="chev2">›</span></button>` + peopleCourseRow();
 }
 function renderBooks(){
   const n = BOOK_UNITS.filter((_, u) => unitDone(u)).length;
@@ -2197,6 +2210,290 @@ function bookFinish(){
   foot('<button class="btn green wide" id="lDone">Continue</button>');
   $('#lDone').onclick = () => { closeLesson(); learnMode = 'books'; renderLearn() };
   if (BK.unit === 'final' && BK.right >= 8) confetti();
+  challengeHit('lesson');
+}
+
+/* ---------- People of the Bible course (facts in plain words; each person points to a chapter to read in your Bible) ---------- */
+// [name, short role, one-line fact, chapter to read (USFM book.chapter)]
+const PEOPLE_UNITS = [
+  { name:'Beginnings', col:'#FF9F1A', people:[
+    ['Adam', 'The first man', 'God formed him from the dust of the ground and placed him in the garden of Eden.', 'GEN.2'],
+    ['Eve', 'The first woman', 'God made her from Adam’s rib; the serpent deceived her in the garden.', 'GEN.3'],
+    ['Cain', 'Adam and Eve’s first son', 'A farmer who killed his brother Abel out of jealousy.', 'GEN.4'],
+    ['Abel', 'A shepherd whose offering pleased God', 'Adam and Eve’s son, killed by his brother Cain.', 'GEN.4'],
+    ['Noah', 'Built the ark', 'God saved him, his family and the animals from the flood in an ark.', 'GEN.6'],
+    ['Job', 'Faithful through great suffering', 'He lost his children, wealth and health, yet would not curse God.', 'JOB.1'] ]},
+  { name:'The Patriarchs', col:'#3CCB9A', people:[
+    ['Abraham', 'Father of many nations', 'God called him to leave his homeland and promised to make him a great nation.', 'GEN.12'],
+    ['Sarah', 'Abraham’s wife', 'She gave birth to Isaac in her old age, at about ninety.', 'GEN.21'],
+    ['Isaac', 'The son of promise', 'Abraham’s son, spared by God when Abraham was told to offer him in the land of Moriah.', 'GEN.22'],
+    ['Rebekah', 'Isaac’s wife', 'The mother of the twins Esau and Jacob.', 'GEN.25'],
+    ['Jacob', 'Renamed Israel', 'After wrestling through the night, God renamed him Israel; his sons became the twelve tribes.', 'GEN.32'],
+    ['Rachel', 'Jacob’s beloved wife', 'Jacob worked fourteen years for her; she was the mother of Joseph and Benjamin.', 'GEN.29'],
+    ['Joseph', 'The dreamer sold into slavery', 'Sold by his brothers, he rose to rule Egypt under Pharaoh and saved his family from famine.', 'GEN.41'] ]},
+  { name:'Moses and the Judges', col:'#2E8BFF', people:[
+    ['Moses', 'Led Israel out of Egypt', 'God spoke to him from a burning bush and gave him the Ten Commandments.', 'EXO.3'],
+    ['Aaron', 'Israel’s first high priest', 'Moses’ brother, who spoke for him before Pharaoh.', 'EXO.4'],
+    ['Miriam', 'Prophetess, sister of Moses', 'She led the women in song after Israel crossed the Red Sea.', 'EXO.15'],
+    ['Joshua', 'Led Israel into the Promised Land', 'Moses’ successor; the walls of Jericho fell before him.', 'JOS.6'],
+    ['Rahab', 'Hid the spies in Jericho', 'She and her family were saved when Jericho fell.', 'JOS.2'],
+    ['Deborah', 'A prophetess and judge', 'With Barak she led Israel to victory over Sisera’s army.', 'JDG.4'],
+    ['Gideon', 'The judge with 300 men', 'God gave him victory over the Midianites with only three hundred men.', 'JDG.7'],
+    ['Samson', 'A judge of great strength', 'His strength was tied to his Nazirite vow; Delilah had his hair shaved off.', 'JDG.16'],
+    ['Ruth', 'The loyal Moabite widow', 'She stayed with Naomi, married Boaz and became King David’s great-grandmother.', 'RUT.4'] ]},
+  { name:'The Kingdom', col:'#8E7CFF', people:[
+    ['Samuel', 'The prophet who anointed kings', 'God called him as a boy; he anointed Saul and later David.', '1SA.3'],
+    ['Saul', 'Israel’s first king', 'Anointed by Samuel, he was later rejected for disobeying God.', '1SA.15'],
+    ['David', 'The shepherd boy who became king', 'He defeated Goliath and wrote many of the psalms.', '1SA.17'],
+    ['Jonathan', 'David’s loyal friend', 'Saul’s son, who made a covenant of friendship with David.', '1SA.18'],
+    ['Solomon', 'The king famous for wisdom', 'David’s son, who asked God for wisdom and built the temple in Jerusalem.', '1KI.3'],
+    ['Hezekiah', 'A faithful king of Judah', 'He trusted God when Assyria threatened Jerusalem, and God added fifteen years to his life.', '2KI.20'],
+    ['Josiah', 'The boy king who renewed the covenant', 'He became king at eight and led reforms after the Book of the Law was found.', '2KI.22'] ]},
+  { name:'The Prophets', col:'#E8434F', people:[
+    ['Elijah', 'The prophet of fire', 'He defeated the prophets of Baal on Mount Carmel and was taken up in a whirlwind.', '1KI.18'],
+    ['Elisha', 'Elijah’s successor', 'He asked for a double portion of Elijah’s spirit and did many miracles.', '2KI.2'],
+    ['Isaiah', 'The prophet of the coming Messiah', 'He foretold a child called Immanuel and the suffering servant.', 'ISA.53'],
+    ['Jeremiah', 'The weeping prophet', 'He warned Judah for many years before Babylon destroyed Jerusalem.', 'JER.1'],
+    ['Ezekiel', 'The prophet of visions in exile', 'In Babylon he saw a valley of dry bones come to life.', 'EZK.37'],
+    ['Daniel', 'Faithful in Babylon', 'He kept praying to God and was kept safe in the lions’ den.', 'DAN.6'] ]},
+  { name:'The Minor Prophets', col:'#FF6FA5', tap:{ ask:'Tap the 12 minor prophets', extra:['Isaiah', 'Jeremiah', 'Ezekiel', 'Daniel', 'Elijah', 'Samuel'] }, people:[
+    ['Hosea', 'His marriage pictured God’s love', 'He married an unfaithful wife, Gomer, as a picture of God’s faithful love for Israel.', 'HOS.1'],
+    ['Joel', 'The prophet of the locusts', 'He spoke of a locust plague and of God pouring out his Spirit on all people.', 'JOL.2'],
+    ['Amos', 'The shepherd who spoke for justice', 'A herdsman from Tekoa who called Israel to let justice flow like a river.', 'AMO.5'],
+    ['Obadiah', 'Wrote the shortest Old Testament book', 'He announced God’s judgment on Edom.', 'OBA.1'],
+    ['Jonah', 'Swallowed by a great fish', 'He ran from God’s call to preach to Nineveh.', 'JON.1'],
+    ['Micah', 'Foretold Bethlehem', 'He prophesied that Israel’s ruler would come from Bethlehem.', 'MIC.5'],
+    ['Nahum', 'The prophet against Nineveh', 'He announced the fall of Nineveh.', 'NAM.1'],
+    ['Habakkuk', 'Questioned God, then trusted him', 'He asked God hard questions and learned that the just shall live by faith.', 'HAB.2'],
+    ['Zephaniah', 'Warned of the day of the LORD', 'He prophesied in the days of King Josiah.', 'ZEP.1'],
+    ['Haggai', 'Urged rebuilding the temple', 'He encouraged the returned exiles to finish building God’s house.', 'HAG.1'],
+    ['Zechariah', 'Foretold the humble king', 'He prophesied a king coming humbly, riding on a donkey.', 'ZEC.9'],
+    ['Malachi', 'The last Old Testament prophet', 'His book closes the Old Testament and promises Elijah’s return.', 'MAL.4'] ]},
+  { name:'Exile and Return', col:'#16A085', people:[
+    ['Esther', 'The Jewish queen of Persia', 'She risked her life before the king to save her people.', 'EST.4'],
+    ['Mordecai', 'Esther’s cousin', 'He raised Esther and uncovered a plot against the king.', 'EST.2'],
+    ['Shadrach, Meshach and Abednego', 'Survived the fiery furnace', 'They would not bow to Nebuchadnezzar’s golden image and were kept safe in the furnace.', 'DAN.3'],
+    ['Ezra', 'The scribe who taught the Law', 'He led exiles back to Jerusalem and taught them God’s Law.', 'EZR.7'],
+    ['Nehemiah', 'Rebuilt Jerusalem’s walls', 'Cupbearer to the Persian king, he led the rebuilding of the walls in fifty-two days.', 'NEH.6'],
+    ['Zerubbabel', 'Led the first return', 'He led exiles home and laid the foundation of the second temple.', 'EZR.3'] ]},
+  { name:'Around Jesus', col:'#4AA8FF', people:[
+    ['Mary', 'The mother of Jesus', 'The angel Gabriel told her she would bear the Son of God.', 'LUK.1'],
+    ['Joseph of Nazareth', 'Jesus’ earthly father', 'A carpenter who took Mary as his wife after an angel spoke to him in a dream.', 'MAT.1'],
+    ['John the Baptist', 'Prepared the way for Jesus', 'He preached repentance and baptized Jesus in the Jordan.', 'MAT.3'],
+    ['Mary Magdalene', 'First to see the risen Jesus', 'Jesus had cast seven demons out of her; she met him at the empty tomb.', 'JHN.20'],
+    ['Martha', 'Sister of Mary and Lazarus', 'She welcomed and served Jesus in her home.', 'LUK.10'],
+    ['Lazarus', 'Raised from the dead', 'Jesus called him out of the tomb after four days.', 'JHN.11'],
+    ['Nicodemus', 'The Pharisee who came by night', 'Jesus told him he must be born again.', 'JHN.3'],
+    ['Zacchaeus', 'The tax collector in a tree', 'He climbed a sycamore tree to see Jesus and promised to repay those he had cheated.', 'LUK.19'],
+    ['Pontius Pilate', 'The Roman governor', 'He sentenced Jesus to be crucified.', 'MAT.27'] ]},
+  { name:'The Twelve Disciples', col:'#FFB21A', tap:{ ask:'Tap the 12 disciples', extra:['Paul', 'Barnabas', 'Lazarus', 'Nicodemus', 'Timothy', 'Stephen'] }, people:[
+    ['Peter', 'Fisherman and leader of the Twelve', 'He denied Jesus three times, was restored, and preached at Pentecost.', 'ACT.2'],
+    ['Andrew', 'Peter’s brother', 'A fisherman who brought his brother Simon to Jesus.', 'JHN.1'],
+    ['James, son of Zebedee', 'Fisherman, brother of John', 'The first of the Twelve to die for his faith.', 'ACT.12'],
+    ['John', 'Son of Zebedee, brother of James', 'Traditionally the disciple Jesus loved, who wrote the Gospel of John.', 'JHN.19'],
+    ['Philip', 'From Bethsaida', 'He brought Nathanael to meet Jesus.', 'JHN.1'],
+    ['Bartholomew', 'Often identified with Nathanael', 'Jesus called Nathanael an Israelite without deceit.', 'JHN.1'],
+    ['Thomas', 'Called the Twin', 'He doubted until he saw the risen Jesus, then confessed him as Lord and God.', 'JHN.20'],
+    ['Matthew', 'The tax collector', 'Also called Levi, he left his tax booth to follow Jesus.', 'MAT.9'],
+    ['James, son of Alphaeus', 'Sometimes called James the Less', 'Little is recorded about him beyond his place among the Twelve.', 'MRK.3'],
+    ['Thaddaeus', 'Also called Judas, son of James', 'Not Iscariot; he asked Jesus a question at the Last Supper.', 'JHN.14'],
+    ['Simon the Zealot', 'Also called Simon the Canaanite', 'One of the Twelve, known as the Zealot.', 'LUK.6'],
+    ['Judas Iscariot', 'Betrayed Jesus', 'He betrayed Jesus for thirty pieces of silver.', 'MAT.26'] ]},
+  { name:'The Early Church', col:'#5C8DB8', people:[
+    ['Paul', 'Apostle to the Gentiles', 'Once called Saul, he persecuted Christians until Jesus met him on the road to Damascus.', 'ACT.9'],
+    ['Matthias', 'Replaced Judas', 'He was chosen by lot to take Judas’ place among the apostles.', 'ACT.1'],
+    ['Stephen', 'The first Christian martyr', 'One of seven chosen to serve, he was stoned while praying for his attackers.', 'ACT.7'],
+    ['Philip the evangelist', 'Taught the Ethiopian official', 'He explained Isaiah to an Ethiopian official and baptized him.', 'ACT.8'],
+    ['Barnabas', 'The son of encouragement', 'He stood up for Paul and travelled with him on his first missionary journey.', 'ACT.13'],
+    ['Silas', 'Paul’s travelling partner', 'He sang hymns with Paul in a Philippian jail at midnight.', 'ACT.16'],
+    ['Timothy', 'Paul’s young helper', 'Paul wrote him two letters and called him his son in the faith.', '1TI.1'],
+    ['Lydia', 'A seller of purple cloth', 'She believed Paul’s message at Philippi and opened her home to the believers.', 'ACT.16'],
+    ['Priscilla and Aquila', 'The tentmaker couple', 'They worked with Paul and taught Apollos the way of God more fully.', 'ACT.18'],
+    ['Luke', 'The beloved physician', 'Paul’s companion, traditionally the writer of the Gospel of Luke and Acts.', 'COL.4'] ]},
+];
+let people = store.get('selah.people', { done:{}, final:false });
+const savePeople = () => store.set('selah.people', people);
+const pDone = u => !!people.done[u], pOpen = u => u === 0 || pDone(u - 1), pAll = () => PEOPLE_UNITS.every((_, u) => pDone(u));
+const ALL_PEOPLE = PEOPLE_UNITS.flatMap((U, u) => U.people.map(p => ({ name:p[0], role:p[1], fact:p[2], ref:p[3], u })));
+const chapName = r => { const [bk, ch] = r.split('.'); return `${bookName(USFM.indexOf(bk))} ${ch}` };
+function peopleCourseRow(){
+  const n = PEOPLE_UNITS.filter((_, u) => pDone(u)).length;
+  return `<button class="offer prow" id="openPeople"><div class="ico" style="background:#FF9F1A"><svg viewBox="0 0 24 24" style="width:30px;height:30px" fill="#fff"><circle cx="8" cy="7.5" r="3.3"/><circle cx="16.5" cy="8.5" r="2.8"/><path d="M1.8 19.5c.4-4 3-6.3 6.2-6.3s5.8 2.3 6.2 6.3zM14.6 19.5c-.2-2-.9-3.7-2-5 1.2-.9 2.5-1.3 3.9-1.3 2.8 0 5.1 2 5.5 6.3z"/></svg></div><div class="tx"><div class="t">People of the Bible</div>
+    <div class="d">${people.final ? 'Completed. Trophy earned!' : n ? `${n} of ${PEOPLE_UNITS.length} lessons done` : 'Disciples, prophets, kings and more'}</div></div><span class="chev2">›</span></button>`;
+}
+function renderPeople(){
+  const n = PEOPLE_UNITS.filter((_, u) => pDone(u)).length, cur = PEOPLE_UNITS.findIndex((_, u) => !pDone(u));
+  const msg = people.final ? `You know ${ALL_PEOPLE.length} people of the Bible! Read their stories again any time.`
+    : cur === -1 ? 'All lessons done. Ready for the final test?' : `Next up: ${PEOPLE_UNITS[cur].name}. Let's meet them!`;
+  const nodes = PEOPLE_UNITS.map((U, i) => {
+    const done = pDone(i), open = pOpen(i), isCur = i === cur;
+    return `<button class="node ${done ? 'done' : !open ? 'locked' : isCur ? 'cur' : 'missed'}" style="left:${ZIG[i % 8]}px" data-pu="${i}" aria-label="${esc(U.name)}">
+      ${isCur ? '<span class="start">START</span>' : ''}${done ? ICON.check : !open ? ICON.lock : ICON.star}<span class="n" style="width:150px;text-align:center;left:50%;margin-left:-75px">${esc(U.name)}</span></button>`;
+  }).join('') + `<button class="node trophy ${people.final ? 'done' : pAll() ? 'cur' : 'locked'}" style="left:0;margin-top:34px" data-pfinal="1" aria-label="Final test">${pAll() && !people.final ? '<span class="start">TEST</span>' : ''}${ICON.trophy}<span class="n">Final test</span></button>`;
+  $('#learnBody').innerHTML = `<button class="back" id="peopleBack">‹ Learn</button>
+    <div class="hero"><div class="dove">${DOVE}</div><div class="bubble">${esc(msg)}</div></div>
+    <section class="unit" style="--u:#FF9F1A;--ud:#D9771F"><div class="uhead" style="cursor:default"><div><small>${n} of ${PEOPLE_UNITS.length} lessons</small><h2>People of the Bible</h2></div></div>
+    <div class="pbar"><i style="width:${Math.max(4, n / PEOPLE_UNITS.length * 100)}%"></i></div>
+    <div class="path" style="gap:46px">${nodes}</div></section>
+    <h3 class="sec">Everyone in this course</h3><div id="pplList">${PEOPLE_UNITS.map((U, u) => `<p class="note" style="margin:0 0 8px"><b style="color:var(--ink)">${esc(U.name)}:</b> ${U.people.map(p => esc(p[0])).join(', ')}</p>`).join('')}</div>
+    <p class="note">The facts here are short summaries. Tap a name in a lesson's study list to read the chapter in your Bible.</p>`;
+  $('#peopleBack').onclick = () => { learnMode = 'home'; renderLearn() };
+  $('#learnBody').querySelectorAll('[data-pu]').forEach(b => b.onclick = () => { const u = +b.dataset.pu; pOpen(u) ? startPeopleLesson(u) : toast('Finish the lesson before this one first') });
+  $('#learnBody [data-pfinal]').onclick = () => pAll() ? startPeopleFinal() : toast(`Finish all ${PEOPLE_UNITS.length} lessons to unlock the test`);
+}
+/* lesson engine for people (same lesson screen as Learn) */
+let PK = null;
+function pkBar(){ $('#lBar').style.width = (PK.i / PK.qs.length * 100).toFixed(1) + '%' }
+function pkNext(){ PK.i++; PK.i >= PK.qs.length ? pkFinish() : (pkBar(), PK.qs[PK.i]()) }
+function pkFeedback(ok, msg){
+  foot(`<div class="lfeedback ${ok ? 'good' : 'bad'}">${esc(msg)}</div><button class="btn ${ok ? 'green' : ''} wide" id="lNext">Continue</button>`);
+  $('#lNext').onclick = pkNext; $('#lNext').focus();
+}
+function pkChoice(title, promptHTML, correct, others, explain){
+  const opts = shuffle([correct, ...shuffle([...new Set(others)].filter(o => o !== correct)).slice(0, 3)]);
+  $('#lBody').innerHTML = `<h2>${esc(title)}</h2>${promptHTML ? `<div class="qtext" style="margin:12px 0 4px">${promptHTML}</div>` : ''}<div class="qopts" id="lCh"></div>`;
+  $('#lCh').innerHTML = opts.map((o, i) => `<button class="qopt" data-i="${i}"></button>`).join('');
+  $('#lCh').querySelectorAll('.qopt').forEach((b, i) => b.textContent = opts[i]);
+  foot(''); let tried = false;
+  $('#lCh').querySelectorAll('.qopt').forEach(c => c.onclick = () => {
+    if (c.textContent === correct){ $('#lCh').querySelectorAll('.qopt').forEach(x => x.disabled = true); c.classList.add('good'); PK.right += tried ? 0 : 1; pkFeedback(true, tried ? 'Got it now!' : explain || 'Correct!') }
+    else {
+      PK.mistakes++; c.classList.add('bad', 'shake'); setTimeout(() => c.classList.remove('shake'), 400); c.disabled = true;
+      if (PK.oneShot){ $('#lCh').querySelectorAll('.qopt').forEach(x => { x.disabled = true; if (x.textContent === correct) x.classList.add('good') }); pkFeedback(false, `The answer is ${correct}.`) }
+      tried = true;
+    }
+  });
+}
+function qWho(p, pool){ return () => pkChoice('Who is this?', esc(p.fact), p.name, pool.map(x => x.name), `Yes, ${p.name}: ${p.role.charAt(0).toLowerCase() + p.role.slice(1)}.`) }
+function qWhat(p, pool){ return () => pkChoice(`Who was ${p.name}?`, '', p.role, pool.map(x => x.role), p.fact) }
+function qPeopleStudy(u){
+  return () => {
+    const U = PEOPLE_UNITS[u];
+    $('#lBody').innerHTML = `<h2>${esc(U.name)}</h2><p class="ref">${U.people.length} people · tap a name to read about them</p>
+      <div style="display:grid;gap:10px">${U.people.map(p => `<div class="qtext" style="font-size:16px;padding:12px 14px"><button class="plink" data-ref="${p[3]}" style="all:unset;cursor:pointer;color:var(--blue);font-weight:900;font-size:18px">${esc(p[0])}</button>
+        <span style="color:var(--muted);font-size:13px;font-weight:900"> · ${esc(chapName(p[3]))}</span><div style="font-weight:900;margin-top:2px">${esc(p[1])}</div><div style="font-weight:700;color:var(--muted);margin-top:2px">${esc(p[2])}</div></div>`).join('')}</div>`;
+    $('#lBody').querySelectorAll('.plink').forEach(b => b.onclick = () => { const [bk, ch] = b.dataset.ref.split('.'); window.open(bibleUrl([USFM.indexOf(bk), +ch - 1], ver.id), '_blank', 'noopener') });
+    foot('<button class="btn green wide" id="lNext">I\'ve met them</button>'); $('#lNext').onclick = pkNext;
+  };
+}
+function qTapAll(u){
+  return () => {
+    const U = PEOPLE_UNITS[u], want = new Set(U.people.map(p => p[0])), names = shuffle([...want, ...U.tap.extra]);
+    let found = 0;
+    $('#lBody').innerHTML = `<h2>${esc(U.tap.ask)}</h2><p class="ref" id="tapN">0 of ${want.size}</p><div class="choices" id="lCh"></div>`;
+    $('#lCh').innerHTML = names.map((n, i) => `<button class="chip" data-i="${i}"></button>`).join('');
+    $('#lCh').querySelectorAll('.chip').forEach((c, i) => c.textContent = names[i]);
+    foot('');
+    $('#lCh').querySelectorAll('.chip').forEach(c => c.onclick = () => {
+      if (want.has(c.textContent)){ c.classList.add('used'); c.style.opacity = '1'; c.style.borderColor = 'var(--green)'; c.style.color = 'var(--green-d)'; found++; $('#tapN').textContent = `${found} of ${want.size}`;
+        if (found === want.size){ PK.right++; pkFeedback(true, 'You found them all!') } }
+      else { PK.mistakes++; c.classList.add('bad', 'shake'); setTimeout(() => c.classList.remove('shake'), 400); c.disabled = true; toast(`${c.textContent} isn't one of them`) }
+    });
+  };
+}
+function startPeopleLesson(u){
+  const U = PEOPLE_UNITS[u], ppl = ALL_PEOPLE.filter(p => p.u === u);
+  const near = ALL_PEOPLE.filter(p => Math.abs(p.u - u) <= 1);
+  const qs = [qPeopleStudy(u)];
+  shuffle(ppl).slice(0, 8).forEach((p, i) => qs.push(i % 2 ? qWhat(p, near) : qWho(p, ppl.length >= 4 ? ppl : near)));
+  if (U.tap) qs.push(qTapAll(u));
+  PK = { unit:u, qs, i:0, mistakes:0, right:0 }; $('#lesson').classList.add('show'); pkBar(); qs[0]();
+}
+function startPeopleFinal(){
+  const qs = shuffle(ALL_PEOPLE).slice(0, 10).map((p, i) => i % 2 ? qWhat(p, ALL_PEOPLE.filter(x => Math.abs(x.u - p.u) <= 1)) : qWho(p, ALL_PEOPLE.filter(x => x.u === p.u)));
+  PK = { unit:'final', qs, i:0, mistakes:0, right:0, oneShot:true }; $('#lesson').classList.add('show'); pkBar(); qs[0]();
+}
+function pkFinish(){
+  $('#lBar').style.width = '100%';
+  const d = today(); prog.bx = prog.bx && prog.bx.day === d ? prog.bx : { day:d, keys:[] };
+  let xp = 0, title, msg;
+  if (PK.unit === 'final'){
+    const pass = PK.right >= 8;
+    if (pass){ people.final = true; savePeople(); if (!prog.bx.keys.includes('pfinal')){ prog.bx.keys.push('pfinal'); xp = 15; addXP(15) } }
+    title = pass ? 'Trophy earned!' : 'Almost there!';
+    msg = pass ? `${PK.right} of 10 right. You know the people of the Bible!` : `${PK.right} of 10 right. You need 8 to pass. Review the lessons and try again.`;
+  } else {
+    people.done[PK.unit] = true; savePeople();
+    if (!prog.bx.keys.includes('p' + PK.unit)){ prog.bx.keys.push('p' + PK.unit); xp = 5; addXP(5) }
+    title = PK.mistakes === 0 ? 'Flawless!' : 'Lesson complete!';
+    msg = `${PEOPLE_UNITS[PK.unit].name}: ${PK.mistakes === 0 ? 'no mistakes.' : PK.mistakes + ' mistake' + (PK.mistakes === 1 ? '' : 's') + '. Practise it again any time.'}`;
+  }
+  challengeHit('lesson');
+  $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${esc(title)}</h2><p class="note">${esc(msg)}</p>
+    <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${todayTile()}</span></div><div class="tile" style="--t:#FF9F1A"><b>Lessons</b><span>${PEOPLE_UNITS.filter((_, u) => pDone(u)).length}/${PEOPLE_UNITS.length}</span></div></div></div>`;
+  foot('<button class="btn green wide" id="lDone">Continue</button>');
+  $('#lDone').onclick = () => { closeLesson(); learnMode = 'people'; renderLearn() };
+  if (PK.unit === 'final' && PK.right >= 8) confetti();
+}
+
+/* ---------- daily challenge: one small task a day for bonus XP ---------- */
+const DC_XP = 15;
+// id, task, target, event that counts toward it
+const CHALLENGES = [
+  ['cards',   'Read 30 verse cards',            30, 'card'],
+  ['chapter', 'Finish a chapter',                1, 'chapter'],
+  ['quiz',    'Get 5/5 on a chapter quiz',       1, 'perfect'],
+  ['video',   'Watch a video to the end',        1, 'video'],
+  ['share',   'Share a verse with someone',      1, 'share'],
+  ['save',    'Save 2 verses',                   2, 'save'],
+  ['lesson',  'Finish a Learn lesson',           1, 'lesson'],
+  ['pray',    'Pray one prayer in the Pray tab', 1, 'pray'],
+  ['listen',  'Listen to 10 verses',            10, 'listen'],
+  ['topic',   'Read 5 verses from a topic',      5, 'topic'],
+];
+function todaysChallenge(){
+  const d = today();
+  if (prog.dc && prog.dc.day === d) return prog.dc;
+  // the same challenge for everyone on a given day, never the same two days running
+  const seed = [...d].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  let list = CHALLENGES.filter(c => c[0] !== 'video' || !vids.off);
+  let pickC = list[seed % list.length];
+  if (prog.dc && prog.dc.id === pickC[0]) pickC = list[(seed + 1) % list.length];
+  prog.dc = { day:d, id:pickC[0], n:0, done:false };
+  return prog.dc;
+}
+const dcDef = dc => CHALLENGES.find(c => c[0] === dc.id) || CHALLENGES[0];
+function challengeHit(ev, n = 1){
+  const dc = todaysChallenge(), c = dcDef(dc);
+  if (dc.done || c[3] !== ev) return;
+  dc.n = Math.min(c[2], dc.n + n);
+  if (dc.n >= c[2]){
+    dc.done = true; life('dc'); addXP(DC_XP);
+    badgeQ.unshift(['dc', 'Challenge complete!', `${c[1]} · +${DC_XP} XP`, '#FF9F1A', 'star', () => [1, 1]]);
+    setTimeout(showNextBadge, 600);
+  } else store.set('selah.xp', prog);
+  paintChallenge();
+}
+function challengeHTML(){
+  const dc = todaysChallenge(), c = dcDef(dc), pct = Math.round(dc.n / c[2] * 100);
+  return `<div class="dch${dc.done ? ' done' : ''}"><div class="dico">${dc.done ? ICON.check : '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="12" cy="12" r="5" fill="none" stroke="#fff" stroke-width="2.6"/><circle cx="12" cy="12" r="1.8" fill="#fff"/></svg>'}</div>
+    <div class="dtx"><small>Today's challenge · +${DC_XP} XP</small><b></b><div class="dbar"><i style="width:${Math.max(dc.n ? 6 : 0, pct)}%"></i></div><span>${dc.done ? 'Done! Come back tomorrow for a new one.' : `${dc.n} of ${c[2]}`}</span></div></div>`;
+}
+function fillChallenge(box){ if (!box) return; box.innerHTML = challengeHTML(); box.querySelector('b').textContent = dcDef(todaysChallenge())[1] }
+function paintChallenge(){ document.querySelectorAll('.dcslot').forEach(fillChallenge) }
+// a card in the feed (after the Verse of the Day) with a shortcut to the task
+function challengeCard(){
+  const dc = todaysChallenge(), c = dcDef(dc);
+  const el = document.createElement('section');
+  el.className = 'card nudge dccard'; el.style.setProperty('--c1', '#FFA24D'); el.style.setProperty('--c2', '#D9771F');
+  const go = { cards:'Start scrolling', chapter:'Read today’s chapter', quiz:'Read a chapter', video:'Keep scrolling for videos', share:'Share the Verse of the Day',
+    save:'Keep scrolling', lesson:'Go to Learn', pray:'Go to Pray', listen:'Listen to a chapter', topic:'Pick a topic' }[c[0]];
+  el.innerHTML = `<div class="vcard" style="text-align:center"><div class="dove" style="width:110px;margin:0 auto 8px">${DOVE}</div>
+    <div class="dcslot"></div>
+    <div style="display:grid;gap:12px;margin-top:16px">${dc.done ? '' : `<button class="btn green wide" data-go>${esc(go)}</button>`}</div>
+    <p style="color:var(--muted);margin-top:12px;font-size:13px">A new challenge every day. Tap your goal ring to see it any time.</p></div>`;
+  fillChallenge(el.querySelector('.dcslot'));
+  const votd = () => { const r = votdIdx(); return { r, v:r[2] } };
+  el.querySelector('[data-go]')?.addEventListener('click', () => {
+    const r = votdIdx();
+    if (c[0] === 'chapter' || c[0] === 'quiz' || c[0] === 'listen') return openChapter(r[0], r[1], { v:r[2] });
+    if (c[0] === 'lesson') return tab('learn');
+    if (c[0] === 'pray') return tab('pray');
+    if (c[0] === 'topic') return openTopics();
+    if (c[0] === 'share'){ const v = feed.querySelector('.card.votd'); if (v && v._st && v._st.text) return openShare({ ...v._st, c1:'#FFB21A', c2:'#D98B00' }) }
+    feed.scrollBy({ top:feed.clientHeight, behavior:'smooth' });
+  });
+  return el;
 }
 
 /* ---------- badges ---------- */
@@ -2241,6 +2538,8 @@ const BADGES = [
   ['vid10',   'Seen and Heard',     'Finish 10 videos',                '#D93636', 'play',  s => [s.vids, 10]],
   ['quiz1',   'Quiz Whiz',          'Finish a chapter quiz',           '#4CC3DC', 'star',  s => [s.quiz, 1]],
   ['quiz10',  'Scholar',            'Get 10 perfect quiz scores',      '#2391AA', 'star',  s => [s.quizPerfect, 10]],
+  ['dc7',     'Challenger',         'Complete 7 daily challenges',     '#FF9F1A', 'flag',  s => [s.dc, 7]],
+  ['people',  'Cloud of Witnesses', 'Pass the People of the Bible test','#D9771F', 'hands', s => [s.people, 1]],
   ['shield1', 'Shielded',           'Block the devil with a shield',   '#2E8BFF', 'shield',s => [s.blocked, 1]],
   ['repair1', 'Restored',           'Restore a stolen streak',         '#16A085', 'undo',  s => [s.repaired, 1]],
   ['xp1k',    'Shining Light',      'Earn 1,000 XP in total',          '#FFB21A', 'bolt',  s => [s.xp, 1000]],
@@ -2258,7 +2557,7 @@ function badgeStats(){
   const L = prog.life || {}, plansDone = Object.keys(plans).filter(id => { try { const s = stats(id); return s.count >= s.len } catch { return false } }).length;
   return { goalDays:Object.keys(prog.days).filter(goalMet).length, best:Math.max(bestStreak(), streak()), cards:L.cards || 0, ch:L.ch || 0, plans:plansDone,
     saved:saved.length, mastered:mem.filter(m => m.level >= 5).length, books:books.final ? 1 : 0, prayed:Object.keys(store.get('selah.prayed', {})).length,
-    answered:myPrayers.filter(p => p.answered).length, vids:L.vf || 0, quiz:L.quiz || 0, quizPerfect:L.quizPerfect || 0, blocked:L.blocked || 0, repaired:L.repaired || 0, xp:L.xp || 0 };
+    answered:myPrayers.filter(p => p.answered).length, vids:L.vf || 0, dc:L.dc || 0, people:people.final ? 1 : 0, quiz:L.quiz || 0, quizPerfect:L.quizPerfect || 0, blocked:L.blocked || 0, repaired:L.repaired || 0, xp:L.xp || 0 };
 }
 let badgeQ = [], badgeTimer = 0, badgeBusy = false;
 function badgeSoon(){ clearTimeout(badgeTimer); badgeTimer = setTimeout(checkBadges, 700) }
@@ -2279,7 +2578,7 @@ function showNextBadge(){
   if ($('#celebrate').classList.contains('show') || $('#devil').classList.contains('show') || $('#quiz').classList.contains('show') || $('#sheetWrap').classList.contains('open') || $('#splash')) return setTimeout(showNextBadge, 800);
   badgeBusy = true;
   const b = badgeQ.shift(), pop = $('#bdPop');
-  pop.innerHTML = `${medal(b, true)}<div><b>Badge earned!</b><strong></strong><span></span></div>`;
+  pop.innerHTML = `${medal(b, true)}<div><b>${b[0] === 'dc' ? 'Daily challenge' : 'Badge earned!'}</b><strong></strong><span></span></div>`; if (b[0] === 'dc') confetti();
   pop.querySelector('strong').textContent = b[1]; pop.querySelector('span').textContent = b[2];
   pop.classList.add('show'); pop.onclick = () => { hide(); openProgress() };
   if (navigator.vibrate) try { navigator.vibrate(30) } catch {}
@@ -2303,7 +2602,7 @@ function bindBadgeGrid(){
 }
 
 /* ---------- Your progress + backup / restore ---------- */
-const BACKUP_KEYS = ['selah.theme', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
+const BACKUP_KEYS = ['selah.theme', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans'];
 function bestStreak(){
   const ds = Object.keys(prog.days).filter(goalMet).sort(); let best = 0, run = 0, prev = null;
   for (const d of ds){ run = prev && dayDiff(prev, d) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = d }
@@ -2316,6 +2615,7 @@ function openProgress(){
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
   openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
     ${repairOpen() ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
+    <div class="dcslot" style="margin-bottom:18px"></div>
     <h4 class="pv" style="margin-top:0">Appearance</h4>
     <div class="seg" id="themeSeg" role="group" aria-label="Appearance" style="margin-bottom:18px"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Night</button></div>
     <div class="shop"><div class="shico">${SHIELD_SVG}</div><div class="tx"><div class="t">Shield of Faith</div>
@@ -2339,7 +2639,7 @@ function openProgress(){
   };
   $('#bkSave').onclick = backupNow;
   $('#bkLoad').onclick = restoreNow;
-  paintRepair($('#pRepair')); bindBadgeGrid();
+  paintRepair($('#pRepair')); bindBadgeGrid(); paintChallenge();
   const paintTh = () => $('#themeSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.th === store.get('selah.theme', 'auto')));
   $('#themeSeg').querySelectorAll('button').forEach(b => b.onclick = () => { store.set('selah.theme', b.dataset.th); applyTheme(); paintTh() });
   paintTh();

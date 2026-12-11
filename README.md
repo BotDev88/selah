@@ -188,3 +188,14 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
 - Picking one fills the feed with verses on that theme, in the topic's colour, with its name on each card. Verses don't repeat until the whole list has been shown. Tap **"Peace ✕"** to go back to All.
 - Each topic is a list of about 15 well-known references (`TOPICS` in index.html). Only references are stored; the verse text comes from your Bible version, with the built-in KJV as a fallback. Every reference was checked against the KJV data.
 - Topic verses earn XP like any other verse card.
+
+## Daily challenge
+- One small task a day for **+15 XP**, the same for everyone on a given day and never the same two days running: read 30 verse cards, finish a chapter, get 5/5 on a chapter quiz, finish a video, share a verse, save 2 verses, finish a Learn lesson, pray one prayer, listen to 10 verses, or read 5 verses from a topic.
+- It shows as a card after the Verse of the Day (with a button that takes you to the task), in the **Daily goal** sheet (tap the goal ring) and on **Your progress**. Finishing it pops up "Challenge complete!" with confetti.
+- New badge: **Challenger** (complete 7 daily challenges).
+
+## People of the Bible (Learn → Courses)
+- 10 lessons, 84 people: Beginnings, The Patriarchs, Moses and the Judges, The Kingdom, The Prophets, The Minor Prophets (all 12), Exile and Return, Around Jesus, The Twelve Disciples, and The Early Church; then a final test (8 of 10 to pass).
+- Each lesson starts with a study list (name, who they were, one fact, and the chapter to read; tap a name to open it on bible.com/YouVersion). Then come "Who is this?" and "Who was …?" questions, and in the disciples and minor prophets lessons "Tap all 12" from a mixed list.
+- The facts are short summaries in plain words, not Bible quotes. The Bible text itself is always read in your Bible version.
+- XP: +5 per lesson and +15 for the final test, once a day. Progress is kept in `selah.people` (included in backups). New badge: **Cloud of Witnesses** (pass the final test).
