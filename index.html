@@ -888,7 +888,7 @@ html.dark .audgo{background:#ECE6DA;color:#121417}
 .aud{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 28px);
   background:#F7F5F0;color:#1E1C19;font-family:Inter,system-ui,sans-serif;font-weight:400}
 html.dark .aud{background:#121417;color:#ECE6DA}
-.aud.show{display:flex}
+.aud.show{display:flex;animation:audin .35s ease-out both}@keyframes audin{from{opacity:0}to{opacity:1}}
 .aud h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.01em;margin:0 0 2px}
 .aud>p{color:#6B655B;font-size:15px;line-height:1.5;margin:0 0 10px}html.dark .aud>p{color:#9C968A}
 .audo{display:flex;align-items:center;gap:16px;width:100%;max-width:460px;text-align:left;border:1px solid #DDD6C8;border-radius:18px;padding:16px;background:#fff;color:inherit;font:inherit;cursor:pointer}
@@ -4654,9 +4654,11 @@ function aboutStep(){
 }
 function hideSplash(ok){
   setTimeout(() => {
-    $('#splash').classList.add('gone');
     const go = () => { if (ok) checkDevil(); window.badgeSoon = badgeSoon; checkBadges(); syncBoot(); actBoot(); funBoot() };
-    setTimeout(() => { $('#splash').remove(); window.AUD ? go() : askAudience(go) }, 450);
+    const asking = !window.AUD;
+    if (asking) askAudience(go);                      // first launch: the question fades in over the splash, so the app behind never shows
+    $('#splash').classList.add('gone');
+    setTimeout(() => { $('#splash').remove(); if (!asking) go() }, 450);
   }, Math.max(0, 1400 - (Date.now() - splashAt)));
 }
 addEventListener('hashchange', () => { if (/^#(devil|shield)$/.test(location.hash) && KJV) checkDevil() });
