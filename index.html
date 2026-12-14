@@ -3704,7 +3704,7 @@ function openChest(){
 function arkRow(){
   arkInit();
   const n = ark.pairs.length;
-  return `<button class="offer prow" id="openArk"><div class="ico" style="background:#9A5B2E;font-size:26px">🚢</div><div class="tx"><div class="t">Noah's Ark${ark.chest ? ' <span class="actn" style="background:#D98B00">Chest!</span>' : ''}</div>
+  return `<button class="offer prow" id="openArk"><div class="ico" style="background:#BFE3FA;padding:4px"><img src="art/ark.webp" alt="" style="width:100%;display:block"></div><div class="tx"><div class="t">Noah's Ark${ark.chest ? ' <span class="actn" style="background:#D98B00">Chest!</span>' : ''}</div>
     <div class="d">${n >= ARK.length ? `Full! ${ark.rare.length} of ${RARE.length} rare animals found` : `${n} of ${ARK.length} pairs on board`}</div></div><span class="chev2">›</span></button>`;
 }
 function openArk(){
