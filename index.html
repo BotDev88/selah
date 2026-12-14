@@ -874,6 +874,9 @@ html.adult #devil h2,html.adult #celebrate h2{font-weight:400!important}
 html.adult .brand::after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-left:4px;vertical-align:3px}
 html.adult .cal .d.today{box-shadow:inset 0 0 0 1.5px var(--gold)!important}
 html.adult .vtag{color:var(--gold)!important}
+html.adult body .feed .dcad h2.dct{font-family:var(--serif);font-size:32px;font-weight:400!important;line-height:1.2;margin:4px 0 8px}
+html.adult .dcad .dcp{color:var(--muted);font-size:15px}
+html.adult .dcad .pbar{margin:16px 0 0;height:3px;background:var(--line)}html.adult .dcad .pbar i{background:var(--gold)}
 /* things that only make sense in the kids' version */
 html.adult #openArk,html.adult #openPax,html.adult .dcslot,html.adult #lgBox,html.adult .kidsonly{display:none!important}
 
@@ -3609,6 +3612,7 @@ function challengeHit(ev, n = 1){
   dc.n = Math.min(c[2], dc.n + n);
   if (dc.n >= c[2]){
     dc.done = true; life('dc'); addXP(DC_XP);
+    if (ADULT){ toast("Today's invitation is done"); paintChallenge(); return }
     badgeQ.unshift(['dc', 'Challenge complete!', `${c[1]} · +${DC_XP} XP`, '#FF9F1A', 'star', () => [1, 1]]);
     setTimeout(showNextBadge, 600);
   } else store.set('selah.xp', prog);
@@ -3620,7 +3624,15 @@ function challengeHTML(){
     <div class="dtx"><small>Today's challenge · +${DC_XP} XP</small><b></b><div class="dbar"><i style="width:${Math.max(dc.n ? 6 : 0, pct)}%"></i></div><span>${dc.done ? 'Done! Come back tomorrow for a new one.' : `${dc.n} of ${c[2]}`}</span></div></div>`;
 }
 function fillChallenge(box){ if (!box) return; box.innerHTML = challengeHTML(); box.querySelector('b').textContent = dcDef(todaysChallenge())[1] }
-function paintChallenge(){ document.querySelectorAll('.dcslot').forEach(fillChallenge) }
+function paintChallenge(){ document.querySelectorAll('.dcslot').forEach(fillChallenge); document.querySelectorAll('.dccard').forEach(paintInvite) }
+// Selah (teens and adults): the same daily task, shown as a calm invitation with no points
+function paintInvite(el){
+  const box = el.querySelector('.dcad'); if (!box) return;
+  const dc = todaysChallenge(), c = dcDef(dc);
+  box.querySelector('.dct').textContent = c[1];
+  box.querySelector('.dcp').textContent = dc.done ? 'Done for today. Thank you.' : c[2] > 1 ? `${dc.n} of ${c[2]} so far` : 'Not done yet';
+  box.querySelector('.pbar i').style.width = Math.round(dc.n / c[2] * 100) + '%';
+}
 // a card in the feed (after the Verse of the Day) with a shortcut to the task
 function challengeCard(){
   const dc = todaysChallenge(), c = dcDef(dc);
@@ -3628,11 +3640,14 @@ function challengeCard(){
   el.className = 'card nudge dccard'; el.style.setProperty('--c1', '#FFA24D'); el.style.setProperty('--c2', '#D9771F');
   const go = { cards:'Start scrolling', chapter:'Read today’s chapter', quiz:'Read a chapter', video:'Keep scrolling for videos', share:'Share the Verse of the Day',
     save:'Keep scrolling', lesson:'Go to Learn', pray:'Go to Pray', listen:'Listen to a chapter', topic:'Pick a topic' }[c[0]];
-  el.innerHTML = `<div class="vcard" style="text-align:center"><div class="dove" style="width:110px;margin:0 auto 8px">${DOVE}</div>
+  el.innerHTML = ADULT ? `<div class="vcard dcad"><div class="vtag"><span>Today's invitation</span></div>
+    <h2 class="dct"></h2><p class="dcp"></p><div class="pbar"><i></i></div>
+    ${dc.done ? '' : `<button class="btn wide" data-go style="margin-top:22px">${esc(go)}</button>`}
+    <p style="color:var(--muted);margin-top:14px;font-size:13px">A new one each day.</p></div>` : `<div class="vcard" style="text-align:center"><div class="dove" style="width:110px;margin:0 auto 8px">${DOVE}</div>
     <div class="dcslot"></div>
     <div style="display:grid;gap:12px;margin-top:16px">${dc.done ? '' : `<button class="btn green wide" data-go>${esc(go)}</button>`}</div>
     <p style="color:var(--muted);margin-top:12px;font-size:13px">A new challenge every day. Tap your goal ring to see it any time.</p></div>`;
-  fillChallenge(el.querySelector('.dcslot'));
+  fillChallenge(el.querySelector('.dcslot')); paintInvite(el);
   const votd = () => { const r = votdIdx(); return { r, v:r[2] } };
   el.querySelector('[data-go]')?.addEventListener('click', () => {
     const r = votdIdx();
