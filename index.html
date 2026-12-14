@@ -849,7 +849,7 @@ html.adult .tile b{background:none;color:var(--muted);padding:0;font-size:10px}
 html.adult .tile span{color:var(--ink);padding:4px 0 0;font-size:22px;font-family:var(--serif);font-weight:500!important}
 /* celebration and welcome-back screens: calm */
 html.adult .celebrate,html.adult .devil{background:var(--bg);color:var(--ink)}
-html.adult .celebrate .dove,html.adult .devil .imp{width:46px;color:var(--blue)}
+html.adult .celebrate .dove,html.adult .devil .imp{width:150px;margin-bottom:-6px}
 html.adult .celebrate h2,html.adult .devil h2{color:var(--ink);font-family:var(--serif);font-size:34px;font-weight:400!important;letter-spacing:-.01em}
 html.adult .celebrate p,html.adult .devil p{color:var(--muted);font-size:16px;line-height:1.5}
 html.adult .confetti,html.adult .devil .loot,html.adult .devil .demo{display:none}
@@ -857,9 +857,12 @@ html.adult .devil .tile{background:none}
 html.adult .resist{background:none;border:0;border-left:2px solid var(--blue);border-radius:0;text-align:left;padding:4px 0 4px 16px}
 html.adult .resist q{font-family:var(--serif);font-size:20px;font-weight:400!important;line-height:1.4}
 html.adult .resist small{color:var(--muted);font-weight:500!important}
-html.adult .mark{display:block;width:100%;height:auto}
+html.adult .mark{position:relative;display:block;width:100%;height:auto}
+html.adult .markw{position:relative;display:block;padding-top:18%}
+html.adult .markw::before{content:"";position:absolute;left:18%;right:18%;top:0;height:78%;border-radius:50%;background:radial-gradient(closest-side,#F6D27A99,#F6D27A33 55%,transparent);filter:blur(2px)}
+html.adult.dark .markw::before{background:radial-gradient(closest-side,#FFD873cc,#E8B5404d 55%,transparent)}
 /* learn and lessons */
-html.adult .lres .dove,html.adult .empty .dove{width:40px;color:var(--muted)}
+html.adult .lres .dove,html.adult .empty .dove{width:110px;margin-left:auto;margin-right:auto}
 html.adult .pverse{border-left:2px solid var(--blue)}html.adult .pverse p{font-family:var(--serif);font-size:18px}
 html.adult .pverse small{color:var(--muted)}
 html.adult .shcols button{border:1px solid var(--line)}
@@ -869,7 +872,10 @@ html.adult .cal .d{font-weight:400!important}
 html.adult .cal .d.met{background:var(--blue);color:var(--invfg)}
 html.adult .cal .d.part{background:var(--soft);color:var(--ink)}
 html.adult .cal .key span:first-child i{background:var(--blue)!important}
-html.adult .cal .key span:nth-child(3) i{background:var(--soft)!important}
+html.adult .cal .key span:nth-child(2) i{background:none!important;box-shadow:inset 0 0 0 1.5px var(--blue)!important}
+html.adult .cal .key span:nth-child(3) i{background:var(--tintb)!important}
+html.adult .cal .d.shd{background:none;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--blue)!important}
+html.adult .cal .d.part{background:var(--tint)}
 html.adult .cal .chd b{font-family:var(--serif);font-size:19px;font-weight:500!important}
 html.adult .shop{background:none;border:1px solid var(--line);border-radius:14px}
 html.adult .wrpax,html.adult .wrcp{display:none}
@@ -1050,7 +1056,8 @@ const feed = $('#feed');
 /* ---------- who's reading: grown-up look vs the kids' version ---------- */
 const ADULT = window.AUD === 'adult';
 // a small olive branch in thin lines: stands in for Pax in the grown-up look
-const MARK = '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 41C17 33 25 23 39 8"/><path d="M15 35c-5 .5-8-1.5-9.5-5.5 4.5-.5 8 1.5 9.5 5.5z"/><path d="M15 35c.5-5 3-8 7-9.5.5 4.5-2 8-7 9.5z"/><path d="M22 27c-5 .5-8-1.5-9.5-5.5 4.5-.5 8 1.5 9.5 5.5z"/><path d="M22 27c.5-5 3-8 7-9.5.5 4.5-2 8-7 9.5z"/><path d="M30 18.5c-4.5 0-7.5-2-8.5-6 4.5 0 7.5 2 8.5 6z"/><path d="M30 18.5c1-4.5 3.5-7 7.5-8 0 4.5-3 7-7.5 8z"/></svg>';
+// Selah's mark: the glowing open Bible and olive branch from the app icon (stands in for Pax in Selah)
+const MARK = '<span class="markw"><img class="mark" src="art/mark.webp" alt="" width="640" height="416"></span>';
 if (ADULT){
   DOVE = MARK;
   const NAV_ICONS = {
@@ -3865,7 +3872,7 @@ function openProgress(){
     ${repairOpen() && !ADULT ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
     <div class="dcslot" style="margin-bottom:18px"></div>
     <div id="calBox"></div>
-    ${ADULT ? `<div class="shop"><div class="shico" style="width:40px;color:var(--blue)">${MARK}</div><div class="tx"><div class="t">Grace days</div>
+    ${ADULT ? `<div class="shop"><div class="shico" style="width:64px;flex:none">${MARK}</div><div class="tx"><div class="t">Grace days</div>
       <div class="d">A grace day covers a day you miss, so your rhythm keeps going. You have <b id="shCount">${prog.shields || 0}</b> of ${SHIELD_MAX}. You earn one for every 7 days in a row.</div></div>
       <button class="btn small" id="shBuy" hidden></button></div>` : `<div class="shop"><div class="shico">${SHIELD_SVG}</div><div class="tx"><div class="t">Shield of Faith</div>
       <div class="d">Blocks the devil for one missed day, so your streak survives. You have <b id="shCount">${prog.shields || 0}</b> of ${SHIELD_MAX}. Free at 7, 30, 100 and 365-day streaks.</div></div>
