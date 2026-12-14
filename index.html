@@ -586,6 +586,10 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 .listen .lsk{width:40px;height:40px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);display:grid;place-items:center}
 .listen .lsk svg{width:18px;height:18px;fill:currentColor}
 .listen [hidden]{display:none}
+.listen .lvoice{position:relative;display:grid;place-items:center;width:42px;height:40px;border-radius:12px;border:2px solid var(--line);color:var(--muted);margin-left:auto;flex:none}
+.listen .lvoice svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.listen .lvoice select{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;font-size:16px}
+.listen .lvoice:not([hidden]) + .lspd{margin-left:0}
 .listen .lspd{margin-left:auto;height:40px;min-width:52px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;font-weight:900;font-size:14px}
 .listen .lnow{font-size:13px;font-weight:900;color:var(--muted);white-space:nowrap}
 .sheet .speaking,.yvwrap .speaking,.yvwrap .speaking *{background:var(--tint)!important;border-radius:6px}
@@ -737,7 +741,7 @@ html.adult.dark{--blue:#D2AF63;--blue-d:#B08D45;--green:#D2AF63;--green-d:#B08D4
   --hl:#3D3519;--goodbg:#232A12;--badbg:#2E1E14;--purbg:#1E2410;--lock:#1E2410;--lockfg:#626850;--lockd:#2D3418;--inv:#EDE7D6;--invfg:#13170A}
 /* flatten: no chunky 3D shadows, thinner lines, calmer weights, no shouting capitals */
 html.adult *,html.adult *::before,html.adult *::after{box-shadow:none!important;text-shadow:none!important}
-html.adult body *{border-width:1px}
+html.adult body :where(*:not(.sheet.reading .body *)){border-width:1px}
 html.adult body,html.adult body *{font-weight:400!important}
 html.adult :is(b,strong,h1,h2,h3,h4,.btn,.t,.tile span,.seg button.on,.chips button.on,.nav button.on,.uhead h2,summary b,.stat,.verchip,label b){font-weight:600!important}
 html.adult :is(.btn,.nav button,.tile b,.uhead small,.uhead .leave,.leave2,.rwchip,.node .start,.vtag,.wrk){text-transform:none;letter-spacing:0}
@@ -803,6 +807,7 @@ html.adult .sheet header{border-bottom:1px solid var(--line)}
 html.adult .sheet h2{font-family:var(--serif);font-size:22px;font-weight:500!important}
 html.adult .sheet .body{font-size:16px;line-height:1.55}
 html.adult .sheet.reading .body{font-family:var(--serif);font-size:20px;line-height:1.62;padding-left:26px;padding-right:26px}
+html.adult .sheet.reading .body :where(p,span,div,q,em,i,.yv-v,.yv-vlbl){font-family:var(--serif)}
 html.adult .sheet.reading .body .attr{font-family:var(--font);font-size:12px;color:var(--muted)}
 html.adult .sheet sup{color:var(--muted);font-family:var(--font);font-size:10px;font-weight:600!important;vertical-align:5px}
 html.adult .sheet-bg{background:#1E1C1966}
@@ -877,6 +882,7 @@ html.adult .vtag{color:var(--gold)!important}
 html.adult body .feed .dcad h2.dct{font-family:var(--serif);font-size:32px;font-weight:400!important;line-height:1.2;margin:4px 0 8px}
 html.adult .dcad .dcp{color:var(--muted);font-size:15px}
 html.adult .dcad .pbar{margin:16px 0 0;height:3px;background:var(--line)}html.adult .dcad .pbar i{background:var(--gold)}
+html.adult .listen :is(.lspd,.lvoice){border-width:1px}
 /* things that only make sense in the kids' version */
 html.adult #openArk,html.adult #openPax,html.adult .dcslot,html.adult #lgBox,html.adult .kidsonly{display:none!important}
 
@@ -1917,9 +1923,29 @@ const LS_PLAY = '<svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg>'
 const LS_BACK = '<svg viewBox="0 0 24 24"><path d="M11.5 12 20 6v12zM3.5 12 12 6v12z"/></svg>', LS_FWD = '<svg viewBox="0 0 24 24"><path d="M12.5 12 4 6v12zM20.5 12 12 6v12z"/></svg>';
 const SPEEDS = [0.8, 1, 1.2, 1.5];
 let LS = null;
+// novelty voices on Apple phones, never used for Scripture
+const ODD_VOICES = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Fred|Junior|Ralph|Kathy|Grandma|Grandpa|Eddy|Flo|Reed|Rocko|Sandy|Shelley/i;
+const GOOD_VOICES = ['Ava', 'Samantha', 'Allison', 'Susan', 'Zoe', 'Evan', 'Nathan', 'Tom', 'Daniel', 'Serena', 'Kate', 'Arthur', 'Karen', 'Lee', 'Moira', 'Tessa', 'Google US English', 'Google UK English Female', 'Google UK English Male', 'Aria', 'Jenny', 'Guy', 'Sonia', 'Libby', 'Ryan'];
+function englishVoices(){
+  return speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang) && !ODD_VOICES.test(v.name));
+}
+function voiceScore(v){
+  let s = 0;
+  if (/premium/i.test(v.name)) s += 60; else if (/enhanced|natural|neural/i.test(v.name)) s += 45;
+  const i = GOOD_VOICES.findIndex(n => v.name.includes(n)); if (i >= 0) s += 40 - i;
+  if (/en[-_](US|GB)/i.test(v.lang)) s += 12; else if (/en[-_](AU|IE|ZA|CA|NZ)/i.test(v.lang)) s += 6;
+  if (/en[-_]IN/i.test(v.lang)) s -= 80;
+  if (v.localService) s += 3;
+  return s;
+}
 function lsVoice(){
-  const vs = speechSynthesis.getVoices().filter(v => /^en/i.test(v.lang));
-  return vs.find(v => /en-ZA/i.test(v.lang) && v.localService) || vs.find(v => /Samantha|Daniel|Karen|Moira|Google UK English|Google US English/i.test(v.name)) || vs.find(v => v.localService) || vs[0] || null;
+  const vs = englishVoices(); if (!vs.length) return null;
+  const want = store.get('selah.voice', '');
+  return (want && vs.find(v => v.name === want)) || [...vs].sort((a, b) => voiceScore(b) - voiceScore(a))[0];
+}
+function voiceLabel(v){
+  const region = { US:'American', GB:'British', AU:'Australian', IE:'Irish', ZA:'South African', CA:'Canadian', NZ:'New Zealand', IN:'Indian' }[(v.lang.split(/[-_]/)[1] || '').toUpperCase()] || v.lang;
+  return `${v.name.replace(/\s*\(.*?\)\s*/g, ' ').replace(/Microsoft |Google /, '').trim()} · ${region}`;
 }
 function addListenBar(body, b, c){
   if (!('speechSynthesis' in window)) return;
@@ -1927,7 +1953,7 @@ function addListenBar(body, b, c){
   const bar = document.createElement('div'); bar.className = 'listen';
   bar.innerHTML = `<button class="lplay" aria-label="Listen to this chapter">${LS_PLAY}<span>Listen</span></button>
     <button class="lsk" data-d="-1" aria-label="Previous verse" hidden>${LS_BACK}</button><button class="lsk" data-d="1" aria-label="Next verse" hidden>${LS_FWD}</button>
-    <span class="lnow"></span><button class="lspd" aria-label="Reading speed">${store.get('selah.speed', 1)}×</button>`;
+    <span class="lnow"></span><label class="lvoice" aria-label="Voice"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><select aria-label="Reading voice"></select></label><button class="lspd" aria-label="Reading speed">${store.get('selah.speed', 1)}×</button>`;
   body.prepend(bar);
   const state = { b, c, verses, i:0, playing:false, bar, body };
   bar.querySelector('.lplay').onclick = () => {
@@ -1940,6 +1966,19 @@ function addListenBar(body, b, c){
     }
   };
   bar.querySelectorAll('.lsk').forEach(k => k.onclick = () => { state.i = Math.max(0, Math.min(verses.length - 1, state.i + +k.dataset.d)); if (state.playing) speakVerse(); else paintListen() });
+  const sel = bar.querySelector('.lvoice select');
+  const fillVoices = () => {
+    const vs = englishVoices().sort((a, b) => voiceScore(b) - voiceScore(a)), cur = lsVoice();
+    sel.innerHTML = vs.map(v => `<option value="${esc(v.name)}"${cur && v.name === cur.name ? ' selected' : ''}>${esc(voiceLabel(v))}</option>`).join('');
+    bar.querySelector('.lvoice').hidden = vs.length < 2;
+  };
+  fillVoices(); speechSynthesis.addEventListener?.('voiceschanged', fillVoices, { once:true });
+  sel.onchange = () => {
+    store.set('selah.voice', sel.value);
+    if (state.playing && LS === state) return speakVerse();
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(state.verses[state.i]?.t || 'Selah'); const v = lsVoice(); if (v){ u.voice = v; u.lang = v.lang }
+    u.rate = store.get('selah.speed', 1); speechSynthesis.speak(u);       // a short sample, read straight from the chapter
+  };
   bar.querySelector('.lspd').onclick = e => {
     const cur = store.get('selah.speed', 1), nx = SPEEDS[(SPEEDS.indexOf(cur) + 1) % SPEEDS.length];
     store.set('selah.speed', nx); e.currentTarget.textContent = nx + '×'; if (state.playing) speakVerse();
