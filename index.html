@@ -12,6 +12,7 @@
 // who is reading: 'adult' (calm grown-up look) or 'kids' (Pax, games, the Ark). null = not asked yet
 window.AUD = (function(){ try { var a = JSON.parse(localStorage.getItem('selah.aud')); return a === 'adult' || a === 'kids' ? a : null } catch(e){ return null } })();
 if (window.AUD === 'adult') document.documentElement.classList.add('adult');
+if (window.AUD === 'kids') document.documentElement.classList.add('kidsv');
 (function(){
   var mq = matchMedia('(prefers-color-scheme: dark)');
   function mode(){ try { return JSON.parse(localStorage.getItem('selah.theme')) || 'auto' } catch(e){ return 'auto' } }
@@ -96,6 +97,7 @@ svg{display:block}
 .splash .sdove{width:min(190px,48vw);animation:hop .9s ease-in-out infinite;filter:drop-shadow(0 8px 0 #1B67C755)}
 .splash h1{font-size:54px;font-weight:900;letter-spacing:.01em;line-height:1;margin-top:8px;text-shadow:0 4px 0 #1B67C7}
 .splash p{font-size:17px;font-weight:800;opacity:.9}
+.splash .kv{display:none}html.kidsv .splash .kv{display:inline;color:#FFD24D}
 .splash .dots{display:flex;gap:8px;margin-top:26px}
 .splash .dots i{width:12px;height:12px;border-radius:50%;background:#fff;animation:blink 1s ease-in-out infinite}
 .splash .dots i:nth-child(2){animation-delay:.15s}.splash .dots i:nth-child(3){animation-delay:.3s}
@@ -104,7 +106,7 @@ svg{display:block}
 </style>
 <div class="splash" id="splash" role="img" aria-label="Selah is loading">
   <div class="sdove"><img src="pax/pax.webp" alt="" width="140" height="140" style="width:100%;height:auto;display:block"></div>
-  <h1>Selah</h1><p>Scroll the Word</p>
+  <h1>Selah<span class="kv"> Kids</span></h1><p>Scroll the Word</p>
   <div class="dots"><i></i><i></i><i></i></div>
 </div>
 
@@ -870,6 +872,7 @@ html.adult #openArk,html.adult #openPax,html.adult .dcslot,html.adult #lgBox,htm
 .mechip.on{background:var(--inv,#1E1C19);color:var(--invfg,#F5F1E8);border-color:var(--inv,#1E1C19)}
 .aud .mechip.on{background:#1E1C19;color:#F5F1E8;border-color:#1E1C19}html.dark .aud .mechip.on{background:#ECE6DA;color:#121417;border-color:#ECE6DA}
 .mechip:focus-visible{outline:2px solid #4F5D2F;outline-offset:2px}
+.kidsout{display:block;width:100%;text-align:left;margin:0 0 14px;padding:12px 14px;border:2px dashed var(--line);border-radius:14px;background:none;color:var(--muted);font:inherit;font-size:14px;font-weight:800}
 .aud{overflow-y:auto;justify-content:safe center}
 .audgo{min-height:50px;width:100%;max-width:460px;border:0;border-radius:12px;background:#1E1C19;color:#F5F1E8;font:600 16px Inter,system-ui,sans-serif;margin-top:8px;cursor:pointer}
 html.dark .audgo{background:#ECE6DA;color:#121417}
@@ -887,16 +890,17 @@ html.dark .audo{background:#1A1D22;border-color:#2E333B}
 .audo .ai{width:64px;height:64px;flex:none;border-radius:14px;display:grid;place-items:center;overflow:hidden}
 .audo .ai.k{background:#EAF3FF}.audo .ai.k img{width:58px;height:58px}
 .audo .ai.a{background:#F1ECE1;font-family:Newsreader,Georgia,serif;font-size:30px;color:#1E1C19}html.dark .audo .ai.a{background:#24272D;color:#ECE6DA}
-.audo b{display:block;font-size:17px;font-weight:600;margin-bottom:3px}
+.audo b{display:block;font-size:18px;font-weight:600}
+.audo em{display:block;font-style:normal;font-size:13px;font-weight:600;color:#4F5D2F;margin-bottom:4px}html.dark .audo em{color:#C9A45C}
 .audo span{display:block;font-size:14px;line-height:1.4;color:#6B655B}html.dark .audo span{color:#9C968A}
 .aud small{color:#6B655B;font-size:13px;margin-top:6px}html.dark .aud small{color:#9C968A}
 </style>
 <div class="aud" id="aud" role="dialog" aria-modal="true" aria-labelledby="audTitle">
-  <h1 id="audTitle">Who's reading?</h1>
-  <p>Selah looks and feels different for grown-ups and for children. Both read the same Bible.</p>
-  <button class="audo" data-aud="adult"><span class="ai a" aria-hidden="true">Aa</span><span><b>Grown-up</b><span>Calm and simple. Scripture first, reading plans, prayer and your daily rhythm.</span></span></button>
-  <button class="audo" data-aud="kids"><span class="ai k" aria-hidden="true"><img src="pax/pax.webp" alt=""></span><span><b>Kids and families</b><span>Pax the dove, games and quizzes, Noah's Ark animals and treasure chests.</span></span></button>
-  <small>You can change this any time in Your progress, under Appearance.</small>
+  <h1 id="audTitle">Who will be reading?</h1>
+  <p>Selah comes in two versions. Both read the same Bible.</p>
+  <button class="audo" data-aud="adult"><span class="ai a" aria-hidden="true">Aa</span><span><b>Selah</b><em>For teens and adults</em><span>Calm and simple. Scripture first, reading plans, prayer and your daily rhythm.</span></span></button>
+  <button class="audo" data-aud="kids"><span class="ai k" aria-hidden="true"><img src="pax/pax.webp" alt=""></span><span><b>Selah Kids</b><em>For children up to 12</em><span>Pax the dove, games and quizzes, Noah's Ark animals and treasure chests.</span></span></button>
+  <small>You can switch any time in Your progress, under Version. Switching back from Selah Kids needs a grown-up.</small>
 </div>
 <script src="config.js"></script>
 <script src="votd.js"></script>
@@ -3781,7 +3785,7 @@ function openProgress(){
   const tiles = ADULT ? [['In a row', streak() + ' days'], ['Best', bestStreak() + ' days'], ['Days read', daysRead], ['Grace days', (prog.shields || 0) + ' of ' + SHIELD_MAX],
     ['Mastered', mem.filter(m => m.level >= 5).length + ' of ' + mem.length], ['Answered', myPrayers.filter(p => p.answered).length]] : [['XP', fmtXP(prog.total), 'var(--blue)'], ['Streak', streak() + 'd', '#FF9F1A'], ['Best', bestStreak() + 'd', 'var(--gold)'],
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
-  openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
+  openSheet('Your progress', `${ADULT ? '' : '<button class="kidsout" id="kidsOut">Grown-up? Switch to Selah for teens and adults ›</button>'}<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
     ${wrappedRow()}${arkRow()}${paxRow()}${actRow()}${fbRow()}
     ${repairOpen() && !ADULT ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
     <div class="dcslot" style="margin-bottom:18px"></div>
@@ -3795,9 +3799,10 @@ function openProgress(){
     <h4 class="pv" style="margin-top:22px">Friends and sync</h4>
     <div id="acctBox"></div>
     <div id="lgBox"></div>
+    <h4 class="pv" style="margin-top:6px">Version</h4>
+    <button class="offer prow" id="verSwitch"><div class="tx"><div class="t">${ADULT ? 'You are using Selah' : 'You are using Selah Kids'}</div><div class="d">${ADULT ? 'Switch to Selah Kids, with Pax the dove, games and the Ark' : 'Switch to Selah for teens and adults. A grown-up will need to answer a quick sum.'}</div></div><span aria-hidden="true">›</span></button>
     ${ADULT ? `<h4 class="pv" style="margin-top:6px">About you</h4><button class="offer prow" id="openMe"><div class="tx"><div class="t">Age and life stage</div><div class="d">${(() => { const m = getMe(); if (!m || m.skipped) return 'Optional. Used to suggest plans and prayers.'; return [ME_AGE.find(a => a[0] === m.age)?.[1], ME_LIFE.find(a => a[0] === m.life)?.[1], m.kids === true ? 'Children at home' : ''].filter(Boolean).join(' · ') || 'Not set' })()}</div></div><span aria-hidden="true">›</span></button>` : ''}
     <h4 class="pv" style="margin-top:6px">Appearance</h4>
-    <div class="seg" id="audSeg" role="group" aria-label="Who's reading" style="margin-bottom:10px"><button data-a="adult">Grown-up</button><button data-a="kids">Kids</button></div>
     <div class="seg" id="themeSeg" role="group" aria-label="Appearance" style="margin-bottom:18px"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Night</button></div>
     <h4 class="pv" style="margin-top:22px">Back up your progress</h4>
     <p class="rnote" style="margin:0 0 10px">Get a code that brings your streak, XP, plans, saved verses, Learn verses and prayer list back on a new phone or after reinstalling.</p>
@@ -3828,10 +3833,8 @@ function openProgress(){
   $('#themeSeg').querySelectorAll('button').forEach(b => b.onclick = () => { store.set('selah.theme', b.dataset.th); applyTheme(); paintTh() });
   paintTh();
   if ($('#openMe')) $('#openMe').onclick = openAboutMe;
-  $('#audSeg').querySelectorAll('button').forEach(b => {
-    b.classList.toggle('on', b.dataset.a === (ADULT ? 'adult' : 'kids'));
-    b.onclick = () => { if (b.dataset.a === (ADULT ? 'adult' : 'kids')) return; store.set('selah.aud', b.dataset.a); location.reload() };
-  });
+  $('#verSwitch').onclick = switchVersion;
+  if ($('#kidsOut')) $('#kidsOut').onclick = switchVersion;
 }
 /* ---------- Send feedback: opens WhatsApp or email with the message and phone details filled in. Nothing goes through our server. ---------- */
 const FB_WA = String(CFG.feedbackWhatsApp || '').replace(/\D/g, ''), FB_MAIL = String(CFG.feedbackEmail || CFG.privacyEmail || '').trim();
@@ -4599,7 +4602,7 @@ paintStats();
 // ask the phone to keep Selah's data (streak, plans, saved verses) instead of clearing it when space runs low
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 const splashAt = Date.now();
-// first launch (and once after this update): grown-up or kids? Grown-up reloads into the calm look
+// first launch (and once after this update): Selah (teens and adults) or Selah Kids? Selah reloads into the calm look
 function askAudience(then){
   const a = $('#aud'); a.classList.add('show');
   a.querySelectorAll('[data-aud]').forEach(b => b.onclick = () => {
@@ -4609,7 +4612,29 @@ function askAudience(then){
   });
   a.querySelector('[data-aud]').focus();
 }
+function switchVersion(){
+  if (ADULT){
+    openSheet('Switch to Selah Kids', `<p style="margin-bottom:16px">Selah Kids has Pax the dove, XP, games, Noah's Ark animals and treasure chests. Your reading, plans, saved verses and prayers come with you.</p>
+      <button class="btn wide" id="vsGo">Switch to Selah Kids</button><button class="btn white wide" id="vsNo" style="margin-top:10px">Stay in Selah</button>`);
+    $('#vsGo').onclick = () => { store.set('selah.aud', 'kids'); location.reload() };
+    $('#vsNo').onclick = closeSheet; return;
+  }
+  const a = 6 + Math.floor(Math.random() * 4), b = 6 + Math.floor(Math.random() * 4);
+  openSheet('For grown-ups', `<p style="margin-bottom:6px">This switches to Selah for teens and adults: calm, no games. Your progress comes with you.</p>
+    <p style="margin-bottom:14px">To check you're a grown-up, what is <b style="white-space:nowrap">${a} × ${b}</b>?</p>
+    <div class="addp"><input id="vsAns" inputmode="numeric" pattern="[0-9]*" autocomplete="off" aria-label="Answer"><button class="btn small" id="vsGo">Switch</button></div>
+    <p class="rnote" id="vsMsg"></p>`);
+  const go = () => {
+    if (+$('#vsAns').value.trim() !== a * b){ $('#vsMsg').textContent = 'Not quite. Ask a grown-up to help.'; $('#vsAns').value = ''; return }
+    store.set('selah.aud', 'adult');
+    if (getMe()) return location.reload();
+    closeSheet(); aboutStep();
+  };
+  $('#vsGo').onclick = go; $('#vsAns').onkeydown = e => { if (e.key === 'Enter') go() };
+  setTimeout(() => $('#vsAns').focus(), 300);
+}
 function aboutStep(){
+  $('#aud').classList.add('show');
   const me = {};
   $('#aud').innerHTML = `<h1 id="audTitle">A little about you</h1>
     <p>Optional. Your answers help Selah suggest reading plans and prayers for your season of life. They stay on this phone and are never uploaded.</p>
