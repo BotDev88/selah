@@ -9,13 +9,17 @@
 <meta name="theme-color" content="#ffffff">
 <script>
 // night mode: 'auto' follows the phone, or 'light' / 'dark'
+// who is reading: 'adult' (calm grown-up look) or 'kids' (Pax, games, the Ark). null = not asked yet
+window.AUD = (function(){ try { var a = JSON.parse(localStorage.getItem('selah.aud')); return a === 'adult' || a === 'kids' ? a : null } catch(e){ return null } })();
+if (window.AUD === 'adult') document.documentElement.classList.add('adult');
 (function(){
   var mq = matchMedia('(prefers-color-scheme: dark)');
   function mode(){ try { return JSON.parse(localStorage.getItem('selah.theme')) || 'auto' } catch(e){ return 'auto' } }
   window.applyTheme = function(){
     var m = mode(), dark = m === 'dark' || (m === 'auto' && mq.matches);
     document.documentElement.classList.toggle('dark', dark);
-    var t = document.querySelector('meta[name=theme-color]'); if (t) t.content = dark ? '#0F151E' : '#ffffff';
+    var ad = document.documentElement.classList.contains('adult');
+    var t = document.querySelector('meta[name=theme-color]'); if (t) t.content = ad ? (dark ? '#121417' : '#F5F1E8') : (dark ? '#0F151E' : '#ffffff');
   };
   applyTheme(); if (mq.addEventListener) mq.addEventListener('change', applyTheme);
 })();
@@ -33,6 +37,12 @@
 @font-face{font-family:Nunito;font-style:normal;font-weight:700;font-display:swap;src:url(fonts/nunito-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-style:normal;font-weight:800;font-display:swap;src:url(fonts/nunito-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-style:normal;font-weight:900;font-display:swap;src:url(fonts/nunito-latin-900-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Inter;font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-style:normal;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-style:italic;font-weight:400;font-display:swap;src:url(fonts/newsreader-latin-400-italic.woff2) format('woff2')}
+@font-face{font-family:Newsreader;font-style:normal;font-weight:500;font-display:swap;src:url(fonts/newsreader-latin-500-normal.woff2) format('woff2')}
 </style>
 <style>
 /* VOICE joyful, encouraging, game-like — never preachy
@@ -110,6 +120,7 @@ svg{display:block}
 .goal span{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;font-weight:900;color:var(--green)}
 </style>
 <header class="stats">
+  <span class="brand" aria-hidden="true">Selah</span>
   <button class="verchip" id="verChip" aria-label="Bible version">KJV</button>
   <button class="stat fire" id="statFire" aria-label="Day streak"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2c1 3.5 5.5 6 5.5 11.2A5.5 5.5 0 0 1 12 18.7a5.5 5.5 0 0 1-5.5-5.5c0-2.2 1-3.6 2.2-4.8.3 1.6 1 2.6 2 3.1C10.300 8.400 10.800 5.200 12 2z"/><path fill="#fff" opacity=".55" d="M12 11.5c.6 1.6 2.3 2.4 2.3 4.2a2.3 2.3 0 0 1-4.6 0c0-1 .5-1.6 1-2.1.1.6.4 1 .8 1.2-.2-1.2.1-2.3.5-3.3z"/></svg><span id="streakN">0</span><span class="shd" id="shieldN" hidden></span></button>
   <button class="stat xp" id="statXp" aria-label="Total XP"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 2 5 13.5h6L9.5 22 19 9.5h-6.2z"/></svg><span id="xpN">0</span></button>
@@ -699,6 +710,182 @@ h3.sec{font-size:20px;font-weight:900;margin:30px 0 12px}
 <div class="toast" id="toast" role="status"></div>
 <div class="bdpop" id="bdPop" role="status" aria-live="polite"></div>
 
+<style id="adultCss">
+/* ================= GROWN-UP LOOK (html.adult) =================
+   VOICE calm, plain, Scripture first. No mascot, no points, no prizes
+   COLOUR warm paper and ink with one olive accent; at night charcoal with a warm gold accent
+   TYPE Newsreader (a book serif) for the Word, Inter for everything else */
+.brand{display:none}
+html.adult{--blue:#4F5D2F;--blue-d:#3B4622;--green:#4F5D2F;--green-d:#3B4622;--gold:#8A6A2C;--gold-d:#6E5422;--red:#A4442F;--red-d:#83351F;
+  --ink:#1E1C19;--muted:#6B655B;--line:#E2DBCC;--soft:#EFEADF;--bg:#F5F1E8;--card:#F5F1E8;--tint:#ECEADD;--tintb:#D3CFB8;--warm:#F3EBDA;--warmb:#E0D0AC;
+  --hl:#EAE3C2;--goodbg:#E5E9D6;--badbg:#F3E1DA;--purbg:#ECE7DE;--lock:#E9E3D7;--lockfg:#A39C8F;--lockd:#D6CFC1;--inv:#1E1C19;--invfg:#F5F1E8;
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:Newsreader,Georgia,"Times New Roman",serif;--top:56px;--nav:64px}
+html.adult.dark{--blue:#C9A45C;--blue-d:#A8853F;--green:#C9A45C;--green-d:#A8853F;--gold:#C9A45C;--gold-d:#A8853F;--red:#D58A72;--red-d:#B06A55;
+  --ink:#ECE6DA;--muted:#9C968A;--line:#2A2E35;--soft:#1D2126;--bg:#121417;--card:#15181C;--tint:#22252B;--tintb:#3A3F47;--warm:#211E17;--warmb:#4A3F28;
+  --hl:#3A3222;--goodbg:#22261A;--badbg:#2E1E1A;--purbg:#1F2126;--lock:#1F2328;--lockfg:#5F646D;--lockd:#2A2E35;--inv:#ECE6DA;--invfg:#121417}
+/* flatten: no chunky 3D shadows, thinner lines, calmer weights, no shouting capitals */
+html.adult *,html.adult *::before,html.adult *::after{box-shadow:none!important;text-shadow:none!important}
+html.adult body *{border-width:1px}
+html.adult body,html.adult body *{font-weight:400!important}
+html.adult :is(b,strong,h1,h2,h3,h4,.btn,.t,.tile span,.seg button.on,.chips button.on,.nav button.on,.uhead h2,summary b,.stat,.verchip,label b){font-weight:600!important}
+html.adult :is(.btn,.nav button,.tile b,.uhead small,.uhead .leave,.leave2,.rwchip,.node .start,.vtag,.wrk){text-transform:none;letter-spacing:0}
+html.adult :is(.vtag,.uhead small,.tile b,.pv.cap){letter-spacing:.1em;text-transform:uppercase}
+html.adult *{animation-name:none!important}
+html.adult .feed .card,html.adult .feed .card *{animation:none}
+/* buttons: ink, quiet */
+html.adult .btn{--c:var(--inv);--d:transparent;color:var(--invfg);border-radius:12px;min-height:48px;font-size:15px}
+html.adult .btn.white{--c:transparent;color:var(--ink);border:1px solid var(--line)}
+html.adult .btn:active{transform:none;opacity:.8}
+html.adult a{color:var(--blue)}
+/* splash: just the name */
+html.adult .splash{background:var(--bg)!important;color:var(--ink)}
+html.adult .splash .sdove,html.adult .splash .dots{display:none}
+html.adult .splash h1{font-family:var(--serif);font-weight:400!important;font-size:46px;letter-spacing:-.01em}
+html.adult .splash p{font-size:14px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+/* top bar */
+html.adult .stats{background:var(--bg);border-bottom:0;justify-content:flex-start;gap:4px;padding-left:20px;padding-right:12px}
+html.adult .brand{display:block;font-family:var(--serif);font-size:27px;font-weight:500!important;letter-spacing:-.01em;margin-right:auto;color:var(--ink)}
+html.adult .verchip{border:0;color:var(--muted);font-size:13px;padding:10px 8px;font-weight:500!important}
+html.adult .stat.xp{display:none}
+html.adult .stat.fire{color:var(--muted);font-size:13px;font-weight:500!important;padding:10px 6px}
+html.adult .stat.fire>svg{display:none}
+html.adult .stat.fire .shd{display:none}
+html.adult .goal{width:44px;height:44px;display:grid;place-items:center}
+html.adult .goal svg{width:28px;height:28px}
+html.adult .goal circle{stroke-width:3}
+html.adult .goal circle:first-child{stroke:var(--line)}
+html.adult #goalArc{stroke:var(--blue)}
+html.adult #goalPct{display:none}
+/* topic tabs: text with an underline, not pills */
+html.adult .chips{gap:20px;padding:0 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+html.adult .chips button,html.adult.dark .chips button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:12px 0 10px;color:var(--muted);font-size:14px}
+html.adult .chips button.on,html.adult.dark .chips button.on{background:none;color:var(--ink);border-bottom-color:var(--ink)}
+/* the feed: one verse on paper */
+html.adult .card,html.adult.dark .card{background:var(--bg)!important;padding-left:30px;padding-right:30px}
+html.adult .card::before,html.adult .card::after{display:none}
+html.adult .vcard,html.adult.dark .vcard,html.adult .card.votd .vcard{background:none;border:0;padding:0;border-radius:0}
+html.adult .vtag,html.adult.dark .vtag,html.adult .card.votd .vtag{color:var(--muted);font-size:11px;margin-bottom:22px}
+html.adult .vtag svg{display:none}
+html.adult .verse{font-family:var(--serif);font-size:clamp(25px,7.4vw,32px);line-height:1.34;letter-spacing:-.005em;color:var(--ink)}
+html.adult .verse.long{font-size:clamp(22px,6.2vw,27px)}html.adult .verse.xlong{font-size:clamp(19px,5.2vw,22px)}
+html.adult .ref{margin-top:24px;gap:10px}
+html.adult .ref .rt{background:none!important;color:var(--ink);padding:0;font-family:var(--serif);font-style:italic;font-size:18px;display:flex;align-items:center;gap:10px}
+html.adult .ref .rt::before{content:"";width:28px;height:1px;background:currentColor}
+html.adult.dark .ref .rt::before{background:var(--blue)}
+html.adult .ref .vb{border:0;padding:0;color:var(--muted);font-size:12px;font-weight:500!important}
+html.adult .ref .yv{background:none;border:0;padding:0;color:var(--muted);font-size:12px;font-weight:500!important;text-decoration:underline;text-underline-offset:3px}
+html.adult .actions{gap:0;width:100%;max-width:520px;justify-content:space-between;margin-top:40px}
+html.adult .act{flex:1;color:var(--muted);font-size:12px;font-weight:500!important;min-height:56px;gap:5px}
+html.adult .act .ic{width:auto;height:auto;background:none!important;border-radius:0;color:var(--ink)}
+html.adult .act svg{width:23px;height:23px;stroke-width:1.6}
+html.adult .act.liked .ic{color:var(--blue)}html.adult .act.liked svg{fill:var(--blue)}
+html.adult .hint{color:var(--muted);font-size:13px;margin-top:22px}
+/* bottom tabs: thin line icons, no pills */
+html.adult .nav{background:var(--bg);border-top:1px solid var(--line);gap:0}
+html.adult .nav button{border:0;border-radius:0;background:none!important;color:var(--muted);font-size:11px;font-weight:500!important;gap:4px}
+html.adult .nav button.on{color:var(--ink)}
+html.adult .nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+html.adult .nav .due{background:var(--blue);color:var(--invfg);border:0;font-size:10px;right:calc(50% - 22px)}
+/* pages and sheets */
+html.adult .view{background:var(--bg);padding-left:20px;padding-right:20px}
+html.adult .hero{display:none}
+html.adult .sheet{background:var(--bg);border-radius:18px 18px 0 0}
+html.adult .sheet header{border-bottom:1px solid var(--line)}
+html.adult .sheet h2{font-family:var(--serif);font-size:22px;font-weight:500!important}
+html.adult .sheet .body{font-size:16px;line-height:1.55}
+html.adult .sheet.reading .body{font-family:var(--serif);font-size:20px;line-height:1.62;padding-left:26px;padding-right:26px}
+html.adult .sheet.reading .body .attr{font-family:var(--font);font-size:12px;color:var(--muted)}
+html.adult .sheet sup{color:var(--muted);font-family:var(--font);font-size:10px;font-weight:600!important;vertical-align:5px}
+html.adult .sheet-bg{background:#1E1C1966}
+html.adult h3.sec,html.adult .pv{font-family:var(--serif);font-size:22px;font-weight:500!important;letter-spacing:-.005em}
+html.adult .pv{font-size:19px}
+html.adult :is(.offer,.remind,.acct,.dch,.actitem,.feast,.gname,.glory,.cal,.arknext,.vopt,.pxo,.install,.bdpop){border:1px solid var(--line);border-radius:14px;background:var(--card)}
+html.adult .offer .ico,html.adult .dch .dico,html.adult .acct .aimg{background:var(--soft)!important;color:var(--ink)!important;border-radius:12px}
+html.adult .offer .ico :is(svg,img),html.adult .dch .dico svg{filter:brightness(0);opacity:.7}
+html.adult.dark .offer .ico :is(svg,img),html.adult.dark .dch .dico svg{filter:brightness(0) invert(1);opacity:.8}
+html.adult .offer .t,html.adult .acct b{font-size:16px}
+html.adult .bubble,html.adult .note{border-radius:12px}
+html.adult .seg{background:var(--soft);border-radius:10px}
+html.adult .seg button{font-weight:500!important;color:var(--muted)}
+html.adult .seg button.on{background:var(--bg);color:var(--ink)}
+html.adult .sw i{background:var(--line)}html.adult .sw input:checked+i{background:var(--blue)}
+html.adult :is(input,select,textarea){border-width:1px;border-radius:10px}
+html.adult .toast{border-radius:10px;font-size:14px;font-weight:500!important}
+/* reading plans: a quiet list of days instead of a winding game path */
+html.adult .unit{--u:var(--blue)!important;--ud:var(--blue-d)!important;margin-bottom:30px}
+html.adult .uhead{background:none!important;color:var(--ink);border-radius:0;padding:0 0 10px;border-bottom:1px solid var(--line)}
+html.adult .uhead small{color:var(--muted);font-size:11px}
+html.adult .uhead h2{font-family:var(--serif);font-size:23px;font-weight:500!important}
+html.adult .uhead .chev{background:none;color:var(--muted)}
+html.adult .uhead .leave{color:var(--muted);border:1px solid var(--line)}
+html.adult .pbar{height:4px;margin:14px 0 6px}html.adult .pbar i{background:var(--blue)}
+html.adult .path{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:16px 8px;padding:18px 0 10px;justify-items:center}
+html.adult .node{transform:none!important;width:38px;height:38px;border-radius:50%;background:none;color:var(--ink);border:1px solid var(--line)}
+html.adult .node svg{width:16px;height:16px}
+html.adult .node.done{background:var(--blue);color:var(--invfg);border-color:var(--blue)}
+html.adult .node.cur{border:2px solid var(--blue);color:var(--blue)}
+html.adult .node.missed{background:none;border:1px dashed var(--blue);color:var(--blue)}
+html.adult .node.locked{background:none;color:var(--lockfg);border-color:var(--line)}
+html.adult .node .start{display:none}
+html.adult .node .n{position:static;display:none}
+html.adult .node.trophy{width:38px;height:38px}
+/* tiles: plain numbers */
+html.adult .tile{border:1px solid var(--line);border-radius:12px;text-align:left;padding:10px 12px}
+html.adult .tile b{background:none;color:var(--muted);padding:0;font-size:10px}
+html.adult .tile span{color:var(--ink);padding:4px 0 0;font-size:22px;font-family:var(--serif);font-weight:500!important}
+/* celebration and welcome-back screens: calm */
+html.adult .celebrate,html.adult .devil{background:var(--bg);color:var(--ink)}
+html.adult .celebrate .dove,html.adult .devil .imp{width:46px;color:var(--blue)}
+html.adult .celebrate h2,html.adult .devil h2{color:var(--ink);font-family:var(--serif);font-size:34px;font-weight:400!important;letter-spacing:-.01em}
+html.adult .celebrate p,html.adult .devil p{color:var(--muted);font-size:16px;line-height:1.5}
+html.adult .confetti,html.adult .devil .loot,html.adult .devil .demo{display:none}
+html.adult .devil .tile{background:none}
+html.adult .resist{background:none;border:0;border-left:2px solid var(--blue);border-radius:0;text-align:left;padding:4px 0 4px 16px}
+html.adult .resist q{font-family:var(--serif);font-size:20px;font-weight:400!important;line-height:1.4}
+html.adult .resist small{color:var(--muted);font-weight:500!important}
+html.adult .mark{display:block;width:100%;height:auto}
+/* learn and lessons */
+html.adult .lres .dove,html.adult .empty .dove{width:40px;color:var(--muted)}
+html.adult .pverse{border-left:2px solid var(--blue)}html.adult .pverse p{font-family:var(--serif);font-size:18px}
+html.adult .pverse small{color:var(--muted)}
+html.adult .shcols button{border:1px solid var(--line)}
+html.adult .shprev{border:1px solid var(--line);border-radius:8px}
+html.adult .listen .lplay{border-radius:10px}
+html.adult .cal .d{font-weight:400!important}
+html.adult .cal .d.met{background:var(--blue);color:var(--invfg)}
+html.adult .cal .d.part{background:var(--soft);color:var(--ink)}
+html.adult .cal .key span:first-child i{background:var(--blue)!important}
+html.adult .cal .key span:nth-child(3) i{background:var(--soft)!important}
+html.adult .cal .chd b{font-family:var(--serif);font-size:19px;font-weight:500!important}
+html.adult .shop{background:none;border:1px solid var(--line);border-radius:14px}
+html.adult .wrpax,html.adult .wrcp{display:none}
+/* things that only make sense in the kids' version */
+html.adult #openArk,html.adult #openPax,html.adult .dcslot,html.adult #lgBox,html.adult .kidsonly{display:none!important}
+
+/* ================= first launch: who's reading? ================= */
+.aud{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 28px);
+  background:#F7F5F0;color:#1E1C19;font-family:Inter,system-ui,sans-serif;font-weight:400}
+html.dark .aud{background:#121417;color:#ECE6DA}
+.aud.show{display:flex}
+.aud h1{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:36px;line-height:1.1;letter-spacing:-.01em;margin:0 0 2px}
+.aud>p{color:#6B655B;font-size:15px;line-height:1.5;margin:0 0 10px}html.dark .aud>p{color:#9C968A}
+.audo{display:flex;align-items:center;gap:16px;width:100%;max-width:460px;text-align:left;border:1px solid #DDD6C8;border-radius:18px;padding:16px;background:#fff;color:inherit;font:inherit;cursor:pointer}
+html.dark .audo{background:#1A1D22;border-color:#2E333B}
+.audo:focus-visible{outline:2px solid #4F5D2F;outline-offset:2px}
+.audo .ai{width:64px;height:64px;flex:none;border-radius:14px;display:grid;place-items:center;overflow:hidden}
+.audo .ai.k{background:#EAF3FF}.audo .ai.k img{width:58px;height:58px}
+.audo .ai.a{background:#F1ECE1;font-family:Newsreader,Georgia,serif;font-size:30px;color:#1E1C19}html.dark .audo .ai.a{background:#24272D;color:#ECE6DA}
+.audo b{display:block;font-size:17px;font-weight:600;margin-bottom:3px}
+.audo span{display:block;font-size:14px;line-height:1.4;color:#6B655B}html.dark .audo span{color:#9C968A}
+.aud small{color:#6B655B;font-size:13px;margin-top:6px}html.dark .aud small{color:#9C968A}
+</style>
+<div class="aud" id="aud" role="dialog" aria-modal="true" aria-labelledby="audTitle">
+  <h1 id="audTitle">Who's reading?</h1>
+  <p>Selah looks and feels different for grown-ups and for children. Both read the same Bible.</p>
+  <button class="audo" data-aud="adult"><span class="ai a" aria-hidden="true">Aa</span><span><b>Grown-up</b><span>Calm and simple. Scripture first, reading plans, prayer and your daily rhythm.</span></span></button>
+  <button class="audo" data-aud="kids"><span class="ai k" aria-hidden="true"><img src="pax/pax.webp" alt=""></span><span><b>Kids and families</b><span>Pax the dove, games and quizzes, Noah's Ark animals and treasure chests.</span></span></button>
+  <small>You can change this any time in Your progress, under Appearance.</small>
+</div>
 <script src="config.js"></script>
 <script src="votd.js"></script>
 <script src="prayers.js"></script>
@@ -754,6 +941,41 @@ const ICON = {
 
 const $ = s => document.querySelector(s);
 const feed = $('#feed');
+/* ---------- who's reading: grown-up look vs the kids' version ---------- */
+const ADULT = window.AUD === 'adult';
+// a small olive branch in thin lines: stands in for Pax in the grown-up look
+const MARK = '<svg class="mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 41C17 33 25 23 39 8"/><path d="M15 35c-5 .5-8-1.5-9.5-5.5 4.5-.5 8 1.5 9.5 5.5z"/><path d="M15 35c.5-5 3-8 7-9.5.5 4.5-2 8-7 9.5z"/><path d="M22 27c-5 .5-8-1.5-9.5-5.5 4.5-.5 8 1.5 9.5 5.5z"/><path d="M22 27c.5-5 3-8 7-9.5.5 4.5-2 8-7 9.5z"/><path d="M30 18.5c-4.5 0-7.5-2-8.5-6 4.5 0 7.5 2 8.5 6z"/><path d="M30 18.5c1-4.5 3.5-7 7.5-8 0 4.5-3 7-7.5 8z"/></svg>';
+if (ADULT){
+  DOVE = MARK;
+  const NAV_ICONS = {
+    feed:['Read', '<path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/>'],
+    plans:['Plans', '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'],
+    saved:['Saved', '<path d="M6 4h12v16l-6-4-6 4z"/>'],
+    pray:['Pray', '<path d="M12 21V11M8 21c0-4 1-7 4-10 3 3 4 6 4 10"/><path d="M12 11c-2-2-2-5 0-8 2 3 2 6 0 8z"/>'],
+    learn:['Learn', '<path d="M3 9l9-5 9 5-9 5z"/><path d="M7 11.5V16c3 2 7 2 10 0v-4.5"/>']
+  };
+  document.querySelectorAll('.nav [data-tab]').forEach(b => {
+    const n = NAV_ICONS[b.dataset.tab]; if (!n) return;
+    b.querySelector('svg').outerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${n[1]}</svg>`;
+    [...b.childNodes].forEach(c => { if (c.nodeType === 3 && c.nodeValue.trim()) c.nodeValue = n[0] });
+  });
+  $('#statFire').setAttribute('aria-label', 'Days in a row, and your progress');
+  // points are part of the kids' game: hide "+10 XP" style labels wherever they appear
+  const XP_RX = /\s*[·•]?\s*\+\s?\d+(?:\.\d+)?\s*(?:bonus\s*)?XP\b/g;
+  const WORDS = [[XP_RX, ''], [/ from Pax/g, ''], [/\(tap your XP number\)/g, '(open Your progress)'], [/Tap your XP number/g, 'Open Your progress'],
+    [/streak, XP, plans/g, 'progress, plans'], [/ · [\d.]+ XP this month/g, ''], [/ streak days/g, ' days read'], [/Streak reminder/g, 'Evening reminder'],
+    [/your streak/g, 'your rhythm'], [/ streak\b/g, ' rhythm']];
+  const fix = t => { let v = t.nodeValue, w = v; for (const [r, x] of WORDS) w = w.replace(r, x); if (w !== v) t.nodeValue = w };
+  const scrubXP = n => {
+    const SAFE = '.verse,.sheet.reading .body,.resist,.pverse';
+    if (n.nodeType === 3){ if (!n.parentElement?.closest(SAFE)) fix(n); return }
+    if (n.nodeType !== 1 || n.closest?.(SAFE)) return;   // never touch Bible text
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t;
+    while ((t = w.nextNode())) fix(t);
+  };
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(scrubXP))).observe(document.body, { childList:true, subtree:true });
+}
+const adultMsg = m => m.replace(/\s*[·,]?\s*\+\s?\d+(?:\.\d+)?\s*(?:bonus\s*)?XP\b/gi, '').replace(/(\d+)-day streak/g, '$1 days in a row').trim();
 const store = {
   get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d } catch { return d } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} if (k !== 'selah.verPick' && window.badgeSoon) badgeSoon(); if (window.syncDirty) syncDirty(k) }
@@ -788,7 +1010,7 @@ function streak(){
 }
 function paintStats(){
   const s = streak(), t = prog.days[today()] || 0, pct = Math.min(1, t / DAILY_GOAL);
-  $('#streakN').textContent = s; $('#statFire').classList.toggle('cold', !goalMet(today()));
+  $('#streakN').textContent = ADULT ? `${s} day${s === 1 ? '' : 's'}` : s; $('#statFire').classList.toggle('cold', !goalMet(today()));
   const sh = prog.shields || 0, se = $('#shieldN'); se.hidden = !sh; se.innerHTML = sh ? SHIELD_SVG + (sh > 1 ? '<i>' + sh + '</i>' : '') : '';
   $('#xpN').textContent = fmtXP(prog.total);
   $('#goalArc').style.strokeDashoffset = (94.25 * (1 - pct)).toFixed(2);
@@ -808,11 +1030,12 @@ function addXP(n){
     prog.total += GOAL_BONUS; prog.days[d] += GOAL_BONUS; life('xp', GOAL_BONUS); store.set('selah.xp', prog); paintStats();   // daily goal bonus
     if (prog.stolen && prog.stolen.day === d) return winBack();
     if (streakMilestone()) return;
-    toast(`Daily goal reached! +${GOAL_BONUS} bonus XP · ${streak()}-day streak`);
+    toast(ADULT ? `Today's reading is done · ${streak()} days in a row` : `Daily goal reached! +${GOAL_BONUS} bonus XP · ${streak()}-day streak`);
   }
 }
 /* ---------- streak milestones: a free Shield of Faith at 7, 30, 100 and 365 days ---------- */
 function streakMilestone(){
+  if (ADULT) return graceMilestone();
   const s = streak(); if (!MILESTONES.includes(s)) return false;
   prog.ms = prog.ms || {}; if (prog.ms[s] === today()) return false;
   prog.ms[s] = today();
@@ -827,14 +1050,32 @@ function streakMilestone(){
   confetti(); $('#celebrate').classList.add('show');
   return true;
 }
+function graceMilestone(){
+  const s = streak(); if (!s || (s % 7 && !MILESTONES.includes(s))) return false;
+  prog.ms = prog.ms || {}; if (prog.ms[s] === today()) return false;
+  prog.ms[s] = today();
+  const full = (prog.shields || 0) >= SHIELD_MAX;
+  if (!full) prog.shields = (prog.shields || 0) + 1;
+  store.set('selah.xp', prog); paintStats();
+  if (!MILESTONES.includes(s) || s === 7){ toast(full ? `${s} days in a row. Your grace days are full.` : `${s} days in a row. You earned a grace day.`); return true }
+  $('#celDove').innerHTML = MARK;
+  $('#celTitle').textContent = `${s} days`;
+  $('#celMsg').textContent = `You have read every day for ${s} days.` + (full ? '' : ' A grace day has been added, to cover a day you miss.');
+  $('#celTiles').innerHTML = adultTiles([['Days in a row', s], ['Grace days', (prog.shields || 0) + ' of ' + SHIELD_MAX], ['Days read', Object.keys(prog.days).filter(goalMet).length]]);
+  $('#celebrate').classList.add('show');
+  return true;
+}
+const adultTiles = t => t.map(([l, v]) => `<div class="tile"><b>${esc(l)}</b><span>${esc(v)}</span></div>`).join('');
 /* ---------- the devil: steals your streak and XP when you skip days ---------- */
 function lastActive(){ return Object.keys(prog.days).filter(d => d < today() && goalMet(d)).sort().pop() }
 function checkDevil(){
-  if (location.hash === '#devil') return showDevil({ streak:7, xp:20, missed:2, demo:true });
+  if (location.hash === '#devil') return ADULT ? showWelcomeBack({ lost:7, demo:true }) : showDevil({ streak:7, xp:20, missed:2, demo:true });
+  if (location.hash === '#grace' && ADULT) return showGrace({ streak:7, used:1, left:1, demo:true });
   if (location.hash === '#shield') return showBlocked({ streak:7, used:1, left:1, demo:true });
   if (prog.stolen && prog.stolen.day !== today()) { prog.stolen = null; store.set('selah.xp', prog) }   // not won back in time
   const la = lastActive(); if (!la || goalMet(today()) || prog.devilDay === today()) return;
   const missed = dayDiff(la, today()) - 1; if (missed < 1) return;
+  if (ADULT) return adultMissed(la, missed);
   if ((prog.shields || 0) >= missed){                       // enough shields: the devil is blocked, the streak survives
     const dates = Array.from({ length:missed }, (_, i) => addDays(la, i + 1));
     prog.shields -= missed; prog.shielded = [...(prog.shielded || []), ...dates].slice(-120); prog.devilDay = today(); life('blocked');
@@ -847,6 +1088,35 @@ function checkDevil(){
   prog.repair = lost ? { day:today(), streak:lost, dates:Array.from({ length:missed }, (_, i) => addDays(la, i + 1)) } : null;
   store.set('selah.xp', prog); paintStats();
   showDevil({ streak:lost, xp:take, missed });
+}
+function adultMissed(la, missed){
+  prog.devilDay = today();
+  if ((prog.shields || 0) >= missed){
+    const dates = Array.from({ length:missed }, (_, i) => addDays(la, i + 1));
+    prog.shields -= missed; prog.shielded = [...(prog.shielded || []), ...dates].slice(-120); life('blocked');
+    store.set('selah.xp', prog); paintStats();
+    return showGrace({ streak:streak(), used:missed, left:prog.shields });
+  }
+  let lost = 0, d = la; while (goalMet(d)){ lost++; d = addDays(d, -1) }
+  store.set('selah.xp', prog); paintStats();
+  if (lost >= 2) showWelcomeBack({ lost });
+}
+function calmScreen(title, msg, tiles, verse, ref, go){
+  $('#devil').classList.remove('blocked'); $('#devRepair').hidden = true; $('#devLoot').innerHTML = '';
+  $('#devImp').innerHTML = MARK;
+  $('#devTitle').textContent = title; $('#devMsg').textContent = msg;
+  $('#devTiles').innerHTML = adultTiles(tiles);
+  $('#devVerse').textContent = verse; $('#devRef').textContent = ref;   // straight from the Bible text
+  $('#devGo').textContent = go;
+  $('#devil').classList.add('show'); $('#devGo').focus();
+}
+function showGrace(o){
+  calmScreen('A grace day covered you', `You missed ${o.used} day${o.used === 1 ? '' : 's'}, and a grace day kept your rhythm going.`,
+    [['Days in a row', o.streak], ['Grace used', o.used], ['Grace left', o.left]], kjvText([24, 2, 21]), 'Lamentations 3:22 · KJV', 'Continue');
+}
+function showWelcomeBack(o){
+  calmScreen('Welcome back', `Your ${o.lost}-day rhythm has ended. That's all right: today is a new day 1.`,
+    [['Last run', o.lost + ' days'], ['Best', bestStreak() + ' days'], ['Days read', Object.keys(prog.days).filter(goalMet).length]], kjvText([24, 2, 22]), 'Lamentations 3:23 · KJV', 'Start reading');
 }
 function showDevil(o){
   $('#devil').classList.remove('blocked'); $('#devGo').textContent = 'Resist him — win it back';
@@ -904,10 +1174,11 @@ $('#devGo').onclick = () => {
   const blocked = $('#devil').classList.contains('blocked');
   $('#devil').classList.remove('show');
   if (/^#(devil|shield)$/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
-  tab('feed'); toast(blocked ? 'Keep it going today!' : `Earn ${DAILY_GOAL} XP today to win it back`);
+  tab('feed'); if (!ADULT) toast(blocked ? 'Keep it going today!' : `Earn ${DAILY_GOAL} XP today to win it back`);
 };
 function winBack(){
   const xp = prog.stolen.xp; prog.total += xp; prog.stolen = null; store.set('selah.xp', prog); paintStats();
+  if (ADULT) return toast(`Today's reading is done · ${streak()} days in a row`);
   $('#celDove').innerHTML = `<div style="position:relative">${DOVE}<div class="devrun">${DEVIL_RUNS}</div></div>`;   // Pax stays, the devil runs off
   $('#celTitle').textContent = 'The devil fled!';
   $('#celMsg').textContent = `You resisted and reached today's goal. Your ${xp} XP is back where it belongs.`;
@@ -915,7 +1186,7 @@ function winBack(){
     .map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('');
   confetti(); $('#celebrate').classList.add('show');
 }
-$('#statFire').onclick = () => toast(`${streak()}-day streak. Reach ${DAILY_GOAL} XP a day to keep it.`);
+$('#statFire').onclick = () => ADULT ? openProgress() : toast(`${streak()}-day streak. Reach ${DAILY_GOAL} XP a day to keep it.`);
 $('#statXp').onclick = () => openProgress();
 $('#goalRing').onclick = showGoal;
 
@@ -1127,13 +1398,20 @@ async function fill(el, st, like, tries = 0){
 // shown once a day when scrolling XP is used up: tells the reader exactly how to finish the goal
 function goalNudge(after){
   const left = DAILY_GOAL - (prog.days[today()] || 0);
-  if (left <= 0) return toast('Scrolling XP done for today. Your goal is already reached!');
-  toast(`Verses now give ½ XP each. ${Math.ceil(left - 1e-9)} XP to go!`);
+  if (left <= 0) return ADULT ? null : toast('Scrolling XP done for today. Your goal is already reached!');
+  if (!ADULT) toast(`Verses now give ½ XP each. ${Math.ceil(left - 1e-9)} XP to go!`);
   const plan = Object.keys(plans).map(id => ({ id, s:stats(id) })).find(x => !isDone(x.id, x.s.dayNum) && x.s.count < x.s.len);
   const st = after._st || {};
   const el = document.createElement('section');
   el.className = 'card nudge'; el.style.setProperty('--c1', '#5DBB2E'); el.style.setProperty('--c2', '#3F8F18');
-  el.innerHTML = `<div class="vcard" style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 6px">${DOVE}</div>
+  el.innerHTML = ADULT ? `<div class="vcard"><div class="vtag"><span>Today's reading · ${Math.min(99, Math.round((prog.days[today()] || 0) / DAILY_GOAL * 100))}%</span></div>
+    <h2 style="font-family:var(--serif);font-size:30px;line-height:1.2">Go a little deeper</h2>
+    <p style="color:var(--muted);margin:10px 0 22px;font-size:16px;line-height:1.5">You've read a good number of verses today. A whole chapter is the best way to finish today's reading.</p>
+    <div style="display:grid;gap:10px">
+      ${plan ? `<button class="btn wide" data-n="plan">Read ${esc(bookName(plan.s.def.b))} ${plan.s.def.from + plan.s.dayNum - 1}</button>` : ''}
+      ${st.r ? `<button class="btn ${plan ? 'white' : ''} wide" data-n="chap">Read ${esc(bookName(st.r[0]))} ${st.r[1] + 1}</button>` : ''}
+      <button class="btn white wide" data-n="learn">Practise a memory verse</button>
+    </div></div>` : `<div class="vcard" style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 6px">${DOVE}</div>
     <h2 style="font-size:24px;font-weight:900;line-height:1.2">${Math.ceil(left - 1e-9)} XP to keep your streak!</h2>
     <p style="color:var(--muted);margin:8px 0 18px;font-size:16px">From now on each verse gives ½ XP (then ¼, and so on). The quickest way to finish your goal:</p>
     <div style="display:grid;gap:12px">
@@ -1304,6 +1582,7 @@ function loadDove(){
   return doveImg = paxImage(o ? o.id : '');
 }
 async function drawShare(st, fmt, c1, c2){
+  if (ADULT) return drawShareCalm(st, fmt, c1);
   const W = 1080, H = fmt === 'story' ? 1920 : 1350, F = '"Nunito",ui-rounded,system-ui,sans-serif';
   try { await Promise.all([document.fonts.load(`900 60px Nunito`), document.fonts.load(`800 40px Nunito`)]) } catch {}
   const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
@@ -1333,8 +1612,35 @@ async function drawShare(st, fmt, c1, c2){
   ctx.font = `800 30px ${F}`; ctx.fillStyle = '#ffffffd9'; ctx.fillText('Scroll the Word', fx + dw + 24, fy + 114);
   return cv;
 }
+// grown-up share image: paper, evening or olive, serif verse, no mascot
+async function drawShareCalm(st, fmt, bg){
+  const W = 1080, H = fmt === 'story' ? 1920 : 1350, S = 'Newsreader,Georgia,serif', I = 'Inter,system-ui,sans-serif';
+  try { await Promise.all([document.fonts.load('400 60px Newsreader'), document.fonts.load('italic 400 40px Newsreader'), document.fonts.load('500 30px Inter')]) } catch {}
+  const dark = bg === '#121417', olive = bg === '#4F5D2F';
+  const ink = dark ? '#ECE6DA' : olive ? '#F5F1E8' : '#1E1C19', muted = dark ? '#9C968A' : olive ? '#D9D6C4' : '#6B655B', acc = dark ? '#C9A45C' : olive ? '#E8DFB8' : '#4F5D2F';
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const ctx = cv.getContext('2d');
+  ctx.fillStyle = bg || '#F5F1E8'; ctx.fillRect(0, 0, W, H);
+  const pad = 120, tw = W - pad * 2, maxH = H - (fmt === 'story' ? 820 : 560);
+  let size = fmt === 'story' ? 84 : 70, lines, lh;
+  for (; size >= 30; size -= 2){ ctx.font = `400 ${size}px ${S}`; lh = size * 1.34; lines = wrapLines(ctx, st.text, tw); if (lines.length * lh <= maxH) break }
+  const blockH = 60 + lines.length * lh + 70 + 44;
+  let y = Math.max(pad, (H - blockH) / 2 - 20);
+  ctx.textBaseline = 'alphabetic';
+  ctx.font = `500 28px ${I}`; ctx.fillStyle = muted; ctx.fillText('S E L A H', pad, y + 28);
+  y += 60 + size * .95;
+  ctx.font = `400 ${size}px ${S}`; ctx.fillStyle = ink;
+  for (const l of lines){ ctx.fillText(l, pad, y); y += lh }
+  y += 70 - lh + size * .2;
+  ctx.fillStyle = acc; ctx.fillRect(pad, y - 14, 64, 3);
+  ctx.font = `italic 400 44px ${S}`; ctx.fillStyle = ink; ctx.fillText(st.ref, pad + 88, y);
+  const rw = ctx.measureText(st.ref).width; ctx.font = `500 26px ${I}`; ctx.fillStyle = muted; ctx.fillText(st.ver.abbr, pad + 88 + rw + 18, y);
+  return cv;
+}
 const SHARE_COLS = [['#4AA8FF','#1F78D6'],['#8E7CFF','#6450DB'],['#3CCB9A','#1E9C72'],['#FF8A7A','#DB5E4D'],['#FFA24D','#D9771F'],['#2B3445','#121822']];
 async function openShare(st){
+  if (ADULT && SHARE_COLS[0][0] !== '#F5F1E8') SHARE_COLS.splice(0, SHARE_COLS.length, ['#F5F1E8', '#F5F1E8'], ['#121417', '#121417'], ['#4F5D2F', '#4F5D2F']);
+  if (ADULT) st = { ...st, c1:null };
+  if (ADULT && !(shareImg.col < SHARE_COLS.length)) shareImg.col = 0;
   const start = st.c1 ? SHARE_COLS.findIndex(c => c[0] === st.c1) : -1;
   if (start >= 0) shareImg.col = start; else if (st.c1){ SHARE_COLS.push([st.c1, st.c2]); shareImg.col = SHARE_COLS.length - 1 }
   openSheet('Share verse', `<div class="seg" style="margin:0 auto 12px;width:max-content" role="group" aria-label="Size"><button data-fmt="post">Post</button><button data-fmt="story">Story</button></div>
@@ -1381,6 +1687,7 @@ const wrap = $('#sheetWrap');
 function openSheet(title, html, opts = {}){
   stopListen(); closeHlBar();
   $('#sheetTitle').textContent = title; $('#sheetBody').innerHTML = html;
+  document.querySelector('.sheet').classList.toggle('reading', !!opts.reading);
   $('#sheetPrev').hidden = $('#sheetNext').hidden = !opts.nav;
   $('#sheetFoot').hidden = !opts.foot; $('#sheetFoot').innerHTML = opts.foot || '';
   wrap.classList.add('open'); $('#sheetBody').scrollTop = 0;
@@ -1424,6 +1731,12 @@ function creditChapter(b, c, isPlan){
   addXP(XP_CHAPTER); return XP_CHAPTER;
 }
 function showGoal(){
+  if (ADULT){
+    const pc = Math.min(100, Math.round((prog.days[today()] || 0) / DAILY_GOAL * 100));
+    return openSheet("Today's reading", `<div class="note" style="font-size:16px;color:var(--ink)"><b>${pc}% of today's reading.</b> Each day you finish it adds a day to your rhythm.</div>
+      <p>Every verse you read counts. Reading a chapter to the end does half of a day's reading on its own, and practising a memory verse helps too.</p>
+      <p>Miss a day and a grace day covers it, if you have one. You earn a grace day for every 7 days in a row, and can hold ${SHIELD_MAX}.</p>`);
+  }
   const t = prog.days[today()] || 0, vx = prog.vx && prog.vx.day === today() ? prog.vx.n : 0, nextXp = verseValue(vx);
   openSheet('Daily goal', `<div class="note" style="font-size:16px;color:var(--ink)"><b>${fmtXP(t)} of ${DAILY_GOAL} XP today.</b> Reach ${DAILY_GOAL} XP to keep your streak, or the devil comes for it.</div>
     <p>Verses you actually read: the first ${VERSE_CAP} give 1 XP each, the next ${VERSE_CAP * 2} give ½, the next ${VERSE_CAP * 4} give ¼, and so on. Reaching your goal adds a +${GOAL_BONUS} XP bonus. You've read ${vx} today, so the next one gives ${cardXP(nextXp)} XP.</p>
@@ -1441,7 +1754,7 @@ async function openChapter(b, c, o = {}){
   else if (o.plan || (!creditedToday && freeLeft)) btn = '<button class="btn green" id="markBtn" disabled style="opacity:.55">Keep reading…</button>';
   else if (creditedToday) btn = '<span style="color:var(--green);font-weight:900">Read today ✓</span>';
   const yvLink = `<a class="btn white small" href="${bibleUrl([b, c], vid)}" target="_blank" rel="noopener">YouVersion ↗</a>`;
-  openSheet(`${bookName(b)} ${c+1}`, '<div class="empty">Loading…</div>', { nav:!o.plan, foot:`<span style="color:var(--muted);font-size:13px;font-weight:900">${esc(vmeta.abbr || '')}</span>${yvLink}${btn}` });
+  openSheet(`${bookName(b)} ${c+1}`, '<div class="empty">Loading…</div>', { reading:true, nav:!o.plan, foot:`<span style="color:var(--muted);font-size:13px;font-weight:900">${esc(vmeta.abbr || '')}</span>${yvLink}${btn}` });
   $('#sheetPrev').disabled = b === 0 && c === 0;
   $('#sheetNext').disabled = b === 65 && c === KJV[65][1].length - 1;
   const mb = $('#markBtn');
@@ -2002,6 +2315,13 @@ function startPlan(id){
 }
 function celebrate(id, day, got = XP_CHAPTER){
   const s = stats(id), all = s.count === s.len;
+  if (ADULT){
+    $('#celDove').innerHTML = MARK;
+    $('#celTitle').textContent = all ? 'Plan complete' : 'Chapter read';
+    $('#celMsg').textContent = all ? `You finished ${s.def.title}.` : `${bookName(s.def.b)} ${s.def.from + day - 1} is done.`;
+    $('#celTiles').innerHTML = adultTiles([['Plan', `${s.count} of ${s.len}`], ['Today', Math.min(100, Math.round((prog.days[today()] || 0) / DAILY_GOAL * 100)) + '%'], ['In a row', streak() + ' days']]);
+    $('#celebrate').classList.add('show'); $('#celGo').focus(); return;
+  }
   $('#celDove').innerHTML = DOVE;
   $('#celTitle').textContent = all ? 'Plan complete!' : 'Chapter complete!';
   $('#celMsg').textContent = all ? `You finished ${s.def.title}. What a journey!` : `${bookName(s.def.b)} ${s.def.from + day - 1} is done. Keep walking with the Word.`;
@@ -3297,10 +3617,11 @@ function checkBadges(){
   for (const b of BADGES){ const [cur, need] = b[5](s); if (!had[b[0]] && cur >= need){ had[b[0]] = today(); fresh.push(b) } }
   if (!fresh.length && !first) return;
   prog.badges = had; window.badgeSoon = null; store.set('selah.xp', prog); window.badgeSoon = badgeSoon;
-  if (first){ if (fresh.length) toast(`You've already earned ${fresh.length} badge${fresh.length === 1 ? '' : 's'}! Tap your XP to see them`); return }
+  if (first){ if (fresh.length && !ADULT) toast(`You've already earned ${fresh.length} badge${fresh.length === 1 ? '' : 's'}! Tap your XP to see them`); return }
   badgeQ.push(...fresh); showNextBadge();
 }
 function showNextBadge(){
+  if (ADULT){ badgeQ = []; return }                         // badges are part of the kids' game
   if (badgeBusy || !badgeQ.length) return;
   if ($('#celebrate').classList.contains('show') || $('#devil').classList.contains('show') || $('#quiz').classList.contains('show') || $('#sheetWrap').classList.contains('open') || $('#splash') || $('#reward').classList.contains('show') || $('#wrapped').classList.contains('show')) return setTimeout(showNextBadge, 800);
   badgeBusy = true;
@@ -3329,7 +3650,7 @@ function bindBadgeGrid(){
 }
 
 /* ---------- Your progress + backup / restore ---------- */
-const BACKUP_KEYS = ['selah.theme', 'selah.fast', 'selah.praise', 'selah.hl', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans', 'selah.ark', 'selah.pax'];
+const BACKUP_KEYS = ['selah.theme', 'selah.fast', 'selah.praise', 'selah.hl', 'selah.people', 'selah.xp', 'selah.plans', 'selah.saved', 'selah.mem', 'selah.books', 'selah.myprayers', 'selah.prayed', 'selah.verPick', 'selah.openPlans', 'selah.ark', 'selah.pax', 'selah.aud'];
 // streak calendar: orange = goal reached, blue = saved by a Shield of Faith, pale = read but goal not reached
 let calOffset = 0;
 function calendarHTML(){
@@ -3350,7 +3671,7 @@ function calendarHTML(){
   const title = first.toLocaleDateString(undefined, { month:'long', year:'numeric' });
   return `<div class="cal"><div class="chd"><button id="calPrev" aria-label="Previous month" ${canBack ? '' : 'disabled'}>‹</button><b>${esc(title)}</b><button id="calNext" aria-label="Next month" ${calOffset >= 0 ? 'disabled' : ''}>›</button></div>
     <div class="grid">${cells}</div>
-    <div class="key"><span><i style="background:#FF9F1A"></i>Goal reached</span><span><i style="background:var(--blue)"></i>Shield used</span><span><i style="background:var(--warm);box-shadow:0 0 0 1px #E07B00 inset"></i>Read a little</span></div>
+    <div class="key"><span><i style="background:#FF9F1A"></i>Goal reached</span><span><i style="background:var(--blue)"></i>${ADULT ? 'Grace day' : 'Shield used'}</span><span><i style="background:var(--warm);box-shadow:0 0 0 1px #E07B00 inset"></i>Read a little</span></div>
     <p class="rnote" style="text-align:center;margin:8px 0 0">${n} streak day${n === 1 ? '' : 's'} · ${fmtXP(xp)} XP this month</p></div>`;
 }
 function bindCalendar(){
@@ -3367,21 +3688,25 @@ function bestStreak(){
 function openProgress(){
   badgeQ = []; const bp = $('#bdPop'); if (bp.classList.contains('show')){ clearTimeout(bp._t); bp.classList.remove('show'); badgeBusy = false }   // the grid shows them already
   const daysRead = Object.keys(prog.days).filter(goalMet).length;
-  const tiles = [['XP', fmtXP(prog.total), 'var(--blue)'], ['Streak', streak() + 'd', '#FF9F1A'], ['Best', bestStreak() + 'd', 'var(--gold)'],
+  const tiles = ADULT ? [['In a row', streak() + ' days'], ['Best', bestStreak() + ' days'], ['Days read', daysRead], ['Grace days', (prog.shields || 0) + ' of ' + SHIELD_MAX],
+    ['Mastered', mem.filter(m => m.level >= 5).length + ' of ' + mem.length], ['Answered', myPrayers.filter(p => p.answered).length]] : [['XP', fmtXP(prog.total), 'var(--blue)'], ['Streak', streak() + 'd', '#FF9F1A'], ['Best', bestStreak() + 'd', 'var(--gold)'],
     ['Goal days', daysRead, 'var(--green)'], ['Mastered', mem.filter(m => m.level >= 5).length + '/' + mem.length, '#8E7CFF'], ['Answered', myPrayers.filter(p => p.answered).length, '#E85DA0']];
   openSheet('Your progress', `<div class="tiles" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 18px">${tiles.map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('')}</div>
     ${wrappedRow()}${arkRow()}${paxRow()}${actRow()}${fbRow()}
-    ${repairOpen() ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
+    ${repairOpen() && !ADULT ? `<div class="shop" style="border-color:#FFB3BD;background:var(--badbg);box-shadow:0 4px 0 #FFB3BD;margin-bottom:12px"><div class="tx"><div class="t">The devil took your ${prog.repair.streak}-day streak</div><div class="d">You can buy it back today only.</div></div></div><button class="btn white wide" id="pRepair" style="margin-bottom:16px"></button>` : ''}
     <div class="dcslot" style="margin-bottom:18px"></div>
     <div id="calBox"></div>
-    <div class="shop"><div class="shico">${SHIELD_SVG}</div><div class="tx"><div class="t">Shield of Faith</div>
+    ${ADULT ? `<div class="shop"><div class="shico" style="width:40px;color:var(--blue)">${MARK}</div><div class="tx"><div class="t">Grace days</div>
+      <div class="d">A grace day covers a day you miss, so your rhythm keeps going. You have <b id="shCount">${prog.shields || 0}</b> of ${SHIELD_MAX}. You earn one for every 7 days in a row.</div></div>
+      <button class="btn small" id="shBuy" hidden></button></div>` : `<div class="shop"><div class="shico">${SHIELD_SVG}</div><div class="tx"><div class="t">Shield of Faith</div>
       <div class="d">Blocks the devil for one missed day, so your streak survives. You have <b id="shCount">${prog.shields || 0}</b> of ${SHIELD_MAX}. Free at 7, 30, 100 and 365-day streaks.</div></div>
-      <button class="btn small" id="shBuy">${SHIELD_COST} XP</button></div>
-    ${badgeGrid()}
+      <button class="btn small" id="shBuy">${SHIELD_COST} XP</button></div>`}
+    ${ADULT ? '' : badgeGrid()}
     <h4 class="pv" style="margin-top:22px">Friends and sync</h4>
     <div id="acctBox"></div>
     <div id="lgBox"></div>
     <h4 class="pv" style="margin-top:6px">Appearance</h4>
+    <div class="seg" id="audSeg" role="group" aria-label="Who's reading" style="margin-bottom:10px"><button data-a="adult">Grown-up</button><button data-a="kids">Kids</button></div>
     <div class="seg" id="themeSeg" role="group" aria-label="Appearance" style="margin-bottom:18px"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Night</button></div>
     <h4 class="pv" style="margin-top:22px">Back up your progress</h4>
     <p class="rnote" style="margin:0 0 10px">Get a code that brings your streak, XP, plans, saved verses, Learn verses and prayer list back on a new phone or after reinstalling.</p>
@@ -3391,7 +3716,7 @@ function openProgress(){
     <p class="rnote" id="bkMsg"></p>
     <p class="rnote" style="text-align:center;margin-top:22px"><a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a><br><span id="appVer"></span></p>`);
   const sb = $('#shBuy'), canBuy = () => (prog.shields || 0) < SHIELD_MAX && prog.total >= SHIELD_COST;
-  const paintShop = () => { $('#shCount').textContent = prog.shields || 0; sb.disabled = !canBuy(); sb.style.opacity = canBuy() ? '' : '.5';
+  const paintShop = () => { if (ADULT) return; $('#shCount').textContent = prog.shields || 0; sb.disabled = !canBuy(); sb.style.opacity = canBuy() ? '' : '.5';
     sb.textContent = (prog.shields || 0) >= SHIELD_MAX ? 'Full' : SHIELD_COST + ' XP' };
   paintShop();
   sb.onclick = () => {
@@ -3411,6 +3736,10 @@ function openProgress(){
   const paintTh = () => $('#themeSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.th === store.get('selah.theme', 'auto')));
   $('#themeSeg').querySelectorAll('button').forEach(b => b.onclick = () => { store.set('selah.theme', b.dataset.th); applyTheme(); paintTh() });
   paintTh();
+  $('#audSeg').querySelectorAll('button').forEach(b => {
+    b.classList.toggle('on', b.dataset.a === (ADULT ? 'adult' : 'kids'));
+    b.onclick = () => { if (b.dataset.a === (ADULT ? 'adult' : 'kids')) return; store.set('selah.aud', b.dataset.a); location.reload() };
+  });
 }
 /* ---------- Send feedback: opens WhatsApp or email with the message and phone details filled in. Nothing goes through our server. ---------- */
 const FB_WA = String(CFG.feedbackWhatsApp || '').replace(/\D/g, ''), FB_MAIL = String(CFG.feedbackEmail || CFG.privacyEmail || '').trim();
@@ -3643,6 +3972,7 @@ function arkGoal(){
 let rewardTimer = 0;
 const screenFree = () => !$('#splash') && document.visibilityState === 'visible' && !['#celebrate', '#devil', '#lesson', '#bdPop', '#reward', '#wrapped'].some(s => $(s) && $(s).classList.contains('show')) && !wrap.classList.contains('open');
 function scheduleReward(){
+  if (ADULT) return;                                        // animals and chests wait for the kids' version
   if (rewardTimer || !ark || (!ark.arrive && !ark.chest)) return;
   const tick = () => { if (!ark.arrive && !ark.chest){ rewardTimer = 0; return } if (screenFree()){ rewardTimer = 0; showReward() } else rewardTimer = setTimeout(tick, 1500) };
   rewardTimer = setTimeout(tick, 900);
@@ -3805,7 +4135,7 @@ async function paxImage(id){
   if (s && id !== 'armour' && (s[0] || s[1])){ const ov = await imgLoad('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 140 160" width="280" height="320">${s[0]}${s[1]}</svg>`)); if (ov) x.drawImage(ov, 0, 0) }
   return c;
 }
-function applyOutfit(){ DOVE = dressed(pax.wear); doveImg = null }
+function applyOutfit(){ DOVE = ADULT ? MARK : dressed(pax.wear); doveImg = null }
 function paxRow(){
   const o = OUTFITS.find(x => x.id === pax.wear && hasOutfit(x));
   return `<button class="offer prow" id="openPax"><div class="ico" style="background:#EAF3FF;padding:4px">${DOVE}</div><div class="tx"><div class="t">Dress up Pax</div>
@@ -3912,7 +4242,7 @@ function funBoot(){
   $('#wrX').onclick = e => { e.stopPropagation(); $('#wrapped').classList.remove('show') };
   $('#wrapped').addEventListener('click', wrappedTap);
   const y = wrappedYear();
-  if (y && Object.keys(prog.days).filter(goalMet).length >= 3 && store.get('selah.wrappedSeen', 0) !== y){ store.set('selah.wrappedSeen', y); setTimeout(() => toast(`Your Selah Wrapped ${y} is ready! Tap your XP number to see it.`), 4000) }
+  if (y && Object.keys(prog.days).filter(goalMet).length >= 3 && store.get('selah.wrappedSeen', 0) !== y){ store.set('selah.wrappedSeen', y); setTimeout(() => toast(ADULT ? `Your ${y} in review is ready. Find it in Your progress.` : `Your Selah Wrapped ${y} is ready! Tap your XP number to see it.`), 4000) }
   if (location.hash === '#wrapped'){ history.replaceState(null, '', location.pathname + location.search); setTimeout(openWrapped, 600) }
 }
 
@@ -4139,7 +4469,7 @@ document.querySelectorAll('.chips [data-mode]').forEach(btn => btn.onclick = () 
 $('#topicChip').onclick = () => topicOf(mode) ? setMode('all') : openTopics();
 
 let tt;
-function toast(msg){ const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), msg.length > 40 ? 3200 : 1800) }
+function toast(msg){ if (ADULT) msg = adultMsg(msg); const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), msg.length > 40 ? 3200 : 1800) }
 
 /* ---------- install (no app store) ---------- */
 let deferred;
@@ -4177,10 +4507,21 @@ paintStats();
 // ask the phone to keep Selah's data (streak, plans, saved verses) instead of clearing it when space runs low
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 const splashAt = Date.now();
+// first launch (and once after this update): grown-up or kids? Grown-up reloads into the calm look
+function askAudience(then){
+  const a = $('#aud'); a.classList.add('show');
+  a.querySelectorAll('[data-aud]').forEach(b => b.onclick = () => {
+    store.set('selah.aud', b.dataset.aud);
+    if (b.dataset.aud === 'adult') return location.reload();
+    window.AUD = 'kids'; a.classList.remove('show'); then();
+  });
+  a.querySelector('[data-aud]').focus();
+}
 function hideSplash(ok){
   setTimeout(() => {
     $('#splash').classList.add('gone');
-    setTimeout(() => { $('#splash').remove(); if (ok) checkDevil(); window.badgeSoon = badgeSoon; checkBadges(); syncBoot(); actBoot(); funBoot() }, 450);
+    const go = () => { if (ok) checkDevil(); window.badgeSoon = badgeSoon; checkBadges(); syncBoot(); actBoot(); funBoot() };
+    setTimeout(() => { $('#splash').remove(); window.AUD ? go() : askAudience(go) }, 450);
   }, Math.max(0, 1400 - (Date.now() - splashAt)));
 }
 addEventListener('hashchange', () => { if (/^#(devil|shield)$/.test(location.hash) && KJV) checkDevil() });
