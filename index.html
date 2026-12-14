@@ -894,6 +894,14 @@ html.adult :is(#qBody,#lBody) .lres h2{font-family:var(--serif);font-size:32px;f
 /* things that only make sense in the kids' version */
 html.adult #openArk,html.adult #openPax,html.adult .dcslot,html.adult #lgBox,html.adult .kidsonly{display:none!important}
 
+.grp{border:2px solid var(--line);border-radius:18px;margin-bottom:10px;background:var(--card);box-shadow:0 3px 0 var(--line);overflow:hidden}
+.grp summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;cursor:pointer}.grp summary::-webkit-details-marker{display:none}
+.grp .gn{flex:1;font-size:17px;font-weight:900}.grp .gc{font-size:13px;font-weight:800;color:var(--muted)}
+.grp .gch svg{width:20px;height:20px;color:var(--muted);transition:transform .2s}.grp[open] .gch svg{transform:rotate(180deg)}
+.grp .gb{padding:4px 12px 2px}.grp .gb .offer{box-shadow:none}
+html.adult .grp{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;margin:0}
+html.adult .grp summary{padding:12px 0;min-height:56px}html.adult .grp .gn{font-family:var(--serif);font-size:20px;font-weight:500!important}
+html.adult .grp .gb{padding:0 0 12px}
 /* ================= about you: chips ================= */
 .meq{margin:0 0 16px;width:100%;max-width:460px}.meq b{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
 .mechips{display:flex;flex-wrap:wrap;gap:8px}
@@ -951,21 +959,26 @@ const USFM = 'GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH ES
 const CARD_COLS = [['#4AA8FF','#1F78D6'],['#FFC23D','#D99400'],['#8E7CFF','#6450DB'],['#3CCB9A','#1E9C72'],['#FF8A7A','#DB5E4D'],['#4CC3DC','#2391AA'],['#9BD04F','#6FA22A'],['#FFA24D','#D9771F']];
 const UNIT_COLS = [['#5DBB2E','#3F8F18'],['#2E8BFF','#1B67C7'],['#8E7CFF','#6450DB'],['#FF9F1A','#D97A00'],['#E85DA0','#B83A78']];
 const FEATURED = [
-  { id:'prov31', title:'Proverbs 31-day challenge', book:'PRO', from:1, to:31, d:'One chapter of wisdom a day for a month.' },
-  { id:'john21', title:'John in 21 days', book:'JHN', from:1, to:21, d:'Walk through the Gospel of John.' },
-  { id:'psa30', title:'30 days in the Psalms', book:'PSA', from:1, to:30, d:'Psalms 1 to 30, one a day.' },
-  { id:'mark16', title:'Mark in 16 days', book:'MRK', from:1, to:16, d:'The shortest Gospel, fast-paced.' },
-  { id:'rom16', title:'Romans in 16 days', book:'ROM', from:1, to:16, d:'The letter to the Romans.' },
-  { id:'jas5', title:'James in 5 days', book:'JAS', from:1, to:5, d:'Faith that works, in one week.' },
-  { id:'gen50', title:'Genesis in 50 days', book:'GEN', from:1, to:50, d:'In the beginning, one chapter a day.' },
-  { id:'eph6', title:'Ephesians in 6 days', book:'EPH', from:1, to:6, d:'Grace, and how it shapes marriage and the home.', adult:true },
-  { id:'sng8', title:'Song of Solomon in 8 days', book:'SNG', from:1, to:8, d:'The Bible\'s love song, for couples.', adult:true },
-  { id:'ruth4', title:'Ruth in 4 days', book:'RUT', from:1, to:4, d:'Loyalty, loss and a God who provides.', adult:true },
-  { id:'phil4', title:'Philippians in 4 days', book:'PHP', from:1, to:4, d:'Joy and contentment in every season.', adult:true },
-  { id:'1pe5', title:'1 Peter in 5 days', book:'1PE', from:1, to:5, d:'Hope and endurance when life is hard.', adult:true },
-  { id:'1th5', title:'1 Thessalonians in 5 days', book:'1TH', from:1, to:5, d:'Hope for those who grieve.', adult:true },
-  { id:'asc15', title:'Songs of Ascents', book:'PSA', from:120, to:134, d:'Psalms 120 to 134, the pilgrims\' songs.', adult:true }
+  { id:'prov31', g:'wisdom', title:'Proverbs 31-day challenge', book:'PRO', from:1, to:31, d:'One chapter of wisdom a day for a month.' },
+  { id:'jas5', g:'wisdom', title:'James in 5 days', book:'JAS', from:1, to:5, d:'Faith that works, in one week.' },
+  { id:'john21', g:'jesus', title:'John in 21 days', book:'JHN', from:1, to:21, d:'Walk through the Gospel of John.' },
+  { id:'mark16', g:'jesus', title:'Mark in 16 days', book:'MRK', from:1, to:16, d:'The shortest Gospel, fast-paced.' },
+  { id:'psa30', g:'psalms', title:'30 days in the Psalms', book:'PSA', from:1, to:30, d:'Psalms 1 to 30, one a day.' },
+  { id:'asc15', g:'psalms', title:'Songs of Ascents', book:'PSA', from:120, to:134, d:'Psalms 120 to 134, the pilgrims\' songs.', adult:true },
+  { id:'gen50', g:'found', title:'Genesis in 50 days', book:'GEN', from:1, to:50, d:'In the beginning, one chapter a day.' },
+  { id:'rom16', g:'found', title:'Romans in 16 days', book:'ROM', from:1, to:16, d:'The letter to the Romans.' },
+  { id:'phil4', g:'hope', title:'Philippians in 4 days', book:'PHP', from:1, to:4, d:'Joy and contentment in every season.', adult:true },
+  { id:'ruth4', g:'hope', title:'Ruth in 4 days', book:'RUT', from:1, to:4, d:'Loyalty, loss and a God who provides.', adult:true },
+  { id:'1pe5', g:'hope', title:'1 Peter in 5 days', book:'1PE', from:1, to:5, d:'Hope and endurance when life is hard.', adult:true },
+  { id:'1th5', g:'hope', title:'1 Thessalonians in 5 days', book:'1TH', from:1, to:5, d:'Hope for those who grieve.', adult:true },
+  // love, dating and marriage: Selah (teens and adults) only. Topical plans list one chapter per day
+  { id:'dating7', g:'love', title:'Dating the Bible way', days:['GEN.24', 'RUT.2', 'RUT.3', 'SNG.2', '2CO.6', '1CO.13', 'PRO.31'], d:'Seven days on choosing well, purity and love that waits.', adult:true },
+  { id:'marriage10', g:'love', title:'Marriage God\'s way', days:['GEN.2', 'ECC.4', 'MAL.2', 'MAT.19', '1CO.13', 'EPH.5', 'COL.3', '1PE.3', 'PHP.2', 'PRO.31'], d:'Ten days on the covenant of marriage, love and serving each other.', adult:true },
+  { id:'sng8', g:'love', title:'Song of Solomon for couples', book:'SNG', from:1, to:8, d:'A reading plan for newlyweds and married couples, one chapter a day.', adult:true },
+  { id:'intimacy7', g:'love', title:'Sex as God intended', days:['GEN.2', 'PRO.5', 'SNG.4', '1CO.6', '1CO.7', '1TH.4', 'HEB.13'], d:'Seven days on God\'s good design for intimacy in marriage.', adult:true },
+  { id:'eph6', g:'love', title:'Ephesians in 6 days', book:'EPH', from:1, to:6, d:'Grace, and how it shapes marriage and the home.', adult:true }
 ];
+const PLAN_GROUPS = [['wisdom', 'Wisdom'], ['jesus', 'The life of Jesus'], ['psalms', 'Psalms and prayer'], ['love', 'Love, dating and marriage'], ['hope', 'Hope and comfort'], ['found', 'Foundations']];
 /* ---------- about you (grown-ups, optional): age group, life stage, children. Stays on this phone: not in backups or sync ---------- */
 const ME_AGE = [['u18', 'Under 18'], ['18', '18 to 29'], ['30', '30 to 49'], ['50', '50 to 64'], ['65', '65 or older']];
 const ME_LIFE = [['single', 'Single'], ['dating', 'Dating or engaged'], ['married', 'Married'], ['widowed', 'Widowed'], ['divorced', 'Divorced or separated']];
@@ -975,8 +988,9 @@ function suggestPlans(me){
   if (!me) return [];
   const ids = [], add = (...a) => a.forEach(x => !ids.includes(x) && ids.push(x));
   if (me.age === 'u18') add('prov31', 'john21', 'jas5');
-  if (me.life === 'married') add('eph6', 'sng8');
-  if (me.life === 'dating') add('eph6', 'ruth4');
+  if (me.life === 'married') add('marriage10', 'sng8', 'intimacy7');
+  if (me.life === 'dating') add('dating7', 'marriage10');
+  if (me.life === 'single' && me.age !== 'u18') add('dating7');
   if (me.life === 'widowed') add('ruth4', '1th5', 'asc15');
   if (me.life === 'divorced') add('1pe5', 'ruth4', 'phil4');
   if (me.life === 'single') add('phil4', 'ruth4');
@@ -1523,18 +1537,18 @@ function goalNudge(after){
     <h2 style="font-family:var(--serif);font-size:30px;line-height:1.2">Go a little deeper</h2>
     <p style="color:var(--muted);margin:10px 0 22px;font-size:16px;line-height:1.5">You've read a good number of verses today. A whole chapter is the best way to finish today's reading.</p>
     <div style="display:grid;gap:10px">
-      ${plan ? `<button class="btn wide" data-n="plan">Read ${esc(bookName(plan.s.def.b))} ${plan.s.def.from + plan.s.dayNum - 1}</button>` : ''}
+      ${plan ? `<button class="btn wide" data-n="plan">Read ${esc(planLabel(plan.s.def, plan.s.dayNum))}</button>` : ''}
       ${st.r ? `<button class="btn ${plan ? 'white' : ''} wide" data-n="chap">Read ${esc(bookName(st.r[0]))} ${st.r[1] + 1}</button>` : ''}
       <button class="btn white wide" data-n="learn">Practise a memory verse</button>
     </div></div>` : `<div class="vcard" style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 6px">${DOVE}</div>
     <h2 style="font-size:24px;font-weight:900;line-height:1.2">${Math.ceil(left - 1e-9)} XP to keep your streak!</h2>
     <p style="color:var(--muted);margin:8px 0 18px;font-size:16px">From now on each verse gives ½ XP (then ¼, and so on). The quickest way to finish your goal:</p>
     <div style="display:grid;gap:12px">
-      ${plan ? `<button class="btn green wide" data-n="plan">Read today: ${esc(bookName(plan.s.def.b))} ${plan.s.def.from + plan.s.dayNum - 1} · +10</button>` : ''}
+      ${plan ? `<button class="btn green wide" data-n="plan">Read today: ${esc(planLabel(plan.s.def, plan.s.dayNum))} · +10</button>` : ''}
       ${st.r ? `<button class="btn ${plan ? 'white' : 'green'} wide" data-n="chap">Read ${esc(bookName(st.r[0]))} ${st.r[1] + 1} · +10</button>` : ''}
       <button class="btn white wide" data-n="learn">Practise a verse · +5</button>
     </div><p style="color:var(--muted);margin-top:14px;font-size:13px">Or keep scrolling: verses still count, just at ½ XP.</p></div>`;
-  el.querySelector('[data-n=plan]')?.addEventListener('click', () => openChapter(plan.s.def.b, plan.s.def.from + plan.s.dayNum - 2, { plan:plan.id, day:plan.s.dayNum }));
+  el.querySelector('[data-n=plan]')?.addEventListener('click', () => openChapter(...planDay(plan.s.def, plan.s.dayNum), { plan:plan.id, day:plan.s.dayNum }));
   el.querySelector('[data-n=chap]')?.addEventListener('click', () => openChapter(st.r[0], st.r[1], { v:st.r[2], verId:st.ver.id }));
   el.querySelector('[data-n=learn]').addEventListener('click', () => tab('learn'));
   after.after(el);
@@ -2384,7 +2398,9 @@ async function diagnose(){
 
 /* ---------- plans ---------- */
 function planDef(id){
-  const f = FEATURED.find(p => p.id === id); if (f) return { ...f, b:USFM.indexOf(f.book) };
+  const f = FEATURED.find(p => p.id === id);
+  if (f && f.days) return { ...f, b:USFM.indexOf(f.days[0].split('.')[0]), list:f.days.map(r => { const [bk, c] = r.split('.'); return [USFM.indexOf(bk), +c - 1] }) };
+  if (f) return { ...f, b:USFM.indexOf(f.book) };
   const code = id.replace('book-', ''), b = USFM.indexOf(code);
   return { id, b, book:code, from:1, to:KJV[b][1].length, title:`${bookName(b)}: a chapter a day`, d:'' };
 }
@@ -2396,8 +2412,12 @@ function toggleDone(id, day){
   store.set('selah.plans', plans);
   renderPlans();
 }
+// day N of a plan -> [book, chapter (0-based)], and its name like "Ruth 2"
+const planDay = (def, day) => def.list ? def.list[day - 1] : [def.b, def.from + day - 2];
+const planLabel = (def, day) => { const [b, c] = planDay(def, day); return `${bookName(b)} ${c + 1}` };
+const planLen = def => def.list ? def.list.length : def.to - def.from + 1;
 function stats(id){
-  const def = planDef(id), p = plans[id], len = def.to - def.from + 1;
+  const def = planDef(id), p = plans[id], len = planLen(def);
   const dayNum = Math.min(len, Math.max(1, dayDiff(p.start, today()) + 1));
   let k = dayNum; if (!isDone(id, k)) k--; let run = 0; while (k >= 1 && isDone(id, k)){ run++; k-- }
   return { def, len, dayNum, run, count:p.done.length };
@@ -2408,17 +2428,17 @@ function renderPlans(){
   const active = Object.keys(plans);
   let msg = 'Pick a plan below and read one chapter a day. I\'ll keep you company!';
   const due = active.map(id => ({ id, s:stats(id) })).find(x => !isDone(x.id, x.s.dayNum) && x.s.count < x.s.len);
-  if (due) msg = `Today's reading is ready: ${bookName(due.s.def.b)} ${due.s.def.from + due.s.dayNum - 1}. Let's go!`;
+  if (due) msg = `Today's reading is ready: ${planLabel(due.s.def, due.s.dayNum)}. Let's go!`;
   else if (active.length) msg = 'You\'re all caught up today. See you tomorrow!';
   const html = [`<div class="hero"><div class="dove">${DOVE}</div><div class="bubble">${esc(msg)}</div></div>`];
   active.forEach((id, ui) => {
     const s = stats(id), [u, ud] = UNIT_COLS[ui % UNIT_COLS.length], all = s.count === s.len;
     const nodes = Array.from({ length:s.len }, (_, i) => {
-      const d = i + 1, ch = s.def.from + i, done = isDone(id, d), cur = d === s.dayNum && !done && !all, locked = d > s.dayNum, last = d === s.len;
+      const d = i + 1, [nb, nc] = planDay(s.def, d), ch = nc + 1, done = isDone(id, d), cur = d === s.dayNum && !done && !all, locked = d > s.dayNum, last = d === s.len;
       const cls = done ? 'done' : locked ? 'locked' : cur ? 'cur' : 'missed';
       const icon = last ? ICON.trophy : done ? ICON.check : locked ? ICON.lock : ICON.star;
-      return `<button class="node ${cls} ${last ? 'trophy' : ''}" style="left:${ZIG[i % 8]}px" data-plan="${esc(id)}" data-day="${d}" ${locked ? 'aria-disabled="true"' : ''} aria-label="Day ${d}: ${esc(bookName(s.def.b))} ${ch}">
-        ${cur ? '<span class="start">START</span>' : ''}${icon}<span class="n">${esc(USFM[s.def.b] === 'PSA' ? 'Ps' : '')}${ch}</span></button>`;
+      return `<button class="node ${cls} ${last ? 'trophy' : ''}" style="left:${ZIG[i % 8]}px" data-plan="${esc(id)}" data-day="${d}" ${locked ? 'aria-disabled="true"' : ''} aria-label="Day ${d}: ${esc(planLabel(s.def, d))}">
+        ${cur ? '<span class="start">START</span>' : ''}${icon}<span class="n">${esc(s.def.list ? bookName(nb).slice(0, 3) + ' ' : USFM[s.def.b] === 'PSA' ? 'Ps' : '')}${ch}</span></button>`;
     }).join('');
     const open = openPlans.has(id), doneToday = isDone(id, s.dayNum);
     html.push(`<section class="unit ${open ? 'open' : ''}" style="--u:${u};--ud:${ud}">
@@ -2427,7 +2447,7 @@ function renderPlans(){
         <span class="chev" aria-hidden="true">${ICON.chev}</span></div>
       <div class="pbar"><i style="width:${Math.max(4, s.count / s.len * 100).toFixed(1)}%"></i></div>
       <div class="urow">${all ? '<span class="ok">Plan complete! Every chapter read.</span>'
-        : `<button class="btn small ${doneToday ? 'white' : 'green'}" data-plan="${esc(id)}" data-day="${s.dayNum}" data-quick="1">${doneToday ? 'Read ✓ again' : 'Read today'}: ${esc(bookName(s.def.b))} ${s.def.from + s.dayNum - 1}</button>`}
+        : `<button class="btn small ${doneToday ? 'white' : 'green'}" data-plan="${esc(id)}" data-day="${s.dayNum}" data-quick="1">${doneToday ? 'Read ✓ again' : 'Read today'}: ${esc(planLabel(s.def, s.dayNum))}</button>`}
         <button class="leave2" data-leave="${esc(id)}">Leave</button></div>
       <div class="path" ${open ? '' : 'hidden'}>${nodes}</div></section>`);
   });
@@ -2437,13 +2457,20 @@ function renderPlans(){
   if (sug.length){
     html.push(`<h3 class="sec">Suggested for you</h3>`);
     sug.forEach(id => { const f = FEATURED.find(x => x.id === id);
-      html.push(`<div class="offer"><div class="ico">${f.to - f.from + 1}d</div><div class="tx"><div class="t">${esc(f.title)}</div><div class="d">${esc(f.d)}</div></div><button class="btn small" data-start="${f.id}">Start</button></div>`) });
+      html.push(`<div class="offer"><div class="ico">${planLen(planDef(f.id))}d</div><div class="tx"><div class="t">${esc(f.title)}</div><div class="d">${esc(f.d)}</div></div><button class="btn small" data-start="${f.id}">Start</button></div>`) });
   } else if (ADULT && !(me && me.skipped === false)) html.push(`<button class="offer prow" id="meAsk" style="margin-top:22px"><div class="tx"><div class="t">Plans for your season of life</div><div class="d">Answer three optional questions and Selah will suggest plans and prayers for you.</div></div><span aria-hidden="true">›</span></button>`);
   if (avail.length){
     html.push(`<h3 class="sec">${active.length ? 'Start another plan' : 'Choose your first plan'}</h3>`);
-    avail.forEach((f, i) => { const [c] = UNIT_COLS[i % UNIT_COLS.length];
-      html.push(`<div class="offer"><div class="ico" style="background:${c}">${f.to - f.from + 1}d</div><div class="tx"><div class="t">${esc(f.title)}</div><div class="d">${esc(f.d)}</div></div><button class="btn small" data-start="${f.id}">Start</button></div>`) });
+    const openG = new Set(store.get('selah.openGroups', []));
+    PLAN_GROUPS.forEach(([gid, gname]) => {
+      const list = avail.filter(f => f.g === gid); if (!list.length) return;
+      html.push(`<details class="grp" data-g="p:${gid}"${openG.has('p:' + gid) ? ' open' : ''}><summary><span class="gn">${esc(gname)}</span><span class="gc">${list.length} plan${list.length === 1 ? '' : 's'}</span><span class="gch" aria-hidden="true">${ICON.chev}</span></summary><div class="gb">`);
+      list.forEach((f, i) => { const [c] = UNIT_COLS[(PLAN_GROUPS.findIndex(x => x[0] === gid) + i) % UNIT_COLS.length];
+        html.push(`<div class="offer"><div class="ico" style="background:${c}">${planLen(planDef(f.id))}d</div><div class="tx"><div class="t">${esc(f.title)}</div><div class="d">${esc(f.d)}</div></div><button class="btn small" data-start="${f.id}">Start</button></div>`) });
+      html.push('</div></details>');
+    });
   }
+
   html.push(`<h3 class="sec">A chapter a day from any book</h3><div class="pick"><select id="bookPick" aria-label="Choose a book">${
     KJV.map(([n, chs], b) => `<option value="${USFM[b]}">${esc(n)} (${chs.length} days)</option>`).join('')}</select><button class="btn green" id="bookStart">Start</button></div>`);
   $('#plansBody').innerHTML = html.join('');
@@ -2453,11 +2480,11 @@ function renderPlans(){
       if (openPlans.has(id)){ const cur = $(`.unit [data-toggle="${CSS.escape(id)}"]`).closest('.unit').querySelector('.node.cur, .node.missed, .node.done:last-of-type'); if (cur) cur.scrollIntoView({ block:'center', behavior:'smooth' }) } };
     h.onclick = go; h.onkeydown = e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go() } };
   });
-  pb.querySelectorAll('[data-quick]').forEach(btn => btn.onclick = () => { const def = planDef(btn.dataset.plan), day = +btn.dataset.day; openChapter(def.b, def.from + day - 2, { plan:btn.dataset.plan, day }) });
+  pb.querySelectorAll('[data-quick]').forEach(btn => btn.onclick = () => { const def = planDef(btn.dataset.plan), day = +btn.dataset.day; openChapter(...planDay(def, day), { plan:btn.dataset.plan, day }) });
   pb.querySelectorAll('.node').forEach(btn => btn.onclick = () => {
     if (btn.classList.contains('locked')) return toast('This day unlocks later');
     const def = planDef(btn.dataset.plan), day = +btn.dataset.day;
-    openChapter(def.b, def.from + day - 2, { plan:btn.dataset.plan, day });   // chapters are 0-based internally
+    openChapter(...planDay(def, day), { plan:btn.dataset.plan, day });   // chapters are 0-based internally
   });
   pb.querySelectorAll('[data-start]').forEach(btn => btn.onclick = () => startPlan(btn.dataset.start));
   pb.querySelectorAll('[data-leave]').forEach(btn => btn.onclick = () => {
@@ -2466,7 +2493,14 @@ function renderPlans(){
   });
   $('#bookStart').onclick = () => startPlan('book-' + $('#bookPick').value);
   if ($('#meAsk')) $('#meAsk').onclick = openAboutMe;
+  bindGroups(pb);
   bindReminders();
+}
+// collapsible groups in Plans and Pray: remember which ones are open
+function bindGroups(root){
+  root.querySelectorAll('details.grp').forEach(d => d.addEventListener('toggle', () => {
+    const set = new Set(store.get('selah.openGroups', [])); d.open ? set.add(d.dataset.g) : set.delete(d.dataset.g); store.set('selah.openGroups', [...set]);
+  }));
 }
 function startPlan(id){
   if (!plans[id]) plans[id] = { start:today(), done:[] };
@@ -2477,13 +2511,13 @@ function celebrate(id, day, got = XP_CHAPTER){
   if (ADULT){
     $('#celDove').innerHTML = MARK;
     $('#celTitle').textContent = all ? 'Plan complete' : 'Chapter read';
-    $('#celMsg').textContent = all ? `You finished ${s.def.title}.` : `${bookName(s.def.b)} ${s.def.from + day - 1} is done.`;
+    $('#celMsg').textContent = all ? `You finished ${s.def.title}.` : `${planLabel(s.def, day)} is done.`;
     $('#celTiles').innerHTML = adultTiles([['Plan', `${s.count} of ${s.len}`], ['Today', Math.min(100, Math.round((prog.days[today()] || 0) / DAILY_GOAL * 100)) + '%'], ['In a row', streak() + ' days']]);
     $('#celebrate').classList.add('show'); $('#celGo').focus(); return;
   }
   $('#celDove').innerHTML = DOVE;
   $('#celTitle').textContent = all ? 'Plan complete!' : 'Chapter complete!';
-  $('#celMsg').textContent = all ? `You finished ${s.def.title}. What a journey!` : `${bookName(s.def.b)} ${s.def.from + day - 1} is done. Keep walking with the Word.`;
+  $('#celMsg').textContent = all ? `You finished ${s.def.title}. What a journey!` : `${planLabel(s.def, day)} is done. Keep walking with the Word.`;
   $('#celTiles').innerHTML = [['XP earned', got ? '+' + got : '0', 'var(--gold)'], ['Today', `${todayTile()}`, '#FF9F1A'], ['Progress', `${s.count}/${s.len}`, 'var(--green)']]
     .map(([l, v, c]) => `<div class="tile" style="--t:${c}"><b>${l}</b><span>${esc(v)}</span></div>`).join('');
   confetti(); $('#celebrate').classList.add('show'); $('#celGo').focus();
@@ -2792,16 +2826,18 @@ function renderWarfare(){
   const html = [prayTabs(), `<div class="hero"><div class="dove">${PAX_ARMOR}</div><div class="bubble">Stand firm! The battle belongs to the Lord, and in Jesus you fight from victory, not for it.</div></div>`,
     `<button class="offer prow warsword" id="openSword"><div class="ico" style="background:#1D1D1F"><svg viewBox="0 0 24 24" style="width:28px;height:28px" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 3H21v6.5L9 21.5 2.5 15z"/><path d="M5 12.5l6.5 6.5M3 21l3-3"/></svg></div><div class="tx"><div class="t">Sword of the Spirit</div><div class="d">Verses to speak out loud in the battle</div></div><span class="chev2">›</span></button>
     <button class="offer prow" id="openFast2"><div class="ico" style="background:#5C6B82"><svg viewBox="0 0 24 24" style="width:28px;height:28px" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2.5 5-2.5 8h3V3zM17.5 11v10"/></svg></div><div class="tx"><div class="t">Fasting</div><div class="d">Prayer and fasting · ${fastSubtitle()}</div></div><span class="chev2">›</span></button>`];
+  const openG = new Set(store.get('selah.openGroups', []));
   WARCATS.forEach(cat => {
     const list = PRAYERS.filter(p => p.cat === cat); if (!list.length) return;
-    html.push(`<h3 class="sec">${esc(cat)}</h3>`);
+    html.push(`<details class="grp" data-g="w:${esc(cat)}"${openG.has('w:' + cat) ? ' open' : ''}><summary><span class="gn">${esc(cat)}</span><span class="gc">${list.length}</span><span class="gch" aria-hidden="true">${ICON.chev}</span></summary><div class="gb">`);
     list.forEach(p => {
       const t = p.link ? PRAYERS.find(x => x.id === p.link) : p, kind = p.teach ? 'Teaching guide' : t && t.scripture ? 'Scripture' + (t.guide ? ' · with a guide' : '') : 'Written prayer';
       html.push(`<button class="offer prow" data-pray="${p.link || p.id}"><div class="ico" style="background:${WAR_COLS[cat] || '#2E8BFF'}">${p.teach ? '<svg viewBox="0 0 24 24" style="width:26px;height:26px">' + G.book + '</svg>' : ICON.hands}</div><div class="tx"><div class="t">${esc(p.title)}</div><div class="d">${kind}${t && t.refs ? ` · ${t.refs.length} verses` : ''}</div></div><span class="chev2">›</span></button>`);
     });
+    html.push('</div></details>');
   });
   html.push('<p class="note" style="margin-top:18px">If someone is in danger of harming themselves or others, get emergency help first. Prayer and good medical or professional care belong together.</p>');
-  const pb = $('#prayBody'); pb.innerHTML = html.join(''); bindPrayTabs();
+  const pb = $('#prayBody'); pb.innerHTML = html.join(''); bindPrayTabs(); bindGroups(pb);
   pb.querySelectorAll('[data-pray]').forEach(b => b.onclick = () => openPrayer(b.dataset.pray));
   $('#openSword').onclick = openSword; $('#openFast2').onclick = openFasting;
 }
@@ -2841,11 +2877,14 @@ function renderPray(){
     <button class="offer prow" id="openPTimer"><div class="ico" style="background:#3CCB9A"><svg viewBox="0 0 24 24" style="width:28px;height:28px" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div><div class="tx"><div class="t">Prayer timer</div><div class="d">Quiet time with God, guided step by step · +${XP_PTIMER} XP</div></div><span class="chev2">›</span></button>
     <button class="offer prow" id="openFPr"><div class="ico" style="background:#E85DA0">${ICON.hands}</div><div class="tx"><div class="t">Pray with friends</div><div class="d">${acct() ? 'Share requests and pray for each other' : 'Sign in to pray for each other'}</div></div><span class="chev2">›</span></button>
     <button class="offer prow" id="openFast"><div class="ico" style="background:#5C6B82"><svg viewBox="0 0 24 24" style="width:28px;height:28px" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 2-2.5 5-2.5 8h3V3zM17.5 11v10"/></svg></div><div class="tx"><div class="t">Fasting</div><div class="d">${fastSubtitle()}</div></div><span class="chev2">›</span></button>`);
+  html.push(`<h3 class="sec">Prayers</h3>`);
+  const openG = new Set(store.get('selah.openGroups', []));
   PCATS.forEach(cat => {
     const list = PRAYERS.filter(p => p.cat === cat); if (!list.length) return;
-    html.push(`<h3 class="sec">${esc(cat)}</h3>`);
+    html.push(`<details class="grp" data-g="r:${esc(cat)}"${openG.has('r:' + cat) ? ' open' : ''}><summary><span class="gn">${esc(cat)}</span><span class="gc">${list.length} prayer${list.length === 1 ? '' : 's'}</span><span class="gch" aria-hidden="true">${ICON.chev}</span></summary><div class="gb">`);
     list.forEach((p, i) => { const [c] = UNIT_COLS[(PCATS.indexOf(cat) + i) % UNIT_COLS.length];
       html.push(`<button class="offer prow" data-pray="${p.id}"><div class="ico" style="background:${c}">${ICON.hands}</div><div class="tx"><div class="t">${esc(p.title)}</div><div class="d">${p.scripture ? 'Scripture · ' + (() => { const [b, c, v] = p.scripture.split('.'); return bookName(USFM.indexOf(b)) + ' ' + c + ':' + v })() + (p.guide ? ' · with a guide' : '') : 'Written prayer · ' + p.refs.length + ' verses'}</div></div><span class="chev2">›</span></button>`) });
+    html.push('</div></details>');
   });
   const pb = $('#prayBody'); pb.innerHTML = html.join('');
   // fill request text safely
@@ -2855,7 +2894,7 @@ function renderPray(){
   pb.querySelectorAll('[data-ans]').forEach(b => b.onclick = () => { const p = myPrayers.find(x => x.id === b.dataset.ans); p.answered = today(); savePrayers(); renderPray(); toast('Praise God! Prayer answered') });
   pb.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { if (b.dataset.sure){ myPrayers = myPrayers.filter(x => x.id !== b.dataset.del); savePrayers(); renderPray() } else { b.dataset.sure = 1; b.textContent = '?'; b.style.color = 'var(--red)' } });
   pb.querySelectorAll('[data-pray]').forEach(b => b.onclick = () => openPrayer(b.dataset.pray));
-  $('#openGlory').onclick = openGlory; $('#openNames').onclick = openNames; bindPrayTabs();
+  $('#openGlory').onclick = openGlory; $('#openNames').onclick = openNames; bindPrayTabs(); bindGroups(pb);
   $('#openPTimer').onclick = openPrayerTimer; $('#openFPr').onclick = openFriendPrayers; $('#openFast').onclick = openFasting;
 }
 /* ---------- fasting: guide, tracker and prayers (no XP for fasting: it's between you and God) ---------- */
