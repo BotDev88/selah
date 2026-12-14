@@ -13,9 +13,9 @@
 <meta property="og:title" content="Selah — Scroll the Word">
 <meta property="og:description" content="A free Bible app: one verse per swipe, daily reading plans and streaks. Install it in one tap.">
 <meta property="og:image" content="icons/icon-512.png">
-<link rel="manifest" href="manifest.webmanifest?v=4">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=4">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=4">
+<link rel="manifest" href="manifest.webmanifest?v=7">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=7">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png?v=7">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#2E8BFF;--blue-d:#1B67C7;--gold:#FFB21A;--gold-d:#D98B00;--green:#5DBB2E;--green-d:#3F8F18;--ink:#2B3445;--muted:#8792A6;--line:#E4E9F1;
@@ -67,7 +67,7 @@ main{max-width:480px;margin:-44px auto 0;padding:0 18px calc(env(safe-area-inset
 </head>
 <body>
 <header class="top">
-  <div class="app"><img src="icons/icon-512.png" alt="Selah app icon"></div>
+  <div class="app"><img src="icons/icon-512.png?v=7" alt="Selah app icon"></div>
   <h1>Selah</h1>
   <p class="tag">Pause and reflect, one verse at a time</p>
   <div class="facts"><span>Free</span><span>No app store</span><span>Works offline</span></div>
@@ -148,7 +148,7 @@ let deferred = null;
 function show(id){ ['pOneTap','pIOS','pAndroidManual','pDesktop','pDone'].forEach(p => $('#' + p).hidden = p !== id) }
 function done(){
   show('pDone');
-  $('#dove').innerHTML = '<img src="icons/icon-512.png" alt="" style="width:100%;border-radius:32px">';
+  $('#dove').innerHTML = '<img src="icons/icon-512.png?v=7" alt="" style="width:100%;border-radius:32px">';
   $('#arrow').classList.remove('show');
 }
 if (apk){ ['#apkBtn', '#apkBtn2'].forEach(s => { $(s).href = apk; $(s).hidden = false }) }
