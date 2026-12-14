@@ -862,6 +862,18 @@ html.adult .wrpax,html.adult .wrcp{display:none}
 /* things that only make sense in the kids' version */
 html.adult #openArk,html.adult #openPax,html.adult .dcslot,html.adult #lgBox,html.adult .kidsonly{display:none!important}
 
+/* ================= about you: chips ================= */
+.meq{margin:0 0 16px;width:100%;max-width:460px}.meq b{display:block;font-size:15px;font-weight:600;margin-bottom:8px}
+.mechips{display:flex;flex-wrap:wrap;gap:8px}
+.mechip{min-height:44px;padding:0 14px;border:1px solid var(--line,#DDD6C8);border-radius:22px;background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.aud .mechip{border-color:#DDD6C8}html.dark .aud .mechip{border-color:#2E333B}
+.mechip.on{background:var(--inv,#1E1C19);color:var(--invfg,#F5F1E8);border-color:var(--inv,#1E1C19)}
+.aud .mechip.on{background:#1E1C19;color:#F5F1E8;border-color:#1E1C19}html.dark .aud .mechip.on{background:#ECE6DA;color:#121417;border-color:#ECE6DA}
+.mechip:focus-visible{outline:2px solid #4F5D2F;outline-offset:2px}
+.aud{overflow-y:auto;justify-content:safe center}
+.audgo{min-height:50px;width:100%;max-width:460px;border:0;border-radius:12px;background:#1E1C19;color:#F5F1E8;font:600 16px Inter,system-ui,sans-serif;margin-top:8px;cursor:pointer}
+html.dark .audgo{background:#ECE6DA;color:#121417}
+.audskip{min-height:44px;width:100%;max-width:460px;border:0;background:none;color:inherit;font:500 15px Inter,system-ui,sans-serif;opacity:.7;cursor:pointer}
 /* ================= first launch: who's reading? ================= */
 .aud{position:fixed;inset:0;z-index:120;display:none;flex-direction:column;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top) + 28px) 22px calc(env(safe-area-inset-bottom) + 28px);
   background:#F7F5F0;color:#1E1C19;font-family:Inter,system-ui,sans-serif;font-weight:400}
@@ -911,8 +923,74 @@ const FEATURED = [
   { id:'mark16', title:'Mark in 16 days', book:'MRK', from:1, to:16, d:'The shortest Gospel, fast-paced.' },
   { id:'rom16', title:'Romans in 16 days', book:'ROM', from:1, to:16, d:'The letter to the Romans.' },
   { id:'jas5', title:'James in 5 days', book:'JAS', from:1, to:5, d:'Faith that works, in one week.' },
-  { id:'gen50', title:'Genesis in 50 days', book:'GEN', from:1, to:50, d:'In the beginning, one chapter a day.' }
+  { id:'gen50', title:'Genesis in 50 days', book:'GEN', from:1, to:50, d:'In the beginning, one chapter a day.' },
+  { id:'eph6', title:'Ephesians in 6 days', book:'EPH', from:1, to:6, d:'Grace, and how it shapes marriage and the home.', adult:true },
+  { id:'sng8', title:'Song of Solomon in 8 days', book:'SNG', from:1, to:8, d:'The Bible\'s love song, for couples.', adult:true },
+  { id:'ruth4', title:'Ruth in 4 days', book:'RUT', from:1, to:4, d:'Loyalty, loss and a God who provides.', adult:true },
+  { id:'phil4', title:'Philippians in 4 days', book:'PHP', from:1, to:4, d:'Joy and contentment in every season.', adult:true },
+  { id:'1pe5', title:'1 Peter in 5 days', book:'1PE', from:1, to:5, d:'Hope and endurance when life is hard.', adult:true },
+  { id:'1th5', title:'1 Thessalonians in 5 days', book:'1TH', from:1, to:5, d:'Hope for those who grieve.', adult:true },
+  { id:'asc15', title:'Songs of Ascents', book:'PSA', from:120, to:134, d:'Psalms 120 to 134, the pilgrims\' songs.', adult:true }
 ];
+/* ---------- about you (grown-ups, optional): age group, life stage, children. Stays on this phone: not in backups or sync ---------- */
+const ME_AGE = [['u18', 'Under 18'], ['18', '18 to 29'], ['30', '30 to 49'], ['50', '50 to 64'], ['65', '65 or older']];
+const ME_LIFE = [['single', 'Single'], ['dating', 'Dating or engaged'], ['married', 'Married'], ['widowed', 'Widowed'], ['divorced', 'Divorced or separated']];
+const getMe = () => { try { return JSON.parse(localStorage.getItem('selah.me')) || null } catch { return null } };
+const setMe = m => { try { localStorage.setItem('selah.me', JSON.stringify(m)) } catch {} };
+function suggestPlans(me){
+  if (!me) return [];
+  const ids = [], add = (...a) => a.forEach(x => !ids.includes(x) && ids.push(x));
+  if (me.age === 'u18') add('prov31', 'john21', 'jas5');
+  if (me.life === 'married') add('eph6', 'sng8');
+  if (me.life === 'dating') add('eph6', 'ruth4');
+  if (me.life === 'widowed') add('ruth4', '1th5', 'asc15');
+  if (me.life === 'divorced') add('1pe5', 'ruth4', 'phil4');
+  if (me.life === 'single') add('phil4', 'ruth4');
+  if (me.kids) add('prov31', 'eph6');
+  if (me.age === '18') add('prov31', 'john21');
+  if (me.age === '30') add('jas5', 'phil4');
+  if (me.age === '50' || me.age === '65') add('asc15', 'psa30');
+  return ids;
+}
+function suggestPrayers(me){
+  if (!me) return [];
+  const t = [], add = (...a) => a.forEach(x => !t.includes(x) && t.push(x));
+  if (me.life === 'married') add('For my husband', 'For my wife');
+  if (me.kids) add('For my son', 'For my daughter', 'For my family');
+  if (me.life === 'widowed' || me.life === 'divorced') add('When I am anxious', 'Prayer for healing');
+  if (me.life === 'single' || me.life === 'dating' || me.age === 'u18' || me.age === '18') add('For wisdom and guidance');
+  if (me.age === '30') add('For work and provision');
+  if (me.age === '50' || me.age === '65') add('Morning prayer');
+  return t.map(x => PRAYERS.find(p => p.title === x)).filter(Boolean).slice(0, 4);
+}
+// the questions: shown once after picking Grown-up, and any time from Your progress
+function meForm(me){
+  me = me || {};
+  const chips = (k, list) => list.map(([v, l]) => `<button type="button" class="mechip${me[k] === v ? ' on' : ''}" data-k="${k}" data-v="${v}" aria-pressed="${me[k] === v}">${esc(l)}</button>`).join('');
+  return `<div class="meq"><b>Your age</b><div class="mechips">${chips('age', ME_AGE)}</div></div>
+    <div class="meq" data-life${me.age === 'u18' ? ' hidden' : ''}><b>Life right now</b><div class="mechips">${chips('life', ME_LIFE)}</div></div>
+    <div class="meq"><b>Children at home</b><div class="mechips">${chips('kids', [[true, 'Yes'], [false, 'No']])}</div></div>`;
+}
+function bindMeForm(root, me){
+  root.querySelectorAll('.mechip').forEach(b => b.onclick = () => {
+    const k = b.dataset.k, v = k === 'kids' ? b.dataset.v === 'true' : b.dataset.v;
+    me[k] = me[k] === v ? null : v;                                            // tap again to clear
+    if (k === 'age' && me.age === 'u18') me.life = null;
+    root.querySelectorAll(`.mechip[data-k="${k}"]`).forEach(x => { const on = String(me[k]) === x.dataset.v; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on) });
+    const lf = root.querySelector('[data-life]'); if (lf) lf.hidden = me.age === 'u18';
+    if (k === 'age') root.querySelectorAll('.mechip[data-k=life]').forEach(x => { x.classList.toggle('on', me.life === x.dataset.v) });
+  });
+}
+function openAboutMe(){
+  const me = { ...(getMe() || {}) };
+  openSheet('About you', `<p class="rnote" style="margin:0 0 14px">Optional. It helps Selah suggest reading plans and prayers for your season of life. It stays on this phone: it is never uploaded, synced or put in backups.</p>
+    <div id="meBox">${meForm(me)}</div>
+    <button class="btn wide" id="meSave" style="margin-top:18px">Save</button>
+    <button class="btn white wide" id="meClear" style="margin-top:10px">Clear my answers</button>`);
+  bindMeForm($('#meBox'), me);
+  $('#meSave').onclick = () => { setMe({ ...me, skipped:false }); closeSheet(); toast('Thank you. Plans and prayers are tailored for you') };
+  $('#meClear').onclick = () => { setMe({ skipped:true }); closeSheet(); toast('Your answers are cleared') };
+}
 const DOVE_BASE = `<svg viewBox="0 0 140 140" overflow="visible" aria-hidden="true"><image href="pax/pax.webp" width="140" height="140"/></svg>`;
 let DOVE = DOVE_BASE;   // Pax as drawn now: DOVE_BASE plus any outfit he wears (see applyOutfit)
 const PAX_ARMOR = `<svg viewBox="0 0 140 140" overflow="visible" aria-hidden="true"><image href="pax/pax-armour.webp" width="140" height="140"/></svg>`;   // Pax in the armour of God (Spiritual warfare)
@@ -2280,7 +2358,13 @@ function renderPlans(){
       <div class="path" ${open ? '' : 'hidden'}>${nodes}</div></section>`);
   });
   html.push(reminderHTML());
-  const avail = FEATURED.filter(f => !plans[f.id]);
+  const me = ADULT ? getMe() : null, sug = suggestPlans(me).filter(id => !plans[id]).slice(0, 3);
+  const avail = FEATURED.filter(f => !plans[f.id] && (ADULT || !f.adult) && !sug.includes(f.id));
+  if (sug.length){
+    html.push(`<h3 class="sec">Suggested for you</h3>`);
+    sug.forEach(id => { const f = FEATURED.find(x => x.id === id);
+      html.push(`<div class="offer"><div class="ico">${f.to - f.from + 1}d</div><div class="tx"><div class="t">${esc(f.title)}</div><div class="d">${esc(f.d)}</div></div><button class="btn small" data-start="${f.id}">Start</button></div>`) });
+  } else if (ADULT && !(me && me.skipped === false)) html.push(`<button class="offer prow" id="meAsk" style="margin-top:22px"><div class="tx"><div class="t">Plans for your season of life</div><div class="d">Answer three optional questions and Selah will suggest plans and prayers for you.</div></div><span aria-hidden="true">›</span></button>`);
   if (avail.length){
     html.push(`<h3 class="sec">${active.length ? 'Start another plan' : 'Choose your first plan'}</h3>`);
     avail.forEach((f, i) => { const [c] = UNIT_COLS[i % UNIT_COLS.length];
@@ -2307,6 +2391,7 @@ function renderPlans(){
     else { btn.dataset.sure = 1; btn.textContent = 'Sure?' }
   });
   $('#bookStart').onclick = () => startPlan('book-' + $('#bookPick').value);
+  if ($('#meAsk')) $('#meAsk').onclick = openAboutMe;
   bindReminders();
 }
 function startPlan(id){
@@ -2670,6 +2755,11 @@ function renderPray(){
     ${open.length ? open.map(p => `<div class="preq"><span class="tx"></span><button class="btn small green" data-ans="${p.id}">Answered</button><button class="memx" data-del="${p.id}" aria-label="Remove">×</button></div>`).join('') : '<p class="rnote">Add the people and needs on your heart, and tick them off when God answers.</p>'}
     ${answered.length ? `<details class="answered"><summary>${answered.length} answered prayer${answered.length === 1 ? '' : 's'}</summary>${answered.map(p => `<div class="preq done"><span class="tx"></span><small>${esc(p.answered)}</small><button class="memx" data-del="${p.id}" aria-label="Remove">×</button></div>`).join('')}</details>` : ''}
   </section>`);
+  const forYou = ADULT ? suggestPrayers(getMe()) : [];
+  if (forYou.length){
+    html.push(`<h3 class="sec">Prayers for you</h3>`);
+    forYou.forEach(p => html.push(`<button class="offer prow" data-pray="${p.id}"><div class="ico">${ICON.hands}</div><div class="tx"><div class="t">${esc(p.title)}</div><div class="d">${esc(p.cat)}</div></div></button>`));
+  }
   const praiseN = store.get('selah.praise', []).length + answered.length;
   html.push(`<button class="offer prow" id="openGlory" style="margin-top:14px"><div class="ico" style="background:#FFB21A"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.sun}</svg></div><div class="tx"><div class="t">Glory to God</div><div class="d">${praiseN ? praiseN + ' thing' + (praiseN === 1 ? '' : 's') + ' to praise Him for' : 'Praise Him for what He has done'}</div></div><span class="chev2">›</span></button>
     <button class="offer prow" id="openNames"><div class="ico" style="background:#8E7CFF"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.crown}</svg></div><div class="tx"><div class="t">Names of God</div><div class="d">${NAMES.length} names, what they mean and when to call on them</div></div><span class="chev2">›</span></button>
@@ -3705,6 +3795,7 @@ function openProgress(){
     <h4 class="pv" style="margin-top:22px">Friends and sync</h4>
     <div id="acctBox"></div>
     <div id="lgBox"></div>
+    ${ADULT ? `<h4 class="pv" style="margin-top:6px">About you</h4><button class="offer prow" id="openMe"><div class="tx"><div class="t">Age and life stage</div><div class="d">${(() => { const m = getMe(); if (!m || m.skipped) return 'Optional. Used to suggest plans and prayers.'; return [ME_AGE.find(a => a[0] === m.age)?.[1], ME_LIFE.find(a => a[0] === m.life)?.[1], m.kids === true ? 'Children at home' : ''].filter(Boolean).join(' · ') || 'Not set' })()}</div></div><span aria-hidden="true">›</span></button>` : ''}
     <h4 class="pv" style="margin-top:6px">Appearance</h4>
     <div class="seg" id="audSeg" role="group" aria-label="Who's reading" style="margin-bottom:10px"><button data-a="adult">Grown-up</button><button data-a="kids">Kids</button></div>
     <div class="seg" id="themeSeg" role="group" aria-label="Appearance" style="margin-bottom:18px"><button data-th="auto">Auto</button><button data-th="light">Light</button><button data-th="dark">Night</button></div>
@@ -3736,6 +3827,7 @@ function openProgress(){
   const paintTh = () => $('#themeSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.th === store.get('selah.theme', 'auto')));
   $('#themeSeg').querySelectorAll('button').forEach(b => b.onclick = () => { store.set('selah.theme', b.dataset.th); applyTheme(); paintTh() });
   paintTh();
+  if ($('#openMe')) $('#openMe').onclick = openAboutMe;
   $('#audSeg').querySelectorAll('button').forEach(b => {
     b.classList.toggle('on', b.dataset.a === (ADULT ? 'adult' : 'kids'));
     b.onclick = () => { if (b.dataset.a === (ADULT ? 'adult' : 'kids')) return; store.set('selah.aud', b.dataset.a); location.reload() };
@@ -4512,10 +4604,21 @@ function askAudience(then){
   const a = $('#aud'); a.classList.add('show');
   a.querySelectorAll('[data-aud]').forEach(b => b.onclick = () => {
     store.set('selah.aud', b.dataset.aud);
-    if (b.dataset.aud === 'adult') return location.reload();
+    if (b.dataset.aud === 'adult') return getMe() ? location.reload() : aboutStep();
     window.AUD = 'kids'; a.classList.remove('show'); then();
   });
   a.querySelector('[data-aud]').focus();
+}
+function aboutStep(){
+  const me = {};
+  $('#aud').innerHTML = `<h1 id="audTitle">A little about you</h1>
+    <p>Optional. Your answers help Selah suggest reading plans and prayers for your season of life. They stay on this phone and are never uploaded.</p>
+    <div id="meBox2">${meForm(me)}</div>
+    <button class="audgo" id="meGo">Continue</button><button class="audskip" id="meSkip">Skip for now</button>`;
+  bindMeForm($('#meBox2'), me);
+  $('#meGo').onclick = () => { setMe({ ...me, skipped:!(me.age || me.life || me.kids != null) }); location.reload() };
+  $('#meSkip').onclick = () => { setMe({ skipped:true }); location.reload() };
+  $('#meGo').focus();
 }
 function hideSplash(ok){
   setTimeout(() => {
