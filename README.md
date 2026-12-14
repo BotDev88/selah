@@ -219,6 +219,7 @@ About 1,000 writes a day. Each reader uses one write when they save reminders, a
   - a share card, which saves or shares as a 1080×1350 PNG
   A one-time toast announces it in December to readers with 3 or more goal days. The numbers are lifetime totals, which is the same as this year for a 2026 app.
 - **Pax** is a picture (`pax/pax.webp`, armoured: `pax/pax-armour.webp`, 512 px, from the GPT drawings), shown through a small SVG (`DOVE_BASE`, `PAX_ARMOR`) so outfits can be drawn on top in a 140×140 box. Wearing the Armour of God swaps to the armoured picture. Share images draw Pax with his outfit (`paxImage`). The app icons in `icons/` use the same Pax.
+- **Artwork** in `art/` (from the GPT drawings, WebP): `devil.webp` (steals your streak), `devil-bonked.webp` (hits your Shield of Faith), `devil-runs.webp` (runs off when you win your streak back, next to Pax), `shield.webp` (everywhere the Shield of Faith appears), and `chest-closed.webp`/`chest-open.webp`. They're shown through small SVG frames (`DEVIL_SVG`, `DEVIL_BONKED`, `DEVIL_RUNS`, `SHIELD_SVG`, `CHEST_SVG`). `ark.webp` is the side-view ark (cropped to 1536 x 840 from the drawing): the arrival screen walks the pair up the middle of its ramp, which runs from (118, 900) to (586, 560) in the original picture, and the Noah's Ark screen puts the latest three pairs in its round windows.
 - New badges: **All Aboard**, **Ark Complete**, **Rare Find**. New saved data: `selah.ark` and `selah.pax`, both included in backups and sync.
 
 ## Fast start and updates
