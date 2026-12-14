@@ -441,7 +441,7 @@ html.dark .won{color:var(--green)}
 .uhead .leave{flex:none;font-size:12px;font-weight:900;color:#fff;border:2px solid #ffffff80;border-radius:12px;padding:8px 10px;text-transform:uppercase}
 .pbar{height:16px;border-radius:10px;background:var(--line);margin:16px 4px 6px;overflow:hidden}
 .pbar i{display:block;height:100%;border-radius:10px;background:var(--u);box-shadow:inset 0 4px 0 #ffffff55}
-.path{display:flex;flex-direction:column;align-items:center;gap:34px;padding:56px 0 30px}
+.path{display:flex;flex-direction:column;align-items:center;gap:44px;padding:56px 0 30px}
 .node{position:relative;width:70px;height:64px;border-radius:50%;display:grid;place-items:center;color:#fff;background:var(--u);box-shadow:0 7px 0 var(--ud);transition:transform .08s,box-shadow .08s}
 .node:active{transform:translateY(7px);box-shadow:0 0 0 var(--ud)}
 .node svg{width:30px;height:30px}
@@ -903,8 +903,33 @@ html.adult #learnBody .path .node .n{position:static;display:block;width:auto!im
 html.adult #learnBody .path .node.cur .n::after{content:"Next";margin-left:10px;font-size:12px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
 html.adult #learnBody .path .node.trophy{width:100%;height:auto}
 html.adult .back{color:var(--blue);font-weight:500!important}
+.node .dn{display:none}
+.tlist{display:flex;flex-direction:column}
+.trow{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:10px;text-align:left;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit}
+.trow b{font-family:var(--serif);font-size:20px;font-weight:500!important}.trow small{grid-column:1;color:var(--muted);font-size:14px}.trow span{grid-row:1/3;grid-column:2;align-self:center;color:var(--muted);font-size:20px}
+.trow.on b{color:var(--blue)}
+.setsec{margin-top:34px!important;padding-top:18px;border-top:1px solid var(--line)}
+html.adult .path .node.locked svg,html.adult .path .node.missed svg{display:none}
+html.adult .path .node.locked .dn,html.adult .path .node.missed .dn{display:block;font-size:13px;color:var(--muted)}
+html.adult .path .node.missed .dn{color:var(--blue)}
+html.adult #learnBody .path .node .dn{display:none!important}
+html.adult #learnBody .path .node.locked svg,html.adult #learnBody .path .node.missed svg{display:block}
+/* highlights: softer, natural marker colours */
+html.adult .hlc-y{--hc:#EBD58E}html.adult .hlc-g{--hc:#C5D9A4}html.adult .hlc-b{--hc:#B9CFE3}html.adult .hlc-p{--hc:#E8BFC6}
+/* names of God and other hard-coded colours */
+html.adult .gname .nh,html.adult .gname .nwhen b{color:var(--gold)!important}html.adult .gname[open]{border-color:var(--line)}
+html.adult .ptext{font-family:var(--serif);font-weight:400!important;font-size:20px;line-height:1.6;background:none;border:0;border-left:2px solid var(--gold);border-radius:0;padding:4px 0 4px 18px}
+html.adult .mechip.on{background:var(--blue);border-color:var(--blue);color:var(--invfg)}
+html.adult .lghead,html.adult .lxp,html.adult .lmedal,html.adult .lrank{display:none}
+/* Selah year in review: olive and gold instead of bright colours */
+html.adult .wrapped{background:#2F380F!important;color:#F5F1E8}
+html.adult .wrk{color:#E3C77E}html.adult .wry,html.adult .wrbig{font-family:var(--serif);font-weight:400!important;color:#F5F1E8}
+html.adult .wrc h2,html.adult .wrl2{font-family:var(--serif);font-weight:400!important}
+html.adult .wrbig{color:#E3C77E}html.adult .wrt{background:#ffffff14}html.adult .wrverse span{border-left-color:#C9A45C}
+html.adult .wrcard{background:#3A4516}html.adult .wrcard .wrt b{color:#2F380F}
+html.adult .wrbars i.on{background:#E3C77E}
 /* things that only make sense in the kids' version */
-html.adult #openArk,html.adult #openPax,html.adult .dcslot,html.adult #lgBox,html.adult .kidsonly{display:none!important}
+html.adult #openArk,html.adult #openPax,html.adult .dcslot,html.adult .kidsonly{display:none!important}
 
 .grp{border:2px solid var(--line);border-radius:18px;margin-bottom:10px;background:var(--card);box-shadow:0 3px 0 var(--line);overflow:hidden}
 .grp summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:56px;padding:10px 14px;cursor:pointer}.grp summary::-webkit-details-marker{display:none}
@@ -1116,6 +1141,9 @@ if (ADULT){
   };
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(scrubXP))).observe(document.body, { childList:true, subtree:true });
 }
+// Selah's own short phrases said calmly (never used on Bible text)
+const CALM_RX = /\b(Correct|Well done|Nice one|You got it|Got it now|Perfect order|Excellent|Great job|Almost there|Amazing|Hidden in your heart|Practice done|Trophy earned|Plan complete|All caught up|Saved|Perfect score|Good effort|Answered)!/g;
+const calm = m => ADULT ? String(m).replace(CALM_RX, '$1.') : m;
 const adultMsg = m => m.replace(/\s*[·,]?\s*\+\s?\d+(?:\.\d+)?\s*(?:bonus\s*)?XP\b/gi, '').replace(/(\d+)-day streak/g, '$1 days in a row').replace(/!+/g, '.').replace(/\.\s*\./g, '.').trim();
 const store = {
   get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d } catch { return d } },
@@ -1443,6 +1471,11 @@ function paintTopicChip(){
   c.textContent = t ? `${t[1]} ✕` : 'Topics ▾'; c.classList.toggle('on', !!t);
 }
 function openTopics(){
+  if (ADULT){
+    openSheet('Topics', `<p class="rnote" style="margin:0 0 6px">Read verses on one theme, from your Bible version.</p>
+      <div class="tlist">${TOPICS.map(t => `<button class="trow${mode === 't:' + t[0] ? ' on' : ''}" data-t="${t[0]}"><b>${esc(t[1])}</b><small>${esc(t[2])}</small><span aria-hidden="true">›</span></button>`).join('')}</div>`);
+    return $('#sheetBody').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { closeSheet(); setMode('t:' + b.dataset.t) });
+  }
   openSheet('Topics', `<p class="note" style="margin-bottom:14px">Scroll verses on one theme. The verses come from your Bible version.</p>
     <div class="topics">${TOPICS.map(t => `<button class="topic${mode === 't:' + t[0] ? ' on' : ''}" data-t="${t[0]}" style="--a:${t[3]};--b:${t[4]}"><b>${esc(t[1])}</b><small>${esc(t[2])}</small></button>`).join('')}</div>`);
   $('#sheetBody').querySelectorAll('[data-t]').forEach(b => b.onclick = () => { closeSheet(); setMode('t:' + b.dataset.t) });
@@ -2450,7 +2483,7 @@ function renderPlans(){
       const cls = done ? 'done' : locked ? 'locked' : cur ? 'cur' : 'missed';
       const icon = last ? ICON.trophy : done ? ICON.check : locked ? ICON.lock : ICON.star;
       return `<button class="node ${cls} ${last ? 'trophy' : ''}" style="left:${ZIG[i % 8]}px" data-plan="${esc(id)}" data-day="${d}" ${locked ? 'aria-disabled="true"' : ''} aria-label="Day ${d}: ${esc(planLabel(s.def, d))}">
-        ${cur ? '<span class="start">START</span>' : ''}${icon}<span class="n">${esc(s.def.list ? bookName(nb).slice(0, 3) + ' ' : USFM[s.def.b] === 'PSA' ? 'Ps' : '')}${ch}</span></button>`;
+        ${cur ? '<span class="start">START</span>' : ''}${icon}<span class="dn">${d}</span><span class="n">${esc(s.def.list ? bookName(nb).slice(0, 3) + ' ' : USFM[s.def.b] === 'PSA' ? 'Ps' : '')}${ch}</span></button>`;
     }).join('');
     const open = openPlans.has(id), doneToday = isDone(id, s.dayNum);
     html.push(`<section class="unit ${open ? 'open' : ''}" style="--u:${u};--ud:${ud}">
@@ -2458,12 +2491,11 @@ function renderPlans(){
         <div><small>Day ${s.dayNum} of ${s.len} · ${s.run}-day run</small><h2>${esc(s.def.title)}</h2></div>
         <span class="chev" aria-hidden="true">${ICON.chev}</span></div>
       <div class="pbar"><i style="width:${Math.max(4, s.count / s.len * 100).toFixed(1)}%"></i></div>
-      <div class="urow">${all ? '<span class="ok">Plan complete! Every chapter read.</span>'
+      <div class="urow">${all ? '<span class="ok">' + calm('Plan complete! Every chapter read.') + '</span>'
         : `<button class="btn small ${doneToday ? 'white' : 'green'}" data-plan="${esc(id)}" data-day="${s.dayNum}" data-quick="1">${doneToday ? 'Read ✓ again' : 'Read today'}: ${esc(planLabel(s.def, s.dayNum))}</button>`}
         <button class="leave2" data-leave="${esc(id)}">Leave</button></div>
       <div class="path" ${open ? '' : 'hidden'}>${nodes}</div></section>`);
   });
-  html.push(reminderHTML());
   const me = ADULT ? getMe() : null, sug = suggestPlans(me).filter(id => !plans[id]).slice(0, 3);
   const avail = FEATURED.filter(f => !plans[f.id] && (ADULT || !f.adult) && !sug.includes(f.id));
   if (sug.length){
@@ -2485,6 +2517,7 @@ function renderPlans(){
 
   html.push(`<h3 class="sec">A chapter a day from any book</h3><div class="pick"><select id="bookPick" aria-label="Choose a book">${
     KJV.map(([n, chs], b) => `<option value="${USFM[b]}">${esc(n)} (${chs.length} days)</option>`).join('')}</select><button class="btn green" id="bookStart">Start</button></div>`);
+  html.push(`<h3 class="sec">Reminders</h3>` + reminderHTML());
   $('#plansBody').innerHTML = html.join('');
   const pb = $('#plansBody');
   pb.querySelectorAll('[data-toggle]').forEach(h => {
@@ -2604,7 +2637,7 @@ async function applyReminders(ask){
         act:anyAct() ? rm.act : {}, session:anyAct() ? acct().session : '' }) });
     if (!r.ok){ let why = ''; try { why = (await r.json()).error || '' } catch {} throw new Error('server said ' + r.status + (why ? ': ' + why : '')) }
     rm.tz = tz; rm.endpoint = sub.endpoint; rm.actSess = anyAct() ? acct().session : ''; rm.synced = true; rm.err = ''; store.set('selah.remind', rm); writeState();
-    return 'Saved! ' + [rm.verseOn && `Verse of the Day at ${rm.verse}`, rm.remindOn && `streak reminder at ${rm.remind}`, anyAct() && 'alerts from friends'].filter(Boolean).join(', ') + '.';
+    return calm('Saved! ') + [rm.verseOn && `Verse of the Day at ${rm.verse}`, rm.remindOn && `streak reminder at ${rm.remind}`, anyAct() && 'alerts from friends'].filter(Boolean).join(', ') + '.';
   } catch (e){ rm.synced = false; rm.err = e.message; store.set('selah.remind', rm); return 'Your times are saved on this phone, but the reminder server could not be reached (' + e.message + '). Selah will keep trying each time you open it.' }
 }
 // keep the server in step when the clocks change (daylight saving / travel)
@@ -2710,7 +2743,7 @@ function bar(){ const total = L.queue.length, per = 1 / total; $('#lBar').style.
 function head(title){ return `<h2>${esc(title)}</h2><p class="ref">${esc(L.ref)} · ${esc(L.m.abbrNow || L.m.abbr)}</p>` }
 function foot(html){ $('#lFoot').innerHTML = html }
 function next(){ L.s++; L.s >= L.steps.length ? finishVerse() : runStep() }
-function feedback(ok, msg, cont = 'Continue'){
+function feedback(ok, msg, cont = 'Continue'){ msg = calm(msg);
   foot(`<div class="lfeedback ${ok ? 'good' : 'bad'}">${esc(msg)}</div><button class="btn ${ok ? 'green' : ''} wide" id="lNext">${cont}</button>`);
   $('#lNext').onclick = next; $('#lNext').focus();
 }
@@ -2814,7 +2847,7 @@ function finishVerse(){
   if (L.i < L.queue.length) return nextVerse();
   $('#lBar').style.width = '100%';
   const totalXp = L.results.reduce((a, r) => a + r.xp, 0); challengeHit('lesson');
-  $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${L.results.some(r => r.up) ? 'Hidden in your heart!' : 'Practice done!'}</h2>
+  $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${calm(L.results.some(r => r.up) ? 'Hidden in your heart!' : 'Practice done!')}</h2>
     <p class="note" style="text-align:left">${L.results.map(r => `<b>${esc(r.ref)}</b>: ${r.up ? 'level up to ' + r.level + '★' : r.down ? 'back to ' + r.level + '★, it will return tomorrow' : r.level + '★, practise again tomorrow'}`).join('<br>')}</p>
     <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${totalXp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${todayTile()}</span></div><div class="tile" style="--t:var(--green)"><b>Verses</b><span>${L.results.length}</span></div></div></div>`;
   foot('<button class="btn green wide" id="lDone">Continue</button>');
@@ -2976,7 +3009,7 @@ async function openFriendPrayers(){
   if (!acct()){
     openSheet('Pray with friends', `<div style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 10px">${DOVE}</div>
       <p style="font-size:18px;margin-bottom:6px"><b>Carry each other's burdens.</b></p>
-      <p class="note" style="margin-bottom:18px">Sign in with YouVersion, add friends in the Friends league, then share prayer requests and see when friends pray for you.</p>
+      <p class="note" style="margin-bottom:18px">Sign in with YouVersion, add friends${ADULT ? '' : ' in the Friends league'}, then share prayer requests and see when friends pray for you.</p>
       <button class="btn wide yvbtn" id="fpIn">Sign in with YouVersion</button></div>`);
     $('#fpIn').onclick = startSignIn; return;
   }
@@ -2989,14 +3022,14 @@ function paintFriendPrayers(){
   const items = fpr.friends.flatMap(f => f.items.map(x => ({ ...x, f }))).sort((a, b) => (!!a.answered - !!b.answered) || b.t - a.t);
   $('#sheetBody').innerHTML = `<h4 class="pv" style="margin-top:0">Ask your friends to pray</h4>
     <div class="addp"><input id="fpNew" maxlength="200" placeholder="What can your friends pray for?" aria-label="Prayer request for friends"><button class="btn small" id="fpAdd">Share</button></div>
-    <p class="rnote" style="margin-top:6px">Only your friends in the Friends league see these.</p>
+    <p class="rnote" style="margin-top:6px">Only your friends${ADULT ? '' : ' in the Friends league'} see these.</p>
     ${fpr.mine.length ? `<h4 class="pv">Your requests</h4>${fpr.mine.map((x, i) => `<div class="fpr mine${x.answered ? ' ans' : ''}" data-i="${i}"><p class="fpt"></p>
       <small>${x.answered ? 'Answered · Glory to God!' : x.count ? `${x.by.length ? esc(x.by.slice(0, 2).join(' and ')) + (x.count > 2 ? ` and ${x.count - 2} more` : '') : x.count + ' friend' + (x.count === 1 ? '' : 's')} prayed` : 'No one has prayed yet'} · ${ago(x.t)}</small>
       <div class="fpb">${x.answered ? '' : '<button class="btn small green" data-ans>Answered</button>'}<button class="btn small white" data-rm>Remove</button></div></div>`).join('')}` : ''}
     <h4 class="pv">Your friends' requests</h4>
     ${items.length ? items.map((x, i) => `<div class="fpr${x.answered ? ' ans' : ''}" data-j="${i}"><div class="fph">${avatar(x.f, 30)}<b>${esc(x.f.name)}</b><small>${ago(x.t)}</small></div><p class="fpt"></p>
       <div class="fpb">${x.answered ? '<span class="fpok">Answered! Glory to God</span>' : `<button class="btn small ${x.iPrayed ? 'white' : ''}" data-pray-f ${x.iPrayed ? 'disabled' : ''}>${x.iPrayed ? 'You prayed ✓' : 'I prayed'}</button>`}<span class="fpc">${x.count ? x.count + ' prayed' : ''}</span></div></div>`).join('')
-      : `<p class="note">${fpr.friends.length ? 'Your friends haven’t shared any requests yet.' : 'Add friends in the Friends league (Your progress) to see their requests.'}</p>`}`;
+      : `<p class="note">${fpr.friends.length ? 'Your friends haven’t shared any requests yet.' : (ADULT ? 'Add friends in Your progress, under Friends, to s' : 'Add friends in the Friends league (Your progress) to s')+'ee their requests.'}</p>`}`;
   const body = $('#sheetBody');
   body.querySelectorAll('.fpr.mine').forEach(el => { const x = fpr.mine[+el.dataset.i]; el.querySelector('.fpt').textContent = x.text;
     const call = async (path, msg) => { try { await syncFetch(path, { method:'POST', body:JSON.stringify({ id:x.id }) }); fpr = await syncFetch('/prayers'); paintFriendPrayers(); toast(msg) } catch (e){ toast(e.message) } };
@@ -3271,7 +3304,7 @@ let BK = null;
 const bname = b => KJV[b][0];
 function bookBar(){ $('#lBar').style.width = (BK.i / BK.qs.length * 100).toFixed(1) + '%' }
 function bookNext(){ BK.i++; BK.i >= BK.qs.length ? bookFinish() : (bookBar(), BK.qs[BK.i]()) }
-function bookFeedback(ok, msg){
+function bookFeedback(ok, msg){ msg = calm(msg);
   foot(`<div class="lfeedback ${ok ? 'good' : 'bad'}">${esc(msg)}</div><button class="btn ${ok ? 'green' : ''} wide" id="lNext">Continue</button>`);
   $('#lNext').onclick = bookNext; $('#lNext').focus();
 }
@@ -3365,7 +3398,7 @@ function bookFinish(){
     title = BK.mistakes === 0 ? 'Flawless!' : 'Lesson complete!';
     msg = `${BOOK_UNITS[BK.unit].name}: ${BK.mistakes === 0 ? 'no mistakes.' : BK.mistakes + ' mistake' + (BK.mistakes === 1 ? '' : 's') + '. Practise it again any time.'}`;
   }
-  $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${esc(title)}</h2><p class="note">${esc(msg)}</p>
+  $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${esc(calm(title))}</h2><p class="note">${esc(calm(msg))}</p>
     <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${todayTile()}</span></div><div class="tile" style="--t:#8E7CFF"><b>Lessons</b><span>${BOOK_UNITS.filter((_, u) => unitDone(u)).length}/8</span></div></div></div>`;
   foot('<button class="btn green wide" id="lDone">Continue</button>');
   $('#lDone').onclick = () => { closeLesson(); learnMode = 'books'; renderLearn() };
@@ -3603,7 +3636,7 @@ function renderPeople(){
 let PK = null;
 function pkBar(){ $('#lBar').style.width = (PK.i / PK.qs.length * 100).toFixed(1) + '%' }
 function pkNext(){ PK.i++; PK.i >= PK.qs.length ? pkFinish() : (pkBar(), PK.qs[PK.i]()) }
-function pkFeedback(ok, msg){
+function pkFeedback(ok, msg){ msg = calm(msg);
   foot(`<div class="lfeedback ${ok ? 'good' : 'bad'}">${esc(msg)}</div><button class="btn ${ok ? 'green' : ''} wide" id="lNext">Continue</button>`);
   $('#lNext').onclick = pkNext; $('#lNext').focus();
 }
@@ -3677,7 +3710,7 @@ function pkFinish(){
     msg = `${PEOPLE_UNITS[PK.unit].name}: ${PK.mistakes === 0 ? 'no mistakes.' : PK.mistakes + ' mistake' + (PK.mistakes === 1 ? '' : 's') + '. Practise it again any time.'}`;
   }
   challengeHit('lesson');
-  $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${esc(title)}</h2><p class="note">${esc(msg)}</p>
+  $('#lBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${esc(calm(title))}</h2><p class="note">${esc(calm(msg))}</p>
     <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${todayTile()}</span></div><div class="tile" style="--t:#FF9F1A"><b>Lessons</b><span>${PEOPLE_UNITS.filter((_, u) => pDone(u)).length}/${PEOPLE_UNITS.length}</span></div></div></div>`;
   foot('<button class="btn green wide" id="lDone">Continue</button>');
   $('#lDone').onclick = () => { closeLesson(); learnMode = 'people'; renderLearn() };
@@ -3932,6 +3965,7 @@ function openProgress(){
     <h4 class="pv" style="margin-top:22px">Friends and sync</h4>
     <div id="acctBox"></div>
     <div id="lgBox"></div>
+    <h3 class="sec setsec">Settings</h3>
     <h4 class="pv" style="margin-top:6px">Version</h4>
     <button class="offer prow" id="verSwitch"><div class="tx"><div class="t">${ADULT ? 'You are using Selah' : 'You are using Selah Kids'}</div><div class="d">${ADULT ? 'Switch to Selah Kids, with Pax the dove, games and the Ark' : 'Switch to Selah for teens and adults. A grown-up will need to answer a quick sum.'}</div></div><span aria-hidden="true">›</span></button>
     ${ADULT ? `<h4 class="pv" style="margin-top:6px">About you</h4><button class="offer prow" id="openMe"><div class="tx"><div class="t">Age and life stage</div><div class="d">${(() => { const m = getMe(); if (!m || m.skipped) return 'Optional. Used to suggest plans and prayers.'; return [ME_AGE.find(a => a[0] === m.age)?.[1], ME_LIFE.find(a => a[0] === m.life)?.[1], m.kids === true ? 'Children at home' : ''].filter(Boolean).join(' · ') || 'Not set' })()}</div></div><span aria-hidden="true">›</span></button>` : ''}
@@ -4401,7 +4435,7 @@ function wrappedStats(){
 }
 function wrappedRow(){
   const y = wrappedYear(); if (!y || !Object.keys(prog.days).length) return '';
-  return `<button class="offer prow" id="openWrapped" style="border-color:#A9CDFF;box-shadow:0 4px 0 #A9CDFF"><div class="ico" style="background:#1F6FCF;font-size:13px">${y}</div><div class="tx"><div class="t">Selah Wrapped ${y}</div>
+  return `<button class="offer prow" id="openWrapped" style="${ADULT ? '' : 'border-color:#A9CDFF;box-shadow:0 4px 0 #A9CDFF'}"><div class="ico" style="background:#1F6FCF;font-size:13px">${y}</div><div class="tx"><div class="t">${ADULT ? `Your ${y} in review` : `Selah Wrapped ${y}`}</div>
     <div class="d">Your year with God's Word</div></div><span class="chev2">›</span></button>`;
 }
 let wr = null;
@@ -4410,7 +4444,7 @@ function openWrapped(){
   const tile = (v, l) => `<div class="wrt"><b>${esc(String(v))}</b><span>${esc(l)}</span></div>`;
   const best4 = (list, k) => { const nz = list.filter(x => x[0] > 0), pick = [...nz, ...list.filter(x => !(x[0] > 0))].slice(0, k); return pick.map(([v, l]) => tile(n(v || 0), l)).join('') };
   const slides = [
-    { bg:'#1F6FCF', html:`<div class="wrc"><span class="wrk">Selah Wrapped</span><span class="wry">${y}</span><h2>Your year with God's Word</h2><div class="wrpax">${dressed('party')}</div></div><p class="wrhint">Tap to see your year</p>` },
+    { bg:'#1F6FCF', html:`<div class="wrc"><span class="wrk">${ADULT ? 'Your year in review' : 'Selah Wrapped'}</span><span class="wry">${y}</span><h2>Your year with God's Word</h2><div class="wrpax">${dressed('party')}</div></div><p class="wrhint">Tap to see your year</p>` },
     { bg:'#2F7A12', html:`<div class="wrc left"><span class="wrl">This year you read</span><span class="wrbig">${n(s.cards)}</span><span class="wrl2">verse${s.cards === 1 ? '' : 's'}</span>
       <p>${s.comp ? `That's more than the whole book of ${esc(s.comp[0])}!` : 'Every verse counts. Keep scrolling the Word!'}</p>
       <div class="wrgrid">${best4([[s.ch, 'chapters finished'], [s.goalDays, 'days you reached your goal'], [s.plans, 'reading plans done'], [s.mastered, 'verses learnt by heart'], [s.quiz, 'chapter quizzes'], [s.saved, 'verses saved'], [s.vids, 'videos watched'], [s.dc, 'daily challenges']], 4)}</div></div><p class="wrhint">Tap for more</p>` },
@@ -4554,21 +4588,21 @@ function weekXP(){ const ws = weekStart(); return Math.floor(Object.entries(prog
 let league = null;
 function leagueCardHTML(){
   if (!API) return '';
-  if (!acct()) return `<button class="offer prow" id="lgOpen" style="margin-bottom:18px"><div class="ico" style="background:#FFB21A"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.crown}</svg></div><div class="tx"><div class="t">Friends league</div><div class="d">Sign in to race your friends for XP each week</div></div><span class="chev2">›</span></button>`;
-  return `<button class="offer prow" id="lgOpen" style="margin-bottom:18px"><div class="ico" style="background:#FFB21A"><svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.crown}</svg></div><div class="tx"><div class="t">Friends league</div><div class="d">${weekXP()} XP this week · tap to see the table</div></div><span class="chev2">›</span></button>`;
+  if (!acct()) return `<button class="offer prow" id="lgOpen" style="margin-bottom:18px"><div class="ico" style="background:#FFB21A">${ADULT ? '<svg viewBox="0 0 24 24" style="width:26px;height:26px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14.2c3 .1 5.5 1.8 5.5 4.8"/></svg>' : `<svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.crown}</svg>`}</div><div class="tx"><div class="t">${ADULT ? 'Friends' : 'Friends league'}</div><div class="d">${ADULT ? 'Sign in to add friends and pray for each other' : 'Sign in to race your friends for XP each week'}</div></div><span class="chev2">›</span></button>`;
+  return `<button class="offer prow" id="lgOpen" style="margin-bottom:18px"><div class="ico" style="background:#FFB21A">${ADULT ? '<svg viewBox="0 0 24 24" style="width:26px;height:26px" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.5"/><path d="M3 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5M15.5 14.2c3 .1 5.5 1.8 5.5 4.8"/></svg>' : `<svg viewBox="0 0 24 24" style="width:28px;height:28px">${G.crown}</svg>`}</div><div class="tx"><div class="t">${ADULT ? 'Friends' : 'Friends league'}</div><div class="d">${ADULT ? (league && league.friends ? league.friends.length + ' friend' + (league.friends.length === 1 ? '' : 's') + ' · add or invite' : 'Add friends and pray for each other') : weekXP() + ' XP this week · tap to see the table'}</div></div><span class="chev2">›</span></button>`;
 }
 function daysLeft(){ const ws = new Date(weekStart() + 'T00:00'); const end = new Date(ws); end.setDate(end.getDate() + 7); return Math.max(1, Math.ceil((end - new Date()) / 86400000)) }
 const avatar = (p, size = 40) => { const pic = (p.pic || '').replace(/\{width\}|\{height\}/g, String(size * 2));
   return `<span class="lav" style="width:${size}px;height:${size}px">${pic ? `<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer">` : esc((p.name || '?')[0])}</span>` };
 async function openLeague(){
   if (!acct()){
-    openSheet('Friends league', `<div style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 10px">${DOVE}</div>
+    openSheet(ADULT ? 'Friends' : 'Friends league', `<div style="text-align:center"><div class="dove" style="width:120px;margin:0 auto 10px">${DOVE}</div>
       <p style="font-size:18px;margin-bottom:6px"><b>Race your friends for XP each week.</b></p>
       <p class="note" style="margin-bottom:18px">Sign in with YouVersion, share your friend code, and see who read the most this week. The table resets every Monday.</p>
       <button class="btn wide yvbtn" id="lgIn">Sign in with YouVersion</button></div>`);
     $('#lgIn').onclick = startSignIn; return;
   }
-  openSheet('Friends league', '<div class="empty">Loading…</div>');
+  openSheet(ADULT ? 'Friends' : 'Friends league', '<div class="empty">Loading…</div>');
   try {
     await pushSync();                                   // make sure our own number is fresh
     league = await syncFetch('/friends');
@@ -4584,7 +4618,7 @@ function paintLeague(editing = false){
   const link = new URL('./#friend=' + league.me.code, location.href).href;
   $('#sheetBody').innerHTML = `<div class="lghead"><b>This week</b><span>${daysLeft()} day${daysLeft() === 1 ? '' : 's'} left · resets Monday</span></div>
     <div class="lgtable">${rows.map((r, i) => `<div class="lgrow${r.you ? ' you' : ''}">${medal(i)}${avatar(r)}<span class="lname">${esc(r.you ? (r.name || 'You') + ' (you)' : r.name)}</span>
-      <span class="lstreak" title="Streak">${r.streak ? '🔥' + r.streak : ''}</span><span class="lxp">${r.wxp} XP</span>${editing && !r.you ? `<button class="lrm" data-rm="${esc(r.code)}" aria-label="Remove ${esc(r.name)}">✕</button>` : ''}</div>`).join('')}</div>
+      <span class="lstreak" title="Days in a row">${r.streak ? (ADULT ? r.streak + ' days' : '🔥' + r.streak) : ''}</span><span class="lxp">${r.wxp} XP</span>${editing && !r.you ? `<button class="lrm" data-rm="${esc(r.code)}" aria-label="Remove ${esc(r.name)}">✕</button>` : ''}</div>`).join('')}</div>
     ${league.friends.length ? `<p style="text-align:right;margin:6px 0 0"><button class="linkbtn" id="lgEdit">${editing ? 'Done' : 'Edit friends'}</button></p>` : `<p class="note" style="margin-top:12px">No friends yet. Share your code below, or add a friend's code.</p>`}
     <h4 class="pv" style="margin-top:20px">Your friend code</h4>
     <div class="lgcode"><b>${esc(league.me.code)}</b><button class="btn small" id="lgShare">Invite a friend</button></div>
