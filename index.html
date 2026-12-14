@@ -891,6 +891,18 @@ html.adult .dcad .pbar{margin:16px 0 0;height:3px;background:var(--line)}html.ad
 html.adult .listen :is(.lspd,.lvoice){border-width:1px}
 html.adult .vxpcap{display:none}
 html.adult :is(#qBody,#lBody) .lres h2{font-family:var(--serif);font-size:32px;font-weight:400!important}
+/* paths: no zig-zag offsets in Selah. Plans show a row of day circles; Learn courses show a simple list of lessons */
+html.adult .path .node{left:0!important;margin-top:0!important}
+html.adult #learnBody .path{display:flex;flex-direction:column;align-items:stretch;gap:0!important;padding:8px 0 4px}
+html.adult #learnBody .path .node{display:flex;align-items:center;gap:14px;width:100%;height:auto;min-height:60px;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none!important;color:var(--ink);text-align:left}
+html.adult #learnBody .path .node svg{width:36px;height:36px;padding:10px;border-radius:50%;border:1px solid var(--line);flex:none;box-sizing:border-box}
+html.adult #learnBody .path .node.done svg{background:var(--blue);border-color:var(--blue);color:var(--invfg)}
+html.adult #learnBody .path .node.cur svg{border:2px solid var(--gold);color:var(--gold)}
+html.adult #learnBody .path .node.locked{color:var(--muted)}
+html.adult #learnBody .path .node .n{position:static;display:block;width:auto!important;margin:0!important;left:auto!important;text-align:left!important;font-size:16px;color:inherit;flex:1}
+html.adult #learnBody .path .node.cur .n::after{content:"Next";margin-left:10px;font-size:12px;color:var(--gold);letter-spacing:.08em;text-transform:uppercase}
+html.adult #learnBody .path .node.trophy{width:100%;height:auto}
+html.adult .back{color:var(--blue);font-weight:500!important}
 /* things that only make sense in the kids' version */
 html.adult #openArk,html.adult #openPax,html.adult .dcslot,html.adult #lgBox,html.adult .kidsonly{display:none!important}
 
@@ -1104,7 +1116,7 @@ if (ADULT){
   };
   new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(scrubXP))).observe(document.body, { childList:true, subtree:true });
 }
-const adultMsg = m => m.replace(/\s*[·,]?\s*\+\s?\d+(?:\.\d+)?\s*(?:bonus\s*)?XP\b/gi, '').replace(/(\d+)-day streak/g, '$1 days in a row').trim();
+const adultMsg = m => m.replace(/\s*[·,]?\s*\+\s?\d+(?:\.\d+)?\s*(?:bonus\s*)?XP\b/gi, '').replace(/(\d+)-day streak/g, '$1 days in a row').replace(/!+/g, '.').replace(/\.\s*\./g, '.').trim();
 const store = {
   get(k, d){ try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d } catch { return d } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)) } catch {} if (k !== 'selah.verPick' && window.badgeSoon) badgeSoon(); if (window.syncDirty) syncDirty(k) }
