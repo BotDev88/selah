@@ -68,7 +68,7 @@ html.dark .chips button{background:#17202Cd9;border-color:#2A3546;color:var(--in
 html.dark .chips button.on{background:var(--ink);color:#0F151E;border-color:var(--ink)}
 html.dark .goal circle:first-child{stroke:#2A3546}
 html.dark .bdg:not(.got) .md{opacity:.32}
-html.dark .splash{background:linear-gradient(160deg,#1C3A63,#12294A 55%,#0B1A30)}
+html.kidsv.dark .splash{background:linear-gradient(160deg,#1C3A63,#12294A 55%,#0B1A30)}
 @layer selah-reset, yv-sdk-bible-reader;
 @layer selah-reset{*{margin:0;padding:0}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
@@ -92,19 +92,29 @@ svg{display:block}
 
 <style>
 .splash{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
-  background:linear-gradient(160deg,#4AA8FF,#2E8BFF 55%,#1B67C7);color:#fff;transition:opacity .45s,transform .45s}
-.splash.gone{opacity:0;transform:scale(1.06);pointer-events:none}
-.splash .sdove{width:min(190px,48vw);animation:hop .9s ease-in-out infinite;filter:drop-shadow(0 8px 0 #1B67C755)}
-.splash h1{font-size:54px;font-weight:900;letter-spacing:.01em;line-height:1;margin-top:8px;text-shadow:0 4px 0 #1B67C7}
-.splash p{font-size:17px;font-weight:800;opacity:.9}
+  background:#2F380F;color:#F5F1E8;transition:opacity .45s,transform .45s}
+.splash.gone{opacity:0;transform:scale(1.04);pointer-events:none}
+.splash .sbook{width:min(260px,64vw);animation:sglow 2.4s ease-in-out infinite alternate}
+.splash .sbook img{width:100%;height:auto;display:block}
+.splash h1{font-family:Newsreader,Georgia,"Times New Roman",serif;font-weight:400;font-size:50px;letter-spacing:-.01em;line-height:1;margin-top:6px}
+.splash p{font-family:Inter,system-ui,sans-serif;font-weight:500;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#E8DDB5;opacity:.85}
+.splash .sdove,.splash .dots{display:none}
 .splash .kv{display:none}html.kidsv .splash .kv{display:inline;color:#FFD24D}
-.splash .dots{display:flex;gap:8px;margin-top:26px}
+@keyframes sglow{from{filter:brightness(.96)}to{filter:brightness(1.08)}}
+/* Selah Kids keeps the bright Pax splash */
+html.kidsv .splash{background:linear-gradient(160deg,#4AA8FF,#2E8BFF 55%,#1B67C7);color:#fff}
+html.kidsv .splash .sbook{display:none}
+html.kidsv .splash .sdove{display:block;width:min(190px,48vw);animation:hop .9s ease-in-out infinite;filter:drop-shadow(0 8px 0 #1B67C755)}
+html.kidsv .splash h1{font-family:var(--font);font-size:54px;font-weight:900;letter-spacing:.01em;line-height:1;margin-top:8px;text-shadow:0 4px 0 #1B67C7}
+html.kidsv .splash p{font-family:var(--font);font-size:17px;font-weight:800;letter-spacing:0;text-transform:none;color:#fff;opacity:.9}
+html.kidsv .splash .dots{display:flex;gap:8px;margin-top:26px}
 .splash .dots i{width:12px;height:12px;border-radius:50%;background:#fff;animation:blink 1s ease-in-out infinite}
 .splash .dots i:nth-child(2){animation-delay:.15s}.splash .dots i:nth-child(3){animation-delay:.3s}
 @keyframes blink{50%{opacity:.25;transform:scale(.7)}}
 @keyframes hop{50%{transform:translateY(-12px) rotate(-3deg)}}
 </style>
 <div class="splash" id="splash" role="img" aria-label="Selah is loading">
+  <div class="sbook"><img src="art/splash.webp" alt="" width="640" height="615"></div>
   <div class="sdove"><img src="pax/pax.webp" alt="" width="140" height="140" style="width:100%;height:auto;display:block"></div>
   <h1>Selah<span class="kv"> Kids</span></h1><p>Scroll the Word</p>
   <div class="dots"><i></i><i></i><i></i></div>
@@ -740,10 +750,7 @@ html.adult .btn.white{--c:transparent;color:var(--ink);border:1px solid var(--li
 html.adult .btn:active{transform:none;opacity:.8}
 html.adult a{color:var(--blue)}
 /* splash: just the name */
-html.adult .splash{background:var(--bg)!important;color:var(--ink)}
-html.adult .splash .sdove,html.adult .splash .dots{display:none}
-html.adult .splash h1{font-family:var(--serif);font-weight:400!important;font-size:46px;letter-spacing:-.01em}
-html.adult .splash p{font-size:14px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase}
+html.adult body #splash h1{font-weight:400!important}
 /* top bar */
 html.adult .stats{background:var(--bg);border-bottom:0;justify-content:flex-start;gap:4px;padding-left:20px;padding-right:12px}
 html.adult .brand{display:block;font-family:var(--serif);font-size:27px;font-weight:500!important;letter-spacing:-.01em;margin-right:auto;color:var(--ink)}

@@ -5,12 +5,12 @@
 //   builds the Verse of the Day or the streak reminder on the phone.
 importScripts('config.js', 'votd.js', 'activity.js');
 
-const CACHE = 'selah-v78';
+const CACHE = 'selah-v79';
 const FILES = ['./', 'index.html', 'install.html', 'privacy.html', 'config.js', 'votd.js', 'prayers.js', 'kjv.json', 'manifest.webmanifest',
   'activity.js', 'fonts/nunito-latin-600-normal.woff2', 'fonts/nunito-latin-700-normal.woff2', 'fonts/nunito-latin-800-normal.woff2', 'fonts/nunito-latin-900-normal.woff2', 'qrcode.js', 'hls.light.min.js', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-192.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 // pictures are saved too, but one that is missing (not uploaded yet) never stops an update
 const ANIMALS = 'lion giraffe sheep penguin turtle rabbit fox owl elephant zebra bear monkey hippo rhino camel kangaroo crocodile horse cow pig goat dog cat chicken duck swan deer hedgehog squirrel llama otter badger mouse frog snail butterfly bee ladybird ox dove peacock leopard eagle flamingo parrot koala panda tiger'.split(' ');
-const EXTRAS = ['fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/newsreader-latin-400-normal.woff2', 'fonts/newsreader-latin-400-italic.woff2', 'fonts/newsreader-latin-500-normal.woff2', 'pax/pax.webp', 'pax/pax-armour.webp', 'art/devil.webp', 'art/devil-bonked.webp', 'art/devil-runs.webp', 'art/shield.webp', 'art/chest-closed.webp', 'art/chest-open.webp', 'art/ark.webp', ...ANIMALS.flatMap(a => [`animals/${a}-m.webp`, `animals/${a}-f.webp`])];
+const EXTRAS = ['art/splash.webp', 'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/newsreader-latin-400-normal.woff2', 'fonts/newsreader-latin-400-italic.woff2', 'fonts/newsreader-latin-500-normal.woff2', 'pax/pax.webp', 'pax/pax-armour.webp', 'art/devil.webp', 'art/devil-bonked.webp', 'art/devil-runs.webp', 'art/shield.webp', 'art/chest-closed.webp', 'art/chest-open.webp', 'art/ark.webp', ...ANIMALS.flatMap(a => [`animals/${a}-m.webp`, `animals/${a}-f.webp`])];
 const API = ((self.SELAH_CONFIG || {}).apiBase || '').replace(/\/$/, '');
 
 self.addEventListener('install', e => {
