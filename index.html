@@ -883,6 +883,8 @@ html.adult body .feed .dcad h2.dct{font-family:var(--serif);font-size:32px;font-
 html.adult .dcad .dcp{color:var(--muted);font-size:15px}
 html.adult .dcad .pbar{margin:16px 0 0;height:3px;background:var(--line)}html.adult .dcad .pbar i{background:var(--gold)}
 html.adult .listen :is(.lspd,.lvoice){border-width:1px}
+html.adult .vxpcap{display:none}
+html.adult :is(#qBody,#lBody) .lres h2{font-family:var(--serif);font-size:32px;font-weight:400!important}
 /* things that only make sense in the kids' version */
 html.adult #openArk,html.adult #openPax,html.adult .dcslot,html.adult #lgBox,html.adult .kidsonly{display:none!important}
 
@@ -1070,10 +1072,12 @@ if (ADULT){
     [/streak, XP, plans/g, 'progress, plans'], [/ · [\d.]+ XP this month/g, ''], [/ streak days/g, ' days read'], [/Streak reminder/g, 'Evening reminder'],
     [/your streak/g, 'your rhythm'], [/ streak\b/g, ' rhythm']];
   const fix = t => { let v = t.nodeValue, w = v; for (const [r, x] of WORDS) w = w.replace(r, x); if (w !== v) t.nodeValue = w };
+  const dropXPTiles = n => n.querySelectorAll?.('.tile').forEach(t => { if (/\bXP\b/.test(t.querySelector('b')?.textContent || '')) t.remove() });
   const scrubXP = n => {
     const SAFE = '.verse,.sheet.reading .body,.resist,.pverse';
     if (n.nodeType === 3){ if (!n.parentElement?.closest(SAFE)) fix(n); return }
-    if (n.nodeType !== 1 || n.closest?.(SAFE)) return;   // never touch Bible text
+    if (n.nodeType !== 1 || n.closest?.(SAFE)) return;
+    dropXPTiles(n); if (n.classList?.contains('tile') && /\bXP\b/.test(n.querySelector('b')?.textContent || '')) return n.remove();   // never touch Bible text
     const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let t;
     while ((t = w.nextNode())) fix(t);
   };
@@ -1104,7 +1108,7 @@ const cardXP = x => x >= 1 ? fmtXP(x) : (FRAC[Math.round(1 / x)] || '1/' + Math.
 // vibrate only after the reader has touched the page (browsers block it before that)
 const buzz = p => { try { if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(p) } catch {} };
 const fmtXP = n => String(Math.floor(n + 1e-9));   // XP is kept exactly, but shown as whole numbers
-const todayTile = () => { const t = Math.floor((prog.days[today()] || 0) + 1e-9); return t >= DAILY_GOAL ? t + ' ✓' : t + '/' + DAILY_GOAL };
+const todayTile = () => { if (ADULT) return Math.min(100, Math.round((prog.days[today()] || 0) / DAILY_GOAL * 100)) + '%'; const t = Math.floor((prog.days[today()] || 0) + 1e-9); return t >= DAILY_GOAL ? t + ' ✓' : t + '/' + DAILY_GOAL };
 const goalMet = d => (prog.days[d] || 0) >= DAILY_GOAL || (prog.shielded || []).includes(d);   // a streak day = goal reached, or protected by a Shield of Faith
 function streak(){
   let d = today(), n = 0;
@@ -1638,7 +1642,7 @@ function videoCard(v){
     if (el._preview){ toast('That was a preview. Tap YouVersion to watch the whole video'); return }
     const full = video.duration && (!v.runtime || video.duration >= v.runtime * .8);
     if (full && seen >= video.duration * .8){ fill.style.width = '100%'; m2.classList.add('got'); videoXP(el, vkey, 'finished', XP_VIDEO_FINISH) }
-    else if (!earned('finished')) toast(`Watch the whole video for +${XP_VIDEO_FINISH} XP`);
+    else if (!earned('finished') && !ADULT) toast(`Watch the whole video for +${XP_VIDEO_FINISH} XP`);
   };
   video.onerror = () => { if (!el.classList.contains('noplay')) fail() };
   vidSeen.observe(el);
@@ -2103,7 +2107,11 @@ function quizDone(b, c){ const d = today(); return !!(prog.qx && prog.qx.day ===
 function offerQuiz(o){
   const qs = buildQuiz(o.verses || []); if (!qs) return;
   const again = quizDone(o.b, o.c);
-  openSheet('Quiz time!', `<div style="text-align:center"><div class="dove" style="width:130px;margin:0 auto 8px">${DOVE}</div>
+  if (ADULT) openSheet('Check your reading', `<div>
+    <p style="font-size:18px;margin-bottom:6px">${qs.length} short questions from <b>${esc(o.title)}</b>. It takes about a minute.</p>
+    <p class="rnote" style="margin:0 0 20px">${again ? 'You took this one today already. You can try it again any time.' : 'A simple way to remember what you just read.'}</p>
+    <button class="btn wide" id="qStart">Start</button><button class="btn white wide" id="qSkip" style="margin-top:12px">Not now</button></div>`);
+  else openSheet('Quiz time!', `<div style="text-align:center"><div class="dove" style="width:130px;margin:0 auto 8px">${DOVE}</div>
     <p style="font-size:18px;margin-bottom:6px">${qs.length} quick questions from <b>${esc(o.title)}</b>.</p>
     <p class="note" style="margin-bottom:18px">${again ? 'You already took this quiz today, so no XP this time. Just for fun!' : `+${XP_QUIZ_EACH} XP for each right answer, +${XP_QUIZ_PERFECT} bonus for a perfect score.`}</p>
     <button class="btn green wide" id="qStart">Start quiz</button><button class="btn white wide" id="qSkip" style="margin-top:12px">Not now</button></div>`);
@@ -2137,7 +2145,7 @@ function quizEnd(){
     life('quiz'); if (perfect){ life('quizPerfect'); challengeHit('perfect') }
     xp = right * XP_QUIZ_EACH + (perfect ? XP_QUIZ_PERFECT : 0); if (xp) addXP(xp); else store.set('selah.xp', prog);
   }
-  $('#qBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${perfect ? 'Perfect score!' : right >= qs.length - 1 ? 'Great job!' : 'Good effort!'}</h2>
+  $('#qBody').innerHTML = `<div class="lres"><div class="dove">${DOVE}</div><h2>${ADULT ? (perfect ? 'All correct' : 'Well done') : perfect ? 'Perfect score!' : right >= qs.length - 1 ? 'Great job!' : 'Good effort!'}</h2>
     <p class="note">${right} of ${qs.length} right in ${esc(o.title)}.${perfect ? '' : ' Read it again any time.'}</p>
     <div class="tiles"><div class="tile" style="--t:var(--gold)"><b>XP</b><span>+${xp}</span></div><div class="tile" style="--t:var(--green)"><b>Right</b><span>${right}/${qs.length}</span></div><div class="tile" style="--t:#FF9F1A"><b>Today</b><span>${todayTile()}</span></div></div></div>`;
   $('#qFoot').innerHTML = '<button class="btn green wide" id="qDone">Continue</button>';
